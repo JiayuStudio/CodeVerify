@@ -4,6 +4,8 @@ JIAYU CodeVerify 是为 **Step Code 和 Codex** 开发的本地验收插件，�
 
 模型通过 MCP 提交文件路径和验收条件，插件在授权目录内只读检查成品，返回实测值、与要求的偏差和待复核项。模型可以据此定位错误，修改后再用同一组条件复测。
 
+**Windows x64 预览版**　[安装与试用](WINDOWS.md) · [下载测试分支 ZIP](https://github.com/JiayuStudio/CodeVerify/archive/refs/heads/windows-preview.zip) · [Windows 自动测试](https://github.com/JiayuStudio/CodeVerify/actions/workflows/windows.yml)
+
 ## Step 5 实测提升
 
 | 验收任务 | 独立首判正确率 | 加入实测值后复审 | 正确率净增 | 总 token 变化 |
@@ -47,7 +49,7 @@ JIAYU CodeVerify 是为 **Step Code 和 Codex** 开发的本地验收插件，�
 
 插件按传入的条件检查。图形外观、交互体验和未指定的工程公差仍需单独验收。
 
-## 安装 v0.10.0
+## macOS 正式版安装 v0.10.0
 
 **运行环境**　macOS、Python 3.11 及以上。CAD 功能需额外安装依赖，推荐 Python 3.13。
 

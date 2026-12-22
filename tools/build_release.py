@@ -18,7 +18,7 @@ DOCS = (
     "benchmarks/cad/measurements.json", "benchmarks/cad/replay.py",
     "benchmarks/cad/sessions.json", "benchmarks/cad/summary.json",
     "benchmarks/decisions.csv", "benchmarks/README.md", "benchmarks/replay.py",
-    "README.md", "ARCHITECTURE.md", "INSTALL.md", "MARKETPLACE.md", "RELEASING.md",
+    "WINDOWS.md", "tools/test_windows.py", "README.md", "ARCHITECTURE.md", "INSTALL.md", "MARKETPLACE.md", "RELEASING.md",
     "TESTS.md", "LICENSE", "sessions.csv", ".step-plugin/marketplace.json",
     "examples/billing-rules.json", "examples/before.json", "examples/after.json", "tools/build_release.py",
     "diagrams/overview.png", "diagrams/runtime.svg", "diagrams/runtime.png",

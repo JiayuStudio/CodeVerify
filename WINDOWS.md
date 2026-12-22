@@ -1,0 +1,50 @@
+# Windows 安装与试用
+
+此分支为 **0.11.0-beta.1 预览版**。目标环境为 Windows x64、Python 3.13 x64、本地 NTFS 磁盘。Step Code 和 Codex 共用同一份授权，每次只开放一个文件夹。无需 WSL、Git Bash 或管理员权限。
+
+## 安装
+
+1. [下载 Windows 测试分支 ZIP](https://github.com/JiayuStudio/CodeVerify/archive/refs/heads/windows-preview.zip)，全部解压到本机可信目录。保留解压后的文件，客户端会从这里启动检查服务。
+2. 安装带 Python Launcher 的 Python 3.13 x64。在包含 `README.md` 和 `codeverify-stepcode` 的文件夹内打开 PowerShell。
+3. 运行下列命令。它会在用户目录中创建一个独立项目，安装基础依赖，并授权只读检查这个项目。如果已有同名目录，请先改用新名称。
+
+~~~powershell
+py -3.13 --version
+$project = Join-Path $HOME 'CodeVerify-Projects\Demo'
+New-Item -ItemType Directory -Path $project -ErrorAction Stop
+py -3.13 -IB .\codeverify-stepcode\prepare.py --project "$project"
+~~~
+
+需要 DXF 图块、STEP / STP 尺寸、体积和装配间隙检查时，在同一窗口追加安装 CAD 组件。该命令保留已授权目录。
+
+~~~powershell
+py -3.13 -IB .\codeverify-stepcode\prepare.py --cad
+~~~
+
+## 接入客户端
+
+- **Step Code**　打开插件页面，选择本地 ZIP 导入。将 `%USERPROFILE%\CodeVerify-Lab\windows\codeverify-lab-windows.zip` 粘贴到选择文件窗口。请用刚才在本机生成的内层 ZIP。
+- **Codex**　在装有 Codex CLI 的 PowerShell 中添加生成的本地插件源。
+
+~~~powershell
+codex plugin marketplace add "$HOME\CodeVerify-Lab\windows"
+codex plugin add codeverify-lab@jiayu-studio
+~~~
+
+同一客户端只启用一个 `codeverify-lab`。生成的插件配置包含本机 Python 和源码路径，只在当前电脑使用，请勿转发。移动源码后重新运行安装并重新导入。
+
+## 确认已生效
+
+重开客户端会话。调用 `verify_capabilities`，确认 `approved_scope` 为 `project`。在上面的演示项目中放入自己的测试文件，要求助手调用 `verify_check`。核对工具记录中的文件、条件与测量值。服务未连接、文件未读到或缺少 CAD 依赖时，都不能算验收通过。
+
+更换授权目录时，重新运行安装命令，将 `--project` 后的路径改成用户主目录内已存在的专用项目子目录。项目不能放在 OneDrive、AppData、共享盘或链接目录下。请勿授权整个桌面或文档库。撤销授权后旧会话失效，新会话只读独立的 `CodeVerify-Lab\inbox`。
+
+~~~powershell
+py -3.13 -IB .\codeverify-stepcode\prepare.py --revoke
+~~~
+
+## 验证范围
+
+- [Windows 自动测试](https://github.com/JiayuStudio/CodeVerify/actions/workflows/windows.yml)检查 Python 安装、两份插件配置对应的 MCP 服务、目录边界和验收算法。桌面客户端的安装界面、企业策略和杀毒软件兼容性仍需在用户电脑确认。
+- 此版本不直接解析 DWG。请从可信 CAD 软件导出 DXF，另行确认转换保真度。CAD 检查在带超时的独立进程中运行，Windows 版未提供 macOS 的系统沙箱。仅使用来源可信的文件。
+- 仓库已发布的 Step 5 数据来自此前测试。离线重算用于校对计分，不能据此推断 Windows 上的新一轮模型收益。

@@ -29,7 +29,7 @@ async def test_client(server, project, revoke):
         await verify("中文 1.json", "pass")
         await verify(project / "中文 1.json", "fail", {"json_exact": {"n": 3}})
         for bad in ["../other.json", "link.json", "junction/other.json", "file.json:hidden.json",
-                    "CON.json", "C:other.json", r"\\server\share\x.json", "secret.json",
+                    "CON.json", "C:other.json", r"\\server\share\x.json", "secret.json", "shared.json",
                     project.parent / "other.json", "a.dwg"]:
             await verify(bad, "unsupported")
         if revoke:
@@ -43,6 +43,9 @@ def probe():
     assert home.name.startswith("cv-preview-") and os.name == "nt"
     base = home / "CodeVerify-Lab/windows"
     project = home / "Work/图块 1"
+    shared = project / "shared.json"
+    shared.write_bytes(b'{}')
+    subprocess.run(["icacls", str(shared), "/grant", "*S-1-5-32-545:W"], check=True)
     (project / "中文 1.json").write_bytes(b'{"n":2}')
     (project.parent / "other.json").write_bytes(b'{}')
     (project / "link.json").hardlink_to(project.parent / "other.json")
@@ -63,6 +66,12 @@ def main():
     assert os.name == "nt" and __debug__
     with tempfile.TemporaryDirectory(prefix="cv-preview-", dir=Path.home()) as tmp:
         home = Path(tmp)
+        # Apply a private ACL to this new disposable profile only. Hosted runner
+        # homes can inherit write permissions for unrelated service accounts.
+        import getpass
+        subprocess.run(["icacls", str(home), "/inheritance:r", "/grant:r",
+                        getpass.getuser() + ":(OI)(CI)F", "*S-1-5-18:(OI)(CI)F",
+                        "*S-1-5-32-544:(OI)(CI)F"], check=True)
         env = dict(os.environ, USERPROFILE=str(home), HOME=str(home))
         project = home / "Work/图块 1"
         project.mkdir(parents=True)
