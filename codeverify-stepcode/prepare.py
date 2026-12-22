@@ -75,6 +75,11 @@ def setup(project, revoke, cad=False):
 
 
 if __name__ == "__main__":
+    if os.name == "nt":
+        # A redirected Windows console may default to a legacy code page.
+        for stream in (sys.stdout, sys.stderr):
+            if hasattr(stream, "reconfigure"):
+                stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     cli = argparse.ArgumentParser(description="一次只授权一个目录。不带选项时使用独立 inbox。")
     choice = cli.add_mutually_exclusive_group()
     choice.add_argument("--project", type=Path, help="已存在的独立项目绝对路径")

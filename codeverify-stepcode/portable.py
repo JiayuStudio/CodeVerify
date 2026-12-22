@@ -949,4 +949,9 @@ def main():
 
 
 if __name__ == "__main__":
+    if os.name == "nt":
+        # A redirected Windows console may default to a legacy code page.
+        for stream in (sys.stdout, sys.stderr):
+            if hasattr(stream, "reconfigure"):
+                stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     sys.exit(main())
