@@ -4,9 +4,7 @@
 
 代码能运行，生成的账单却可能少收一半。JIAYU CodeVerify 让模型先独立验收，再按原始要求检查已授权的成品。检查器返回差异和测量值，由模型决定要不要改、改完再复测。
 
-[下载双端安装套件](https://github.com/JiayuStudio/CodeVerify/releases/download/v0.9.0/JIAYU-CodeVerify-0.9.0.zip) · [安装和授权](INSTALL.md) · [Step Code 插件源](MARKETPLACE.md) · [观看新版演示](https://github.com/JiayuStudio/CodeVerify/releases/download/v0.9.0/CodeVerify-0.9.0-zh-CN.mp4) · [完整版本记录](https://github.com/JiayuStudio/CodeVerify/releases)
-
-[![扫码访问仓库，点击观看实测宣传片](diagrams/overview.png)](https://github.com/JiayuStudio/CodeVerify/releases/download/v0.9.0/CodeVerify-0.9.0-zh-CN.mp4)
+[下载双端安装套件](https://github.com/JiayuStudio/CodeVerify/releases/download/v0.9.0/JIAYU-CodeVerify-0.9.0.zip) · [安装和授权](INSTALL.md) · [Step Code 插件源](MARKETPLACE.md) · [完整版本记录](https://github.com/JiayuStudio/CodeVerify/releases)
 
 ## 新版能复核哪些问题？
 
