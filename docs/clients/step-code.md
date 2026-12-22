@@ -1,5 +1,7 @@
 # Step Code 接入
 
+[下载四端预览套件 0.11.0-beta.2](https://github.com/JiayuStudio/CodeVerify/raw/refs/heads/main/downloads/JIAYU-CodeVerify-0.11.0-beta.2.zip) · [校验值](https://github.com/JiayuStudio/CodeVerify/blob/main/downloads/SHA256.txt)
+
 ## 安装
 
 先解压 JIAYU-CodeVerify 外层套件，保留解压目录。一次只启用一个 `codeverify-lab`。

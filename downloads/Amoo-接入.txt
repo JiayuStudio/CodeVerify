@@ -1,0 +1,7 @@
+【首次安装】把下面一段和 CodeVerify-Amoo-0.11.0-beta.2.py.txt 一起发给 Amoo。
+
+请在当前执行工作区核对附件字节数 167644 及 SHA-256 02020a29b107d74eaef5f522b6415e238f2cd44a3120685889eb54712e339096。两者一致时原样保存为 CodeVerify-0.11.0-beta.2.py。已有同名同内容可复用，内容不同停止，不要覆盖。分别执行 python3 -IB CodeVerify-0.11.0-beta.2.py --self-test 和 python3 -IB CodeVerify-0.11.0-beta.2.py --capabilities。请给出版本、真实 JSON 和退出码。自检含刻意设置的坏样本，wrong_value、wrong_size 应为 fail，box 应为 review，outside 应为 unsupported，conflict 应为 confirmed_failure，整体应为 pass。不要安装依赖或联网。
+
+【新会话】单独发下面一段。
+
+请调用工作区的 CodeVerify-0.11.0-beta.2.py，先用 --self-test 回报版本和退出码。只对我明确指定且允许交给平台处理的单个附件执行检查。先保留原始要求和独立判断，在附件目录调用 python3 -IB 加脚本绝对路径，传 --file 文件名和 --rules JSON。不要运行待测文件，不自动安装依赖。报告实际条件、实测值、差异和未覆盖项，缺少工具或权限时不得宣称通过。

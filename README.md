@@ -19,13 +19,22 @@ JIAYU CodeVerify 是面向 **Step Code、Codex、Step Studio 和手机 Amoo** �
 
 [CAD 逐题结果](benchmarks/cad/decisions.csv) · [测量记录](benchmarks/cad/measurements.json) · [原始答卷与用量](benchmarks/cad/sessions.json) · [离线计分脚本](benchmarks/cad/replay.py)
 
+## 手机端实测 · 三维装配与游戏碰撞回放
+
+| 入口 | 独立首判 | 无插件复审 | 调用 CodeVerify 后 | 相对首判 | 相对普通复审 |
+|---|---:|---:|---:|---:|---:|
+| Amoo | 22/24（91.67%） | 22/24（91.67%） | 24/24（100%） | +8.33 个百分点 | +8.33 个百分点 |
+| Step Studio 插件构建器 | 24/24（100%） | 24/24（100%） | 24/24（100%） | 0 个百分点 | 0 个百分点 |
+
+两端使用同一组 24 道合成题，按首判、无插件复审、指定调用插件的顺序测试。样本取自上面的 96 题，不重复合计。客户端未提供可核实的 token 统计。结果只代表这轮答卷。[逐题答卷、测试条件与复算方法](benchmarks/clients/README.md)
+
 ## 客户端与模型适配
 
 | 客户端 | 安装方式 |
 |---|---|
 | [Step Code](docs/clients/step-code.md) | macOS 导入内层 ZIP，Windows 导入本机生成的 ZIP |
 | [Codex](docs/clients/codex.md) | macOS 或 Windows 添加本地插件源 |
-| [Step Studio](docs/clients/step-studio.md) | 导入技能源码与测试指令，平台私有预览待验证 |
+| [Step Studio](docs/clients/step-studio.md) | 手机插件构建器附加 .py.txt，私有预览名为 JyVerify |
 | [手机 Amoo](docs/clients/amoo.md) | 发送 Python 文本附件，已验证脚本调用及跨会话复用 |
 
 [四端接入与验证](docs/clients/README.md) · [Windows 环境](WINDOWS.md) · [构建多端套件](RELEASING.md)
@@ -36,7 +45,7 @@ JIAYU CodeVerify 是面向 **Step Code、Codex、Step Studio 和手机 Amoo** �
 | GPT-6.2 Sol、GPT-6.1 Terra、GPT-6 Luna | 首判与实测的通过、失败结论冲突时自动复验一次 |
 | GPT-6.3 Astra、型号未知 | 提供补充测量数据和差异记录 |
 
-型号由调用方声明，插件无法核实实际型号。前述正确率数据仅来自 Step 5。
+型号由调用方声明，插件无法核实实际型号。桌面 Step 5 数据与移动端测试分开统计。
 
 ## 可验收的文件与项目
 
@@ -52,6 +61,8 @@ JIAYU CodeVerify 是面向 **Step Code、Codex、Step Studio 和手机 Amoo** �
 插件按传入的条件检查。图形外观、交互体验和未指定的工程公差仍需单独验收。
 
 ## 安装与更新
+
+[下载四端预览套件 0.11.0-beta.2](https://github.com/JiayuStudio/CodeVerify/raw/refs/heads/main/downloads/JIAYU-CodeVerify-0.11.0-beta.2.zip) · [校验值](https://github.com/JiayuStudio/CodeVerify/blob/main/downloads/SHA256.txt)
 
 从源码运行 `python3 -IB tools/build_release.py`，解压 dist 内的完整套件，按[分端接入教程](docs/clients/README.md)操作。手机和 Studio 使用平台执行工作区，只发送获准交给平台的文件。
 

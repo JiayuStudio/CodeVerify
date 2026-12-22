@@ -61,7 +61,13 @@ def assets():
     script, raw = amoo()
     version = json.loads((PLUGIN / "step.plugin.json").read_bytes())["version"]
     code = "CodeVerify-" + version + ".py"
-    studio = f"""请在 Step Studio 创建私有测试技能「家宇文件验收」，不发布不上架。
+    studio = f"""【手机插件构建器】附加 {script}，只复制下面一段。
+
+创建私有测试插件 JyVerify，保留此显示名，不发布不上架。请核对原始附件恰好 {len(raw)} 字节，SHA-256 为 {hashlib.sha256(raw).hexdigest()}。不匹配或无法取得原件就停止。将附件逐字节保存为插件内 codeverify 技能的 scripts/verify.py。技能须先保留独立判断，再在附件目录执行 python3 -IB 加脚本绝对路径并传 --file 文件名和 --rules JSON，只检查明确批准的一份附件，不执行待验代码，不联网或自行安装依赖。缺少条件或权限时说明未覆盖，输出实际条件、测量值、差异和退出码。运行 --self-test 和 --capabilities，报告真实 JSON 和版本 {version}。在临时目录创建 sample.json，内容为 {{"count":37}}，用 json_exact 分别对照 37 和 38，返回两次执行记录。不要模拟结果。
+
+【支持 ZIP 的构建器】附加 {skill}，仅复制下方指令。
+
+请在 Step Studio 创建私有测试技能「JyVerify」，不发布不上架。
 使用附件 {skill}，其 SHA-256 为 {hashlib.sha256(data).hexdigest()}。
 先核对原始 ZIP 的哈希。如无法获取原件，请停下说明情况。将源码中的 SKILL.md、scripts、references 和 LICENSE 保持原样，保留 scripts/core 下的全部 Python 模块。不要执行客户成品，不自动安装依赖、联网或申请额外权限。
 在技能工作区分别执行 python3 -IB scripts/verify.py --self-test 与 python3 -IB scripts/verify.py --capabilities，报告版本、原始 JSON 和退出码。预期版本 {version}。自检故意包含不合格样本，整体应 pass，wrong_size 和 wrong_value 应 fail，box 应 review，outside 应 unsupported，conflict 应 confirmed_failure。

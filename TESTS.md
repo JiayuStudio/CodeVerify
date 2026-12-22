@@ -3,13 +3,13 @@
 | 入口 | 本次验证 | 尚未覆盖 |
 |---|---|---|
 | macOS Step Code 和 Codex | 从完整包在隔离目录安装，两个 MCP 入口均检出回放漏记，拒绝目录外文件。已撤销测试授权。54 项桌面回归通过 | 不等于所有客户端版本均已测试 |
-| Windows x64 | 上一版已在 Windows 运行器验证。此版保留适配代码与工作流 | 本版须另跑 Windows 测试 |
-| Step Studio | 核对网页技能构建器和手机插件构建器。技能包可直接运行也可解压执行，Python 3.11 和 3.13 通过本地正反例 | 尚未完成账号内私有技能构建、预览和推送测试 |
+| Windows x64 | [Windows Server 2025 实测](https://github.com/JiayuStudio/CodeVerify/actions/runs/51117875883)通过，47 项中通过 46 项，另测目录权限、中文路径、撤销、两个 MCP 启动配置、DXF 和 STEP 正反例 | 跳过仅适用 POSIX 目录描述符的 1 项。未操作 Windows 桌面客户端界面 |
+| Step Studio | 手机 1.0.4 插件构建器通过 .py.txt 生成私有插件。构建时用 37/38、预览对话用 93/94 分别取得 pass/0 与 fail/1，脚本 SHA-256 一致，绝对路径返回 unsupported/2 | 手机不收 ZIP。网页仅核实附件入口，未测网页构建、外部推送或市场分发。预览缺 CAD 依赖 |
 | 手机 Amoo | STEPX Neo 对话回报 Python 3.11.2。脚本哈希匹配，独立会话再次调用成功，已核对测试输出 | 未验证全局自动触发。此工作区缺少 CAD 依赖 |
 
 Amoo 对话中，合成文件 sample.json 的 count 为 37。以 37 核对通过，退出码 0。以 38 核对失败，退出码 1。第二次按测试输入声明 step-5 和首判 pass，复验报告 confirmed_failure。该记录验证工具调用和判断逻辑，不认证模型身份，也不计入此前的模型收益统计。
 
-[分端教程](docs/clients/README.md) · [复测脚本](tools/test_clients.py)
+[分端教程](docs/clients/README.md) · [手机对比测试](benchmarks/clients/README.md) · [复测脚本](tools/test_clients.py)
 
 ---
 

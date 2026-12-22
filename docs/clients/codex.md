@@ -1,5 +1,7 @@
 # Codex 接入
 
+[下载四端预览套件 0.11.0-beta.2](https://github.com/JiayuStudio/CodeVerify/raw/refs/heads/main/downloads/JIAYU-CodeVerify-0.11.0-beta.2.zip) · [校验值](https://github.com/JiayuStudio/CodeVerify/blob/main/downloads/SHA256.txt)
+
 ## 安装
 
 需要支持本地插件源的 Codex CLI。从解压后的套件根目录执行命令。项目路径须指向当前用户拥有的独立子目录，授权前先确认其中只有允许检查的文件。

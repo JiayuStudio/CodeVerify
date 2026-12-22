@@ -17,3 +17,5 @@ jobs:
         with:
           python-version: '${{ matrix.python }}'
       - run: python -IB tools/test_clients.py
+      - run: python -IB tools/preview.py
+      - run: python -IB benchmarks/clients/replay.py

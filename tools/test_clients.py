@@ -61,6 +61,9 @@ def main():
         for attachment, prompt in [(skill, "Step-Studio-接入.txt"), (phone, "Amoo-接入.txt")]:
             text = (bundle / prompt).read_text(encoding="utf-8")
             assert attachment.name in text and hashlib.sha256(attachment.read_bytes()).hexdigest() in text
+        studio = (bundle / "Step-Studio-接入.txt").read_text(encoding="utf-8")
+        assert "JyVerify" in studio and phone.name in studio
+        assert hashlib.sha256(phone.read_bytes()).hexdigest() in studio
         unpacked = bundle.parent / "extracted"
         with zipfile.ZipFile(skill) as z:
             verify(z)
@@ -91,6 +94,8 @@ def main():
                 execute(entry, work, 2, "--file", bad)
             assert sample.read_bytes() == original
             print(entry.name, "self-test, capabilities, pass, conflict, invalid inputs OK")
+        subprocess.run([sys.executable, "-IB", "benchmarks/clients/replay.py",
+                        "--entry", str(phone)], cwd=bundle, check=True)
         subprocess.run([sys.executable, "-IB", "tools/build_release.py"], cwd=bundle, check=True)
         assert (bundle / "dist" / name).read_bytes() == data
         print("Four clients, docs, hashes and isolated rebuild OK", version)

@@ -23,6 +23,7 @@ DOCS = GUIDES + (
     "benchmarks/cad/README.md", "benchmarks/cad/decisions.csv", "benchmarks/cad/cases.json",
     "benchmarks/cad/measurements.json", "benchmarks/cad/replay.py",
     "benchmarks/cad/sessions.json", "benchmarks/cad/summary.json",
+    "benchmarks/clients/replay.py", "benchmarks/clients/results.json", "benchmarks/clients/README.md",
     "benchmarks/decisions.csv", "benchmarks/README.md", "benchmarks/replay.py",
     "WINDOWS.md", "tools/test_windows.py", "README.md", "ARCHITECTURE.md", "INSTALL.md", "MARKETPLACE.md", "RELEASING.md",
     "TESTS.md", "LICENSE", "sessions.csv", ".step-plugin/marketplace.json",

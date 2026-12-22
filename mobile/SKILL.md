@@ -3,7 +3,9 @@ name: jiayu-codeverify
 description: "在 Step Studio 或 Amoo 中按原始要求只读验收一份获准附件，支持代码接口、JSON、网格尺寸、游戏回放、文档结构与可选 CAD 检查。"
 ---
 
-# 家宇文件验收
+# JyVerify
+
+JyVerify 是 JIAYU CodeVerify 在 Step Studio 的显示名称。
 
 首次使用或更新后，先在技能目录运行 `python3 -IB scripts/verify.py --self-test` 和 `python3 -IB scripts/verify.py --capabilities`。需要 Python 3.11+ 和允许执行脚本的 POSIX 工作区。工具不可用时说明未运行，禁止模拟回执。自检只验证样本。
 
