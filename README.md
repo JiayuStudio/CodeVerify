@@ -1,6 +1,6 @@
 # JIAYU CodeVerify
 
-**Step Code 的本地验收插件** · macOS · Python 3.11+ · 社区测试版 0.5.1-rc.4
+**Step Code 的本地验收插件** · **[MIT 开源](LICENSE)** · macOS · Python 3.11+ · 社区测试版 0.5.1-rc.4
 
 你照常在 Step Code 里描述想做的东西。交付前，Agent 可以把原始要求和成品路径交给 CodeVerify。插件读取实际文件，把差在哪里、哪些还没验清楚告诉 Agent。Agent 可以据此修改，再用原来的条件检查一遍。
 
