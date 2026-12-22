@@ -1,6 +1,7 @@
 """Prepare per-user Windows adapters. No shell or registry changes."""
 import json
 from pathlib import Path
+from contextlib import ExitStack
 import os
 import shutil
 import stat
@@ -49,8 +50,12 @@ def adapters():
         for p in stage.rglob("*"):
             if p.is_file():
                 dest = target / p.relative_to(stage)
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                with scope.directory(dest.parent):
+                with ExitStack() as locks:
+                    parent = LAB
+                    for part in dest.parent.relative_to(LAB).parts:
+                        parent /= part
+                        parent.mkdir(exist_ok=True)
+                        locks.enter_context(scope.directory(parent))
                     plain(dest)
                     os.replace(p, dest)
     print("Step Code 本机导入包", target / "codeverify-lab-windows.zip")

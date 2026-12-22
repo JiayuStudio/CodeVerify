@@ -30,7 +30,9 @@ def private(handle):
                    and sec.CheckTokenMembership(None, owner))
     require(owner == user or admin_owner, "请使用当前用户拥有的目录或文件")
     require(acl is not None, "文件权限未受保护")
-    trusted = {sec.ConvertSidToStringSid(user), "S-1-5-18", "S-1-5-32-544"}
+    # Python 3.13 creates mode 0700 folders with an OWNER RIGHTS ACE.
+    # Accept it only after verifying the actual owner above.
+    trusted = {sec.ConvertSidToStringSid(user), "S-1-5-18", "S-1-5-32-544", "S-1-3-4"}
     for i in range(acl.GetAceCount()):
         ace = acl.GetAce(i)
         kind, flags = ace[0]

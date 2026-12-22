@@ -28,6 +28,11 @@ async def test_client(server, project, revoke):
             assert row and row["status"] == status, (path, row)
         await verify("中文 1.json", "pass")
         await verify(project / "中文 1.json", "fail", {"json_exact": {"n": 3}})
+        await verify("图块.dxf", "pass", {"cad": {"entities": {"LINE": 1}, "no_text": True}})
+        await verify("图块.dxf", "fail", {"cad": {"entities": {"LINE": 2}}})
+        await verify("零件.step", "pass", {"cad": {"solids": 1, "volume_mm3": 3000,
+                                                    "volume_tolerance_mm3": 0.01}})
+        await verify("零件.step", "fail", {"cad": {"size_mm": [9, 15, 20], "tolerance_mm": 0.01}})
         for bad in ["../other.json", "link.json", "junction/other.json", "file.json:hidden.json",
                     "CON.json", "C:other.json", r"\\server\share\x.json", "secret.json", "shared.json",
                     project.parent / "other.json", "a.dwg"]:
@@ -43,6 +48,18 @@ def probe():
     assert home.name.startswith("cv-preview-") and os.name == "nt"
     base = home / "CodeVerify-Lab/windows"
     project = home / "Work/图块 1"
+    import ezdxf
+    from contextlib import chdir
+    from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox
+    from OCP.STEPControl import STEPControl_Writer, STEPControl_AsIs
+    doc = ezdxf.new("R2000", units=4)
+    doc.modelspace().add_line((0, 0), (3, 4))
+    doc.saveas(project / "图块.dxf")
+    with chdir(project):
+        writer = STEPControl_Writer()
+        writer.Transfer(BRepPrimAPI_MakeBox(10, 15, 20).Shape(), STEPControl_AsIs)
+        writer.Write("box.step")
+        Path("box.step").rename("零件.step")
     shared = project / "shared.json"
     shared.write_bytes(b'{}')
     subprocess.run(["icacls", str(shared), "/grant", "*S-1-5-32-545:W"], check=True)
@@ -78,7 +95,13 @@ def main():
         py = home / "CodeVerify-Lab/.venv/Scripts/python.exe"
         def run(exe, *args):
             subprocess.run([str(exe), "-Xutf8", "-B", *args], env=env, cwd=SRC, check=True)
-        run(sys.executable, "-I", "prepare.py", "--project", str(project))
+        try:
+            run(sys.executable, "-I", "prepare.py", "--project", str(project))
+        except subprocess.CalledProcessError:
+            for folder in (home, home / "CodeVerify-Lab", project):
+                if folder.is_dir():
+                    subprocess.run(["icacls", str(folder)])
+            raise
         run(py, "-I", "prepare.py", "--cad")
         run(py, "-I", str(Path(__file__).resolve()), "probe")
         run(py, "-m", "unittest", "-v", "test_billing", "test_puzzle", "test_special",
