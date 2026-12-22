@@ -68,9 +68,9 @@ def directory(root):
 
 def validate(root, *, project):
     if os.name == "nt":
-        check(local_windows_path(root))
+        check(root.is_relative_to(HOME) and local_windows_path(root), "请选择用户目录中的本地路径")
         check(all(p.casefold() != "appdata" and not p.casefold().startswith("onedrive")
-                  for p in root.parts))
+                  for p in root.relative_to(HOME).parts), "不授权 AppData 或 OneDrive")
     if project:
         check(root.is_relative_to(HOME), "请选择主目录内的独立项目子目录")
         parts = root.relative_to(HOME).parts

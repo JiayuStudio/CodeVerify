@@ -10,9 +10,9 @@ import win32file as files
 import win32security as sec
 
 
-def require(ok):
+def require(ok, reason="需本地 NTFS 私有目录和单链接文件"):
     if not ok:
-        raise ValueError("只支持当前用户的本地 NTFS 私有目录和普通文件，不接受链接或共享写入")
+        raise ValueError(reason)
 
 
 def private(handle):
@@ -24,16 +24,21 @@ def private(handle):
     finally:
         token.Close()
     acl = sd.GetSecurityDescriptorDacl()
-    require(sd.GetSecurityDescriptorOwner() == user and acl is not None)
+    owner = sd.GetSecurityDescriptorOwner()
+    # Elevated Windows accounts may create files owned by the Administrators group.
+    admin_owner = (sec.ConvertSidToStringSid(owner) == "S-1-5-32-544"
+                   and sec.CheckTokenMembership(None, owner))
+    require(owner == user or admin_owner, "请使用当前用户拥有的目录或文件")
+    require(acl is not None, "文件权限未受保护")
     trusted = {sec.ConvertSidToStringSid(user), "S-1-5-18", "S-1-5-32-544"}
     for i in range(acl.GetAceCount()):
         ace = acl.GetAce(i)
         kind, flags = ace[0]
         if flags & 8 or kind == 1:  # inherit-only or deny
             continue
-        require(kind == 0)
+        require(kind == 0, "无法识别此访问控制项")
         if ace[1] & 0x500D0156:  # generic all/write, delete, change ACL/owner, file mutations
-            require(sec.ConvertSidToStringSid(ace[-1]) in trusted)
+            require(sec.ConvertSidToStringSid(ace[-1]) in trusted, "目录或文件允许其他账户写入")
 
 
 @contextmanager
@@ -45,8 +50,8 @@ def opened(path, folder, own=True):
                                   0x02200000, None)  # backup semantics + open reparse point
         try:
             info = files.GetFileInformationByHandle(handle)
-            require(not info[0] & (0x400 | 0x1000 | 0x40000 | 0x400000))
-            require(bool(info[0] & 0x10) == folder)
+            require(not info[0] & (0x400 | 0x1000 | 0x40000 | 0x400000), "不允许链接、占位文件或脱机目录")
+            require(bool(info[0] & 0x10) == folder, "目录或文件类型不符")
             if own:
                 private(handle)
             if not folder:
@@ -64,9 +69,9 @@ def opened(path, folder, own=True):
 def directory(root):
     home = Path.home()
     require(root.is_relative_to(home) and len(root.drive) == 2 and ".." not in root.parts)
-    require(ctypes.windll.kernel32.GetDriveTypeW(str(root.anchor)) == 3)
+    require(ctypes.windll.kernel32.GetDriveTypeW(str(root.anchor)) == 3, "需要本机固定磁盘")
     try:
-        require(win32api.GetVolumeInformation(root.anchor)[-1] == "NTFS")
+        require(win32api.GetVolumeInformation(root.anchor)[-1] == "NTFS", "请使用 NTFS 卷")
     except pywintypes.error as exc:
         raise PermissionError("无法核实本地卷") from exc
     with ExitStack() as locks:
@@ -87,7 +92,8 @@ def read(anchor, relative, limit):
                 size = (info[5] << 32) | info[6]
                 require(size <= limit)
                 data = files.ReadFile(handle, size)[1] if size else b""
-                require(len(data) == size and files.GetFileInformationByHandle(handle) == info)
+                after = files.GetFileInformationByHandle(handle)
+                require(len(data) == size and after[3:] == info[3:], "文件在读取期间发生变化")
                 return data
 
 

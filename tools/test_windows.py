@@ -61,7 +61,7 @@ def probe():
 
 def main():
     assert os.name == "nt" and __debug__
-    with tempfile.TemporaryDirectory(prefix="cv-preview-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="cv-preview-", dir=Path.home()) as tmp:
         home = Path(tmp)
         env = dict(os.environ, USERPROFILE=str(home), HOME=str(home))
         project = home / "Work/图块 1"
@@ -69,7 +69,8 @@ def main():
         py = home / "CodeVerify-Lab/.venv/Scripts/python.exe"
         def run(exe, *args):
             subprocess.run([str(exe), "-Xutf8", "-B", *args], env=env, cwd=SRC, check=True)
-        run(sys.executable, "-I", "prepare.py", "--project", str(project), "--cad")
+        run(sys.executable, "-I", "prepare.py", "--project", str(project))
+        run(py, "-I", "prepare.py", "--cad")
         run(py, "-I", str(Path(__file__).resolve()), "probe")
         run(py, "-m", "unittest", "-v", "test_billing", "test_puzzle", "test_special",
             "test_review", "test_lab", "test_enhance", "test_cad")
