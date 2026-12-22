@@ -37,6 +37,8 @@ def self_test():
             ("box", "box.stl", cv.BOX_RULES),
             ("wrong_size", "box.stl", dict(cv.BOX_RULES, size_mm=[40, 30, 22])),
             ("outside", "../outside.json", {}),
+            ("source_conflict", data.name, {"requirements": {
+                "source":{"N":"数量必须为3"}, "checks":{"N":{"path":"/count","op":"eq","value":2}}}}),
         ):
             item = inspect(root, name, rules)
             results[tag] = item["status"]
@@ -47,7 +49,7 @@ def self_test():
                            independent="pass", reviewer="step-5")
         results["conflict"] = conflict.get("resolution")
     ok = results == dict(json="pass", wrong_value="fail", box="review", dimensions=True, wrong_size="fail",
-                         outside="unsupported", conflict="confirmed_failure")
+                         outside="unsupported", source_conflict="fail", conflict="confirmed_failure")
     return dict(status="pass" if ok else "fail", checks=results, scope="self-test")
 
 
@@ -85,7 +87,7 @@ def main():
             deps = {n: importlib.util.find_spec(n) is not None for n in ("PIL", "ezdxf", "OCP")}
             deps["dwg2dxf"] = any(os.access(p, os.X_OK) for p in cv.cad.CONVERTERS)
             result = dict(status="pass", scope="dependency-probe", detected=deps,
-                          project_cli=cv.delivery.SPEC, max_bytes=cv.MAX_BYTES, max_rule_chars=cv.MAX_RULE_CHARS)
+                          business=cv.BUSINESS, project_cli=cv.delivery.SPEC, max_bytes=cv.MAX_BYTES, max_rule_chars=cv.MAX_RULE_CHARS)
         else:
             result = inspect(Path.cwd(), args.file, conditions(args.rules),
                              independent=args.independent, reviewer=args.reviewer,

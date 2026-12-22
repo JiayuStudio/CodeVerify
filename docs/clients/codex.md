@@ -1,12 +1,14 @@
 # Codex 接入
 
-[下载四端预览套件 0.11.0-beta.3](../../downloads/JIAYU-CodeVerify-0.11.0-beta.3.zip) · [校验值](../../downloads/SHA256.txt)
+[下载四端预览套件 0.12.0](../../downloads/JIAYU-CodeVerify-0.12.0.zip) · [校验值](../../downloads/SHA256.txt)
 
 ## 安装
 
 需要支持本地插件源的 Codex CLI。从解压后的套件根目录执行命令。项目路径须指向当前用户拥有的独立子目录，授权前先确认其中只有允许检查的文件。
 
 **macOS**
+
+用访达解压完整套件，或使用系统的 `ditto -x -k` 命令。使用 Python 的 zipfile 解压可能丢失启动脚本的执行权限，导致安装成功后看不到 verify_check。若发生这种情况，请按上述方式重新解压已核验的完整包，再从新的目录安装。在源码根目录执行 `test -x codeverify-stepcode/start.sh` 可提前核对。
 
 ~~~sh
 python3 -IB codeverify-stepcode/prepare.py --project "$HOME/Documents/我的测试项目"
@@ -31,6 +33,10 @@ codex plugin add codeverify-lab@jiayu-studio
 在授权项目中新开会话，查看 `/mcp`。要求执行 `verify_capabilities`，核对版本和 `approved_scope=project`。用[正反例](README.md#正反例)调用 `verify_check`，核对报告中实际收到的规则。不要在未授权目录复用上一轮的验收结论。
 
 需要检查文件间的依赖关系时，请先按[项目验收](README.md#项目验收)核对清单。另用 `portable.py project` 命令从标准输入读取清单，MCP 仍限单件。核对文件及分组结果、冲突和待复核项。
+
+## 0.12.0 业务验证
+
+在Codex中调用 verify_capabilities，核对该工具返回的 business 包含 contract、copy、database 和 requirements。按[业务验收](README.md#业务验收)跑票价 80 元的正例和 800 元的反例，再选择要核对的专项。确认版本、规则和原始文件一致，分别列出失败和待查项。SQL 仅检查文本，禁止连接生产库。合同技术项通过仍需核对条款语义。
 
 ## 更新与撤销
 

@@ -29,7 +29,7 @@ import project_scope as access
 import billing_check
 import puzzle_check
 import enhance
-from cv_checks import cad, delivery
+from cv_checks import cad, delivery, writing, db_audit, requirements
 from types import SimpleNamespace
 
 
@@ -81,6 +81,18 @@ EXTENSIONS = set(FORMATS) | {".obj", ".stl"}
 PHOTO_KEYS = {"width", "height", "aspect_ratio", "alpha_bounds"}
 MODEL_KEYS = {"size_mm", "tolerance_mm", "unit"}
 MAX_RULE_CHARS = 4096
+BUSINESS = {
+    "contract": {"formats": [".docx", ".txt", ".md"], "fields": sorted(writing.COMMON | writing.CONTRACT),
+                 "scope": "核指定标签、日期、金额及字面条款。技术符合仍需人工复核全文。"},
+    "copy": {"formats": [".docx", ".txt", ".md"], "fields": sorted(writing.COMMON),
+             "scope": "非空白字符、精确数字串、词句、次数及命名字段。不核实事实来源。"},
+    "database": {"formats": [".json", ".sqlite", ".sqlite3", ".db", ".sql"],
+                 "fields": ["key","before","update","delete","insert","retry","rollback","table","operation"],
+                 "scope": "只读核对单表证据、离线快照或简单 SQL 风险，不执行交付脚本、不连接业务库。"},
+    "requirements": {"formats": [".json", ".txt", ".md"], "fields": ["source", "checks"],
+                     "scope": "原始编号与明确条件逐条核验。仅有限句式可复核原话，人工项保留待查。"},
+}
+RULE_REQUIRED = {".txt", ".md", ".sqlite", ".sqlite3", ".db", ".sql"}
 JSON_RULES = {
     "sokoban": {"kind", "level_count"},
     "time_billing": billing_check.FIELDS | billing_check.OPTIONAL,
@@ -576,15 +588,15 @@ class Sample:
         return io.BytesIO(self.data)
 
 
-VERSION = "0.11.0-beta.3"
+VERSION = "0.12.0"
 
 
 def capabilities():
-    return dict(version=VERSION, edition="portable", project_cli=delivery.SPEC,
+    return dict(version=VERSION, edition="portable", project_cli=delivery.SPEC, business=BUSINESS,
                 reviewer_source="self_reported", max_rule_chars=MAX_RULE_CHARS,
                 reviewers=sorted(enhance.REVIEWERS), contracts=enhance.contracts.FIELDS,
                 indexed_review=enhance.indexed.SPEC, solid="二进制 STL 专项",
-                cad=cad.SPEC, formats=sorted(EXTENSIONS | (cad.FORMATS - ({".dwg"} if os.name == "nt" else set())) | {".wav", ".wave", ".json", ".jsonl", ".ndjson", ".py", ".pyw", ".zip", ".docx", ".xlsx", ".pptx"}),
+                cad=cad.SPEC, formats=sorted(RULE_REQUIRED | EXTENSIONS | (cad.FORMATS - ({".dwg"} if os.name == "nt" else set())) | {".wav", ".wave", ".json", ".jsonl", ".ndjson", ".py", ".pyw", ".zip", ".docx", ".xlsx", ".pptx"}),
                 pillow=importlib.util.find_spec("PIL") is not None,
                 alpha_bounds="方向归一后的闭区间 [左,上,右,下]，左上角为 (0,0)，检查 alpha>0 的原尺寸像素。全透明需复核。",
                 condition_fields=dict(photo=sorted(PHOTO_KEYS), model=sorted(MODEL_KEYS),
@@ -785,6 +797,23 @@ def inspect(raw, rules, scope, reviewer=None, snapshot_cache=None):
             if snapshot_cache is not None:
                 snapshot_cache.append(sample)
         try:
+            business = rules.keys() & BUSINESS.keys()
+            if business:
+                if len(rules) != 1:
+                    raise Unavailable("每次只传一类业务条件")
+                kind = next(iter(business))
+                if suffix not in BUSINESS[kind]["formats"] or not isinstance(rules[kind], dict):
+                    raise Unavailable("业务条件须为对象，且与文件格式对应")
+                if kind in ("contract", "copy"):
+                    # Preserve the structural gate even when comparing text.
+                    if suffix == ".docx":
+                        archive(sample)
+                    return writing.check(sample, kind, rules[kind])
+                if kind == "database":
+                    return db_audit.check(sample, rules[kind])
+                return requirements.check(sample, rules[kind])
+            if suffix in RULE_REQUIRED:
+                raise Unavailable("请明确指定合同、文案、数据库或逐项需求条件")
             if suffix in cad.FORMATS or "cad" in rules:
                 return cad.inspect(sample, rules)
             result = enhance.specialized(sample, rules, reviewer)
@@ -869,7 +898,7 @@ def run(paths, rules=None, scope=None, independent=None, reviewer=None, independ
         summary = "综合：" + summary + " · " + enhance.indexed.describe(details)
         if details["object_status"] == "pass" and state != "pass":
             summary += " · 请核对原判或未决项，勿仅凭综合状态修改对象"
-    elif details.get("check") in ("time_billing", "cad"):
+    elif details.get("check") in ("time_billing", "cad") or rules.keys() & BUSINESS.keys():
         summary += " · " + item["summary"]
     return dict(result, status=state, summary=summary)
 
@@ -994,7 +1023,7 @@ def main():
     checker.add_argument("--independent")
     checker.add_argument("--reviewer")
     checker.add_argument("--independent-scope")
-    checker.add_argument("--rules", type=json.loads, default={})
+    checker.add_argument("--rules", type=lambda raw: json.loads(raw, object_pairs_hook=delivery.unique), default={})
     checker.add_argument("--json", action="store_true")
     sub.add_parser("project", help="从标准输入读取明确授权的项目清单")
     sub.add_parser("demo", help="用临时文件运行离线演示")

@@ -29,3 +29,14 @@
 - 输出 file_bits、group_bits 按 file_order、group_order 编号，1 为所列技术条件通过，0 为不合格，? 为未确认。用 file_counts 和 group_counts 读取合计。技术清单不覆盖主观听审、实物试装或其他独立发现。对照 conflicts、needs_review 及各组 blocked、pending、review，不得自动放行有争议的文件或依赖它的场次。
 - 图片可加 alpha_bounds 数组，顺序为左、上、右、下，从零开始，归一 EXIF 后检查所有非零透明度像素，边界可取。全透明图需复核。pcm_wave 内加 require_signal 为 true 时逐声道检查全程数字静音，8 位以 128 为中点。不能排除极低电平或短促噪声。
 - python_signature 内加 half_up_rates 数组，如 [44100,48000]。仅适用 args 为 ["ms"]、kwonly 为 ["rate"] 的独立毫秒转帧函数。对 0 至 600000 的整数毫秒检查就近取整、恰半进位。仅解释白名单中的单一算术返回式，不执行被验文件。超出支持范围须另验。
+
+## 业务验收
+
+先把原始要求按编号保存，记录独立判断，再读本次成品。每件只选一个规则对象。合同或文案未指定专项时，Word 的通过只表示文件结构正常。不要传入客户隐私、凭据或真实业务库。结果会回显规则，敏感材料在本地脱敏。
+
+- **合同** 用 contract 核对 DOCX、TXT 或 MD 内明确标记的主体、金额、分期、日期、必含和禁用条款。以分为单位。合同技术通过仍需逐条审阅语义和最终签署版本。
+- **文案** 用 copy 核对非空白字符数、精确词句和次数、命名字段及数字串。示例为 {"copy":{"required":["凭票入场"],"forbidden":["免费"],"numbers":["80"]}}。仍须核对事实来源。
+- **数据变更** 用 database 核对独立批准的 key、before、update、insert、delete 与完整写入证据。JSON 的 affected 须和目标行数一致，retry 与 rollback 可设为 true。只用关闭后的 SQLite 独立副本及受控的测试库，SQL 只查风险。禁止让检查器执行写入、接入生产库或把回读样本说成已提交。
+- **逐项需求** 用 requirements 的 source 与 checks 对照编号和成品。如 {"requirements":{"source":{"Q1":"数量必须为2"},"checks":{"Q1":{"path":"/quantity","op":"eq","value":2}}}}。原话只按有限句式核对操作和值。核对路径与未覆盖原文，待审项单列。
+
+使用 --project - 的手机脚本或桌面 project 命令时，逐件看 file_bits、issues 和 needs_review，再核对分组。已核过来源和版本的执行脚本直接按入口调用，避免将整段源码或完整项目回执重复送入模型上下文。保存完整回执，优先提取版本、计数、冲突、失败项与待查内容。

@@ -1,4 +1,10 @@
-# 0.11.0-beta.3 四端验收入口
+# 0.12.0 四端验收入口
+
+在 codeverify-stepcode 目录使用已准备好依赖的 Python 执行 python3 -B -m unittest discover -v。test_writing、test_db_audit、test_requirements 分别覆盖文字、数据库和逐项需求。test_business 处理统一分派、缺漏条件、冲突和混合项目。test_project 在独立主目录使用打包后的 MCP 服务逐件检查四类样本。tools/test_clients.py 在四端打包后运行同一批样本并核对独立重建。tools/test_windows.py 复用同一项目用例。
+
+本次 Mac 本地回归 101 项通过。打包后在独立目录中对 Step Code 和 Codex 各核对 8 件，在 Amoo 与 Step Studio 私有预览中用本版脚本附件核对 52 件及 20 组引用。Windows 通过 Wine 在 Windows 版 Python 3.13.9 下做了 26 项业务规则回归，未复测原生 Windows 安装和目录权限。
+
+## 项目清单回归
 
 运行 [四端打包测试](tools/test_clients.py) 检查各端入口与教程，再按[分端指南](docs/clients/README.md)验证项目清单。Windows x64 本机复测入口为 [test_windows.py](tools/test_windows.py)。请分别记录本机算法回归、已打包脚本调用、实际客户端对话和不支持的范围。下方历史记录沿用当时的版本、样本与统计口径。
 

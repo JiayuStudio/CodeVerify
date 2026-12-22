@@ -177,3 +177,9 @@ python3 -IB codeverify-stepcode/portable.py check examples/after.json --rules "$
 ~~~
 
 [复跑自动化测试](codeverify-stepcode/README.md)　·　[插件总览](README.md)　·　[安装与授权](INSTALL.md)
+
+## 0.12.0 业务条件分派
+
+portable.inspect 在原有文件授权与只读快照之后按单个规则对象分派。writing 读取 Word 包的正文、标签和表格，或 UTF-8 原文。db_audit 先按独立计划推导期望表，再核对独立证据或内存中的 SQLite 副本，SQL 仅做静态提示。requirements 对照 source、checks 中全部编号，在最终字节上核 JSON 路径及严格类型或字面条件。无适用规则的 TXT、MD、SQL、数据库文件返回未覆盖。单件结构检查和正文验收范围分开。
+
+delivery 保留首判，合同符合时技术位 1 与待复核状态可以并存。原始清单须由验收方控制，后续阶段仍需处理争议、未覆盖项和外部副作用。

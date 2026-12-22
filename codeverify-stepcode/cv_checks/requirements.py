@@ -1,0 +1,184 @@
+"""Compare an approved numbered list with one final JSON or text snapshot."""
+from collections import Counter
+from decimal import Decimal, InvalidOperation
+import json
+import re
+
+from .contracts import match, scalar_tree
+
+
+KINDS = {dict: "object", list: "array", int: "integer", Decimal: "number",
+         str: "string", bool: "boolean", type(None): "null"}
+UNARY = {"absent", "exists", "unique", "manual"}
+BINARY = {"eq", "min", "max", "one_of", "unordered", "length", "type",
+          "contains", "forbid", "count"}
+MISSING = object()
+
+
+def require(ok, message="需求编号、路径、操作或条件值无效"):
+    if not ok:
+        raise ValueError(message)
+
+
+def validate(rules, text):
+    require(type(rules) is dict and set(rules) == {"source", "checks"})
+    source, checks = rules["source"], rules["checks"]
+    require(type(source) is dict and type(checks) is dict and source and
+            len(source.keys() | checks.keys()) <= 64)
+    require(all(type(k) is str and re.fullmatch(r"[\w.-]{1,64}", k)
+                for k in [*source, *checks]))
+    require(all(type(s) is str and s.strip() for s in source.values()))
+    for spec in checks.values():
+        require(type(spec) is dict and type(spec.get("op")) is str)
+        op, path, value = spec["op"], spec.get("path", ""), spec.get("value")
+        require(op in UNARY | BINARY)
+        fields = {"op"} | ({"value"} if op in BINARY else set()) | ({"times"} if op == "count" else set())
+        require(set(spec) - {"path"} == fields and scalar_tree(value))
+        require(type(path) is str and (not path or (
+            not text and path.startswith("/") and not re.search(r"~(?![01])", path))))
+        if op in {"min", "max", "length"}:
+            require(type(value) is int and (op != "length" or value >= 0))
+        if op in {"one_of", "unordered"}:
+            require(type(value) is list and (value or op == "unordered"))
+        if op == "type":
+            require(value in KINDS.values())
+        if op == "count":
+            require(type(spec["times"]) is int and spec["times"] >= 0)
+    return source, checks
+
+
+def derive(sentence):
+    """Only interpret complete, unambiguous sentences with a known grammar."""
+    text = sentence.strip().removesuffix("。").strip()
+    m = re.fullmatch(r"数量\s*(必须为|要求为?|等于|为|至少|至多|不少于|不超过)\s*([0-9]+)\s*[条个份件]?", text)
+    if m:
+        op = {"至少": "min", "不少于": "min", "至多": "max", "不超过": "max"}.get(m[1], "eq")
+        return dict(op=op, value=int(m[2]))
+    m = re.fullmatch(r"(?:字数|长度|数组长度)\s*(?:必须为|要求为?|等于|为|恰好)\s*([0-9]+)", text)
+    if m:
+        return dict(op="length", value=int(m[1]))
+    m = re.fullmatch(r"(必须包含|禁止包含)「([^「」]+)」", text)
+    if m:
+        return dict(op="contains" if m[1] == "必须包含" else "forbid", value=m[2])
+    m = re.fullmatch(r"「([^「」]+)」出现\s*([0-9]+)\s*次", text)
+    if m:
+        return dict(op="count", value=m[1], times=int(m[2]))
+    return None
+
+
+def locate(value, path):
+    """A missing leaf is distinct from null. A bad parent never proves absence."""
+    if not path:
+        return value
+    for token in path[1:].split("/"):
+        key = token.replace("~1", "/").replace("~0", "~")
+        if type(value) is dict:
+            value = value.get(key, MISSING)
+        elif type(value) is list and re.fullmatch(r"0|[1-9][0-9]*", key):
+            i = int(key)
+            value = value[i] if i < len(value) else MISSING
+        else:
+            raise LookupError
+    return value
+
+
+def typed(value):
+    """Hash arrays and objects for multiset comparisons without merging 1 and true."""
+    if type(value) is list:
+        return list, tuple(map(typed, value))
+    if type(value) is dict:
+        return dict, frozenset((k, typed(v)) for k, v in value.items())
+    return type(value), value
+
+
+def compare(root, spec):
+    op, target = spec["op"], spec.get("value")
+    try:
+        actual = locate(root, spec.get("path", ""))
+    except LookupError:
+        return False, "父路径缺失、类型错误或数组下标无效"
+    if actual is MISSING:
+        return op == "absent", "路径不存在"
+    kind = KINDS[type(actual)]
+    if op in {"exists", "absent"}:
+        return op == "exists", "路径存在，类型 " + kind
+    if op == "type":
+        return kind == target or (target == "number" and kind == "integer"), "类型 " + kind
+    if op in {"eq", "one_of"}:
+        ok = match(actual, target) if op == "eq" else any(match(actual, x) for x in target)
+        return ok, kind + (" 符合指定值" if ok else " 与指定值或类型不符")
+    if op in {"min", "max"} and kind in {"integer", "number"}:
+        ok = actual >= target if op == "min" else actual <= target
+        return ok, "数值" + ("在边界内" if ok else "超出边界")
+    if op == "length" and kind in {"string", "array", "object"}:
+        return len(actual) == target, f"长度 {len(actual)}"
+    if op in {"contains", "forbid", "count"} and kind in {"string", "array"}:
+        if kind == "string":
+            require(type(target) is str and target, "文本匹配条件应为非空字符串")
+            n = actual.count(target)
+        else:
+            n = sum(match(x, target) for x in actual)
+        ok = n == spec["times"] if op == "count" else (n > 0) == (op == "contains")
+        return ok, f"出现 {n} 次"
+    if op in {"unique", "unordered"} and kind == "array":
+        if op == "unordered":
+            ok = len(actual) == len(target) and Counter(map(typed, actual)) == Counter(map(typed, target))
+            return ok, f"共 {len(actual)} 项，内容及重数" + ("一致" if ok else "不符")
+        require(len(actual) <= 65536, "唯一性检查最多支持 65536 个数组元素")
+        n = len(actual) - len(set(map(typed, actual)))
+        return n == 0, f"多出 {n} 个重复项"
+    return False, f"类型 {kind} 不符合 {op} 所需类型"
+
+
+def distinct(pairs):
+    data = dict(pairs)
+    if len(data) != len(pairs):
+        raise ValueError("JSON 解码后字段重名")
+    return data
+
+
+def reject(_):
+    raise ValueError("JSON 存在非标准数值")
+
+
+def check(sample, rules):
+    require(sample.suffix in {".json", ".md", ".txt"}, "精准需求仅支持 JSON、TXT 和 Markdown")
+    require(len(sample.data) <= 2 * 1024**2, "精准需求单件上限 2 MiB")
+    source, checks = validate(rules, sample.suffix != ".json")
+    try:
+        root = sample.data.decode("utf-8-sig")
+        if sample.suffix == ".json":
+            root = json.loads(root, object_pairs_hook=distinct, parse_float=Decimal, parse_constant=reject)
+    except (ValueError, InvalidOperation) as error:
+        msg = "JSON 含重复键" if str(error) == "JSON 解码后字段重名" else "文件格式、编码或数值无效"
+        return dict(status="fail", summary=msg, details=dict(technical_pass=False, records={}),
+                    issues=[dict(expected="可解析的 UTF-8 交付文件", actual=msg, next="检查原件后重试")])
+
+    records, issues = {}, []
+    for key in dict.fromkeys([*source, *checks]):
+        spec = checks.get(key)
+        derived = derive(source[key]) if key in source else None
+        linked = False
+        if key not in source:
+            status, actual = "fail", "条件编号未经原始清单批准"
+        elif not spec:
+            status, actual = "review", "原始需求缺少验收条件"
+        elif spec["op"] == "manual":
+            status, actual = "review", "原始需求须人工确认"
+        elif derived and not match(derived, {k: v for k, v in spec.items() if k != "path"}):
+            status, actual = "fail", "条件与原句中的操作或目标值不符"
+        else:
+            linked = bool(derived)
+            ok, actual = compare(root, spec)
+            status = "pass" if ok else "fail"
+        records[key] = dict(status=status, source_checked=linked, actual=actual)
+        if status != "pass":
+            issues.append(dict(expected=f"满足原始需求 {key}", actual=actual,
+                               next="先对照原文、条件与目标路径，再复核成品"))
+    failed = [k for k, row in records.items() if row["status"] == "fail"]
+    review = [k for k, row in records.items() if row["status"] == "review"]
+    status = "fail" if failed else "review" if review else "pass"
+    summary = f"原始需求 {len(source)} 项，失败 {len(failed)} 项，待确认 {len(review)} 项"
+    return dict(status=status, summary=summary, issues=issues,
+                details=dict(technical_pass=status == "pass", records=records, failed=failed, pending=review,
+                             scope="仅按已给条件检查。source_checked 仅表示按固定原句复核了操作和目标值，不核实路径与原文来源。"))

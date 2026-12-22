@@ -174,9 +174,18 @@ class ScopeTests(unittest.TestCase):
                     caps = (await client.call_tool("verify_capabilities", {})).structuredContent
                     self.assertEqual(caps["approved_scope"], "project")
                     self.assertEqual(caps["max_files"], 1)
-                    self.assertEqual(caps["version"], "0.11.0-beta.3")
+                    self.assertEqual(caps["version"], "0.12.0")
                     self.assertIn("time_billing", caps["condition_fields"])
                     self.assertIn("sokoban", caps["condition_fields"])
+                    from test_business import samples
+                    self.assertEqual(set(caps["business"]), {"copy","contract","database","requirements"})
+                    for filename, text, rules, expected in samples():
+                        f = self.project / filename
+                        f.write_text(text, encoding="utf-8")
+                        args = {"paths":[str(f)],"rules":rules}
+                        result = (await client.call_tool("verify_check", args)).structuredContent
+                        self.assertEqual(result["status"], expected, result)
+                        self.assertEqual(f.read_text(encoding="utf-8"), text)
                     from test_special import cases
                     for data, conditions, expected, method in cases():
                         raw = json.dumps(data).encode()

@@ -27,3 +27,7 @@ python3 -IB tools/build_release.py
 3. 对照[四端教程](docs/clients/README.md)逐端执行。Step Code 和 Codex 各自验证安装、新会话、通过、失败与授权撤销。Step Studio 验证最新私有技能预览的真实工具输出。Amoo 验证附件哈希、自检、新会话复用及实际文件正反例。
 4. 在本版测试记录逐项列出通过、失败或未验证的入口、运行环境和依赖。桌面 CI、打包测试和旧版回执均不能替代本版平台实测。缺项不得标成已实测支持。更新安装、验证、升级与撤销说明，跨端差异须在首页标注。
 5. 仓库预览下载区随版本同步。先将上一版 downloads 目录移到仓库外保留，在源码仓库执行 `python3 -IB tools/preview.py --export`，同步首页、分端教程的版本链接。导出后用 `python3 -IB tools/preview.py` 检验下载件与源码，执行 `python3 -IB benchmarks/clients/replay.py` 重放移动端历史答卷。新版本实测应单独留档。公开前检查清单、压缩成员、提交身份、隐私与许可。
+
+## 四项业务回归
+
+每版同步维护四端教程、三篇专项说明、安装与能力探测。检查源代码、压缩包和手机脚本所列 business 均包含 contract、copy、database 和 requirements。以独立测试项目验证正常与异常输入、范围外数据、待审和冲突状态。需重新核实 Windows 实机、手机端执行与模型实测结果，勿将本地回放当作端上实测。

@@ -17,6 +17,7 @@ import build_mobile
 GUIDES = ("docs/clients/README.md", "docs/clients/step-code.md", "docs/clients/codex.md",
           "docs/clients/step-studio.md", "docs/clients/amoo.md")
 DOCS = GUIDES + (
+    "docs/writing.md", "docs/database.md", "docs/requirements.md",
     "tools/build_mobile.py", "tools/test_clients.py", "mobile/amoo.py", "mobile/SKILL.md",
     "mobile/rules.md", "mobile/scripts/verify.py", "mobile/__main__.py",
     ".agents/plugins/marketplace.json", "benchmarks/cases.json", "benchmarks/results.json",
@@ -35,6 +36,7 @@ DEVELOPMENT = (
     "windows_scope.py", "windows_setup.py", "plugin.json", "mcp.json", "test_enhance.py", "test_review.py",
     ".gitignore", "PRINCIPLES.md", "README.md", "experiment.py", "pack.py",
     "prepare.py", "requirements.txt", "test_billing.py", "test_lab.py",
+    "test_writing.py", "test_db_audit.py", "test_requirements.py", "test_business.py",
     "test_contract_plus.py", "test_image_plus.py", "test_delivery.py",
     "requirements-cad.txt", "test_cad.py", "test_project.py", "test_puzzle.py", "test_special.py",
 )

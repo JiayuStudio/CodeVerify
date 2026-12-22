@@ -61,7 +61,10 @@ def assets():
     script, raw = amoo()
     version = json.loads((PLUGIN / "step.plugin.json").read_bytes())["version"]
     code = "CodeVerify-" + version + ".py"
-    project = ("项目验收使用独立入口。先保留逐件初判，按我批准的文件和依赖清单生成 plan.json，不从待验成品提取规则。"
+    project = ("0.12.0 的 business 字段应有 contract、copy、database、requirements。"
+               "依原始委托逐件选一类规则，合同技术通过仍需复核语义。数据库只验批准的脱敏快照、回读证据或静态 SQL，禁止联网写库。"
+               "需求按原始编号映射，数量冲突自检应为 source_conflict=fail。"
+               "项目验收使用独立入口。先保留逐件初判，按我批准的文件和依赖清单生成 plan.json，不从待验成品提取规则。"
                "核对清单无误后，仅在这些附件所在的专用目录执行 python3 -IB 加脚本绝对路径，再加 --project - < plan.json。"
                "返回 file_bits 和 group_bits，逐项列出证据、冲突和待复核内容，不能把技术检查当作最终放行。")
     studio = f"""【手机插件构建器】附加 {script}，只复制下面一段。

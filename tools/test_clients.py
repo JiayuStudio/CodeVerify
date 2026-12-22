@@ -63,6 +63,17 @@ def probe_project(path, cwd, *, mobile=False):
     plan["reviewer"] = "step-5"
     conflict = run(1, "10", "100")
     assert conflict["conflicts"] == ["R2"] and conflict["files"]["R2"]["secondary"]["bit"] == "0"
+    from test_business import samples
+    tasks = samples()
+    for name, text, rules, status in tasks:
+        (cwd / name).write_text(text, encoding="utf-8")
+    plan = dict(files={k:dict(name=n, rules=r) for k,(n,t,r,s) in zip("HWDQ", tasks)},
+                groups={"first":["H","W"],"second":["D","Q"]})
+    row = run(1,"1100","10")
+    assert row["needs_review"] == ["H"] and row["groups"]["first"]["review"] == ["H"]
+    for name, text, rules, status in tasks:
+        assert (cwd / name).read_text(encoding="utf-8") == text
+        (cwd / name).unlink()
     a.unlink()
     b.unlink()
 

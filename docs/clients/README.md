@@ -1,6 +1,6 @@
 # CodeVerify 分端接入
 
-[下载四端预览套件 0.11.0-beta.3](../../downloads/JIAYU-CodeVerify-0.11.0-beta.3.zip) · [校验值](../../downloads/SHA256.txt)
+[下载四端预览套件 0.12.0](../../downloads/JIAYU-CodeVerify-0.12.0.zip) · [校验值](../../downloads/SHA256.txt)
 
 | 入口 | 交付物 | 在哪里执行 |
 |---|---|---|
@@ -15,7 +15,7 @@
 
 ## 只下载手机所需文件
 
-[两端共用脚本](../../downloads/CodeVerify-Amoo-0.11.0-beta.3.py.txt) · [Step Studio 指令](../../downloads/Step-Studio-接入.txt) · [Amoo 指令](../../downloads/Amoo-接入.txt)
+[两端共用脚本](../../downloads/CodeVerify-Amoo-0.12.0.py.txt) · [Step Studio 指令](../../downloads/Step-Studio-接入.txt) · [Amoo 指令](../../downloads/Amoo-接入.txt)
 
 若浏览器直接显示源码，请使用下载文件功能保留原始字节，避免复制粘贴改变换行。文件名、哈希与接入文本须来自同一版。
 
@@ -27,6 +27,31 @@
 2. 保持文件不变，用 `{"json_exact":{"count":38}}` 检查，应返回 `fail`。上一轮的结果不能沿用。
 3. 桌面用 `verify_check`，传入 paths 数组与 rules 对象。Studio 和 Amoo 调用脚本，使用 `--file sample.json --rules '{"json_exact":{"count":37}}'`。手机端退出码应分别为 0 和 1。
 4. 确认版本、实际文件和规则一致。未执行、未覆盖和缺权限都不能算通过。
+
+## 业务验收
+
+四端均使用同一份规则对象。先按照原始委托独立审阅，再让助手调用已核实为 0.12.0 的入口，核对实际检查项和待审项。手机只传获准由平台处理的脱敏资料，真实客户资料优先在本地处理。
+
+| 要验的内容 | 传给单件 rules 的对象 | 支持文件 |
+|---|---|---|
+| [合同](../writing.md) | contract | DOCX、UTF-8 TXT 或 MD |
+| [文案](../writing.md) | copy | DOCX、UTF-8 TXT 或 MD |
+| [数据库](../database.md) | database | 全量证据 JSON、关闭后的独立 SQLite 快照、单条简单 SQL |
+| [精确需求](../requirements.md) | requirements | JSON、UTF-8 TXT 或 MD |
+
+在新测试目录创建 notice.txt，写入“票价80元，凭票入场”。使用下方条件应通过。把票价改为 800 元，保持条件不变，应失败。
+
+~~~json
+{"copy":{"required":["凭票入场"],"forbidden":["免费"],"numbers":["80"]}}
+~~~
+
+桌面让助手将文件路径放入 verify_check 的 paths 数组，上方整个对象传给 rules。手机在放有示例的目录把 VERIFY 指向校验过的脚本，执行下方命令。
+
+~~~sh
+python3 -IB "$VERIFY" --file notice.txt --rules '{"copy":{"required":["凭票入场"],"forbidden":["免费"],"numbers":["80"]}}'
+~~~
+
+每件条件序列化后上限 4096 字符，一次只用一个专项。不能为满足大小限制截掉未授权变动的行。项目核对由验收方提供独立清单，保存完整回执，按需提取摘要。明确说出只验了哪些字面和结构条件。精确规则、合同技术位、数据库回读均不能替代对真实业务来源的核查。
 
 ## 项目验收
 
