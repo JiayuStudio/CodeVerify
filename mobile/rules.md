@@ -1,6 +1,6 @@
 # 附件检查规则
 
-每次一份当前目录下的普通文件，最大 16 MiB。条件 JSON 序列化后最多 4096 字符。仅传用户确认的参数，不传凭据。文件过大或环境不支持时改在可信桌面检查原件。
+单件模式每次一份当前目录下的普通文件，最大 16 MiB。条件 JSON 序列化后最多 4096 字符。仅传用户确认的参数，不传凭据。文件过大或环境不支持时改在可信桌面检查原件。
 
 | 目标 | 条件结构 |
 |---|---|
@@ -17,3 +17,15 @@
 逐项回放输入须带原始编号、输入数据和首判，不能用待验答案替代原始数据。逐项结果用 object_status 判断成品，用 original_accuracy 和 final_accuracy 分别表示原判及复审。综合状态保留独立验收中的失败。
 
 复核模式由调用方声明。只在真实首判存在时传 --independent pass、fail 或 review 及 --reviewer。Step 5、Sol、Terra、Luna 可在冲突时复验，使用 step-5、gpt-6.2-sol、gpt-6.1-terra、gpt-6-luna。其他型号传 unknown。仅按提供的证据判断。
+
+### 项目清单与专项字段
+
+~~~json
+{"files":{"R1":{"name":"route.json","rules":{"json_exact":{"armed":true}},"independent":"pass","evidence":"fail"}},"groups":{"StageA":["R1"]}}
+~~~
+
+- 只从标准输入接收批准的 UTF-8 JSON，最多 512 KiB。files 以编号为键，1 至 64 件，每件必须有当前目录文件名和明确规则。groups 列出最多 128 组依赖。可附 expected_groups 对照原始清单，逐组核对缺失和多余编号。文件名不能重复，不递归寻找文件。
+- independent 为已保留的原判，evidence 为文字证据对应的结论，均可省略或传 pass、fail、review。顶层 reviewer 仅按已知型号填写，默认 unknown。增强型号遇冲突时用同一份快照按相同规则复算一次。其余只标记冲突。复算不能证明原始条件正确。
+- 输出 file_bits、group_bits 按 file_order、group_order 编号，1 为所列技术条件通过，0 为不合格，? 为未确认。用 file_counts 和 group_counts 读取合计。技术清单不覆盖主观听审、实物试装或其他独立发现。对照 conflicts、needs_review 及各组 blocked、pending、review，不得自动放行有争议的文件或依赖它的场次。
+- 图片可加 alpha_bounds 数组，顺序为左、上、右、下，从零开始，归一 EXIF 后检查所有非零透明度像素，边界可取。全透明图需复核。pcm_wave 内加 require_signal 为 true 时逐声道检查全程数字静音，8 位以 128 为中点。不能排除极低电平或短促噪声。
+- python_signature 内加 half_up_rates 数组，如 [44100,48000]。仅适用 args 为 ["ms"]、kwonly 为 ["rate"] 的独立毫秒转帧函数。对 0 至 600000 的整数毫秒检查就近取整、恰半进位。仅解释白名单中的单一算术返回式，不执行被验文件。超出支持范围须另验。

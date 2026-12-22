@@ -1,6 +1,6 @@
 # Step Code 接入
 
-[下载四端预览套件 0.11.0-beta.2](https://github.com/JiayuStudio/CodeVerify/raw/refs/heads/main/downloads/JIAYU-CodeVerify-0.11.0-beta.2.zip) · [校验值](https://github.com/JiayuStudio/CodeVerify/blob/main/downloads/SHA256.txt)
+[下载四端预览套件 0.11.0-beta.3](../../downloads/JIAYU-CodeVerify-0.11.0-beta.3.zip) · [校验值](../../downloads/SHA256.txt)
 
 ## 安装
 
@@ -14,6 +14,8 @@
 ## 验证
 
 重开会话，查看 `/mcp`。让助手调用 `verify_capabilities` 并确认 `approved_scope=project` 和版本。再运行[正反例](README.md#正反例)。验收时查看 `verify_check` 的文件名、规则和结果，单靠开关状态无法确认工具是否运行。
+
+多件文件共同影响同一场次时，按[项目验收](README.md#项目验收)核对清单后另用 `portable.py project` 命令检查。MCP 仍限单件。请按文件名核对每个受影响的场次，并处理所有冲突和未覆盖项。
 
 ## 更新与撤销
 

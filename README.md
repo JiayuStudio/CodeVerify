@@ -6,13 +6,18 @@ JIAYU CodeVerify 是一款 **AI 交付验收插件**。它按你的原始要求�
 
 **Mac（macOS）和 Windows** 可在 Step Code、Codex 中只读检查授权项目。**Step Studio 和手机 Amoo** 可在各自的工作区检查你指定的附件。
 
-[下载四端预览套件 v0.11.0-beta.2](https://github.com/JiayuStudio/CodeVerify/raw/refs/heads/main/downloads/JIAYU-CodeVerify-0.11.0-beta.2.zip) · [SHA-256 校验值](https://github.com/JiayuStudio/CodeVerify/blob/main/downloads/SHA256.txt) · [Mac 正式版 v0.10.0](https://github.com/JiayuStudio/CodeVerify/releases/tag/v0.10.0)
+[下载四端预览套件 v0.11.0-beta.3](./downloads/JIAYU-CodeVerify-0.11.0-beta.3.zip) · [SHA-256 校验值](./downloads/SHA256.txt) · [Mac 正式版 v0.10.0](https://github.com/JiayuStudio/CodeVerify/releases/tag/v0.10.0)
 
 [最近更新](#最近更新) · [实测结果](#实测结果) · [支持范围](#支持范围) · [Mac](#mac) · [Windows](#windows) · [Step Studio](#step-studio) · [Amoo](#amoo) · [首次验收](#首次验收)
 
 ## 最近更新
 
-**v0.11.0-beta.2 · 四端预览版**
+**v0.11.0-beta.3 · 四端预览版**
+
+- **项目验收**　按经确认的清单核对每件文件和依赖它的场次，自动汇总技术检查结果，保留首判和冲突，避免人工抄写错位。[项目清单与命令](docs/clients/README.md#项目验收)
+- **图片、音频与控制脚本**　兼容旧版 Pillow 的方向校正，增加透明图层安全区、PCM 整轨静音和毫秒转采样帧的半帧进位检查。
+
+**v0.11.0-beta.2 · 上一版适配记录**
 
 - **Mac** 上的 Step Code 和 Codex 共用项目授权。两端已在隔离环境试装，实测能发现游戏回放漏记的碰撞，并拒绝读取项目外的文件。
 - **Windows x64** 新增本机安装、目录权限检查和中文路径支持。DXF、STEP 已通过正反例测试。
@@ -21,6 +26,8 @@ JIAYU CodeVerify 是一款 **AI 交付验收插件**。它按你的原始要求�
 **[v0.10.0 · 最新正式版](https://github.com/JiayuStudio/CodeVerify/releases/tag/v0.10.0)** 新增 DXF、DWG 图块坐标与 STEP 实体、体积、间隙验收，附 72 道 CAD 题的逐题结果与复算脚本。
 
 ## 实测结果
+
+下面保留各版基准结果。每组分数仅反映对应版本、输入与测试流程。
 
 ### Step 5 桌面端
 
@@ -54,9 +61,9 @@ Amoo 纠正了两处装配误判，一对分离的四面体被误拒，一对相
 | DXF、DWG | 图块变换后的坐标、图元数量、文字残留、直线和圆弧几何 |
 | STEP、STP | 实体有效性、外形尺寸、体积、装配间隙和干涉 |
 | STL、OBJ | 网格尺寸和几何，二进制 STL 还可检查封闭性 |
-| Python、JSON | 函数签名、数据结构和指定值 |
+| Python、JSON | 函数签名、时间转帧的静态检查、数据结构和指定值 |
 | 游戏数据 | 推箱子关卡可解性、碰撞回放的事件顺序和时间 |
-| 图片、PCM WAV、XLSX、PPTX | 图像尺寸与比例、音频采样参数与帧数、文档包结构 |
+| 图片、PCM WAV、XLSX、PPTX | 图像尺寸、比例与透明安全区，音频参数、帧数与声道静音、文档包结构 |
 
 **模型适配**　Step 5、GPT-6.2 Sol、GPT-6.1 Terra 和 GPT-6 Luna 在首判与实测的通过、失败结论冲突时自动复验一次。Step 5 另支持按编号核对装配和碰撞回放。GPT-6.3 Astra 和未知型号可获取补充测量数据与差异记录。型号由调用方声明。
 
@@ -75,7 +82,7 @@ mkdir -m 700 "$HOME/Documents/CodeVerify-Demo" &&
 python3 -IB codeverify-stepcode/prepare.py --project "$HOME/Documents/CodeVerify-Demo"
 ~~~
 
-- **Step Code**　在插件页导入套件内的 `codeverify-lab-0.11.0-beta.2.zip`，保留内层 ZIP 的压缩状态。
+- **Step Code**　在插件页导入套件内的 `codeverify-lab-0.11.0-beta.3.zip`，保留内层 ZIP 的压缩状态。
 - **Codex CLI**　在同一终端执行以下两行。
 
 ~~~sh
@@ -103,17 +110,17 @@ codex plugin marketplace add "$HOME\CodeVerify-Lab\windows"
 codex plugin add codeverify-lab@jiayu-studio
 ~~~
 
-启用 DXF 和 STEP 可再运行 `py -3.13 -IB .\codeverify-stepcode\prepare.py --cad`。Windows 暂不支持 DWG 转换。已在 Windows Server 2025 验证安装、权限和两端 MCP 通信，桌面界面未实测。[Windows 安装详解](WINDOWS.md)
+启用 DXF 和 STEP 可再运行 `py -3.13 -IB .\codeverify-stepcode\prepare.py --cad`。Windows 暂不支持 DWG 转换。beta.2 已在 Windows Server 2025 验证安装、权限和两端 MCP 通信，桌面界面未实测。[Windows 安装详解](WINDOWS.md)
 
 ### Step Studio
 
-1. 下载[共用脚本 .py.txt](https://github.com/JiayuStudio/CodeVerify/raw/refs/heads/main/downloads/CodeVerify-Amoo-0.11.0-beta.2.py.txt)和[Step Studio 接入指令](https://github.com/JiayuStudio/CodeVerify/raw/refs/heads/main/downloads/Step-Studio-接入.txt)。
+1. 下载[共用脚本 .py.txt](./downloads/CodeVerify-Amoo-0.11.0-beta.3.py.txt)和[Step Studio 接入指令](./downloads/Step-Studio-接入.txt)。
 2. 手机端切换到「插件构建器」，点「＋ → 文件」附加脚本，粘贴指令中的手机段落，创建私有插件。实测版本 1.0.4 不接收 ZIP。
 3. 项目名可用 **JyCodeVerify**，插件显示名用 **JyVerify**。在「预览」中核对脚本哈希、自检和实际执行记录，无需上架。[Step Studio 详细教程](docs/clients/step-studio.md)
 
 ### Amoo
 
-1. 下载[共用脚本 .py.txt](https://github.com/JiayuStudio/CodeVerify/raw/refs/heads/main/downloads/CodeVerify-Amoo-0.11.0-beta.2.py.txt)和[Amoo 接入指令](https://github.com/JiayuStudio/CodeVerify/raw/refs/heads/main/downloads/Amoo-接入.txt)。
+1. 下载[共用脚本 .py.txt](./downloads/CodeVerify-Amoo-0.11.0-beta.3.py.txt)和[Amoo 接入指令](./downloads/Amoo-接入.txt)。
 2. 在新对话点「＋ → 文件」，把脚本和首次安装指令一起发送。核对字节数、SHA-256 和自检结果。
 3. 另开对话发送「新会话」指令，要求调用已保存的脚本。[Amoo 详细教程](docs/clients/amoo.md)
 

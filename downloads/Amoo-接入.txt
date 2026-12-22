@@ -1,7 +1,7 @@
-【首次安装】把下面一段和 CodeVerify-Amoo-0.11.0-beta.2.py.txt 一起发给 Amoo。
+【首次安装】把下面一段和 CodeVerify-Amoo-0.11.0-beta.3.py.txt 一起发给 Amoo。
 
-请在当前执行工作区核对附件字节数 167644 及 SHA-256 02020a29b107d74eaef5f522b6415e238f2cd44a3120685889eb54712e339096。两者一致时原样保存为 CodeVerify-0.11.0-beta.2.py。已有同名同内容可复用，内容不同停止，不要覆盖。分别执行 python3 -IB CodeVerify-0.11.0-beta.2.py --self-test 和 python3 -IB CodeVerify-0.11.0-beta.2.py --capabilities。请给出版本、真实 JSON 和退出码。自检含刻意设置的坏样本，wrong_value、wrong_size 应为 fail，box 应为 review，outside 应为 unsupported，conflict 应为 confirmed_failure，整体应为 pass。不要安装依赖或联网。
+请在当前执行工作区核对附件字节数 185950 及 SHA-256 e0afff007b2c7c2f315896e26707629e6396e51c144af13e524712f59f75679f。两者一致时原样保存为 CodeVerify-0.11.0-beta.3.py。已有同名同内容可复用，内容不同停止，不要覆盖。分别执行 python3 -IB CodeVerify-0.11.0-beta.3.py --self-test 和 python3 -IB CodeVerify-0.11.0-beta.3.py --capabilities。请给出版本、真实 JSON 和退出码。自检含刻意设置的坏样本，wrong_value、wrong_size 应为 fail，box 应为 review，outside 应为 unsupported，conflict 应为 confirmed_failure，整体应为 pass。不要安装依赖或联网。
 
 【新会话】单独发下面一段。
 
-请调用工作区的 CodeVerify-0.11.0-beta.2.py，先用 --self-test 回报版本和退出码。只对我明确指定且允许交给平台处理的单个附件执行检查。先保留原始要求和独立判断，在附件目录调用 python3 -IB 加脚本绝对路径，传 --file 文件名和 --rules JSON。不要运行待测文件，不自动安装依赖。报告实际条件、实测值、差异和未覆盖项，缺少工具或权限时不得宣称通过。
+请调用工作区的 CodeVerify-0.11.0-beta.3.py，先用 --self-test 回报版本和退出码。只检查我明确指定且允许交给平台处理的附件。先保留原始要求和独立判断，单件验收在附件目录调用 python3 -IB 加脚本绝对路径，传 --file 文件名和 --rules JSON。项目验收使用独立入口。先保留逐件初判，按我批准的文件和依赖清单生成 plan.json，不从待验成品提取规则。核对清单无误后，仅在这些附件所在的专用目录执行 python3 -IB 加脚本绝对路径，再加 --project - < plan.json。返回 file_bits 和 group_bits，逐项列出证据、冲突和待复核内容，不能把技术检查当作最终放行。不要运行待测文件，不自动安装依赖。报告实际条件、实测值、差异和未覆盖项，缺少工具或权限时不得宣称通过。

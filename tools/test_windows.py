@@ -49,6 +49,9 @@ def probe():
     base = home / "CodeVerify-Lab/windows"
     project = home / "Work/图块 1"
     import ezdxf
+    sys.path.insert(0, str(ROOT / "tools"))
+    from test_clients import probe_project
+    probe_project(SRC / "portable.py", project)
     from contextlib import chdir
     from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox
     from OCP.STEPControl import STEPControl_Writer, STEPControl_AsIs
@@ -105,7 +108,8 @@ def main():
         run(py, "-I", "prepare.py", "--cad")
         run(py, "-I", str(Path(__file__).resolve()), "probe")
         run(py, "-m", "unittest", "-v", "test_billing", "test_puzzle", "test_special",
-            "test_review", "test_lab", "test_enhance", "test_cad")
+            "test_review", "test_lab", "test_enhance", "test_cad",
+            "test_contract_plus", "test_image_plus", "test_delivery")
         for script in ("benchmarks/replay.py", "benchmarks/cad/replay.py"):
             run(py, "-I", str(ROOT / script))
 

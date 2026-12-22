@@ -33,6 +33,40 @@ def execute(path, cwd, expected, *args):
     return result
 
 
+def probe_project(path, cwd, *, mobile=False):
+    # Same plan across CLI, extracted scripts and Windows. One asset is shared.
+    a, b = cwd / "routeA.json", cwd / "routeB.json"
+    a.write_bytes(b'{"n":2}')
+    b.write_bytes(b'{"n":3}')
+    files = {tag: dict(name=file.name, rules={"json_exact": {"n": count}})
+             for tag, file, count in (("R1", a, 2), ("R2", b, 3))}
+    plan = dict(files=files, groups={"HallA": ["R1"], "HallB": ["R1", "R2"], "HallC": ["R2"]})
+    options = ["--project", "-"] if mobile else ["project"]
+
+    def run(code, bits, groups):
+        p = subprocess.run([sys.executable, "-IB", str(path), *options], cwd=cwd,
+                           input=json.dumps(plan).encode(), capture_output=True, timeout=50)
+        assert p.returncode == code, (path.name, p.returncode, p.stderr[-500:], p.stdout[:400])
+        row = json.loads(p.stdout)
+        assert row["file_bits"] == bits and row["group_bits"] == groups, row
+        assert row["version"] == cv.VERSION, row
+        assert a.read_bytes() == b'{"n":2}' and b.read_bytes() == b'{"n":3}'
+        return row
+
+    run(0, "11", "111")
+    plan["expected_groups"] = dict(plan["groups"], HallA=["R2"])
+    mismatch = run(1, "11", "011")["groups"]["HallA"]
+    assert mismatch["missing"] == ["R2"] and mismatch["extra"] == ["R1"]
+    del plan["expected_groups"]
+    files["R2"].update(independent="pass", evidence="fail")
+    files["R2"]["rules"]["json_exact"]["n"] = 4
+    plan["reviewer"] = "step-5"
+    conflict = run(1, "10", "100")
+    assert conflict["conflicts"] == ["R2"] and conflict["files"]["R2"]["secondary"]["bit"] == "0"
+    a.unlink()
+    b.unlink()
+
+
 def main():
     if not __debug__:
         raise SystemExit("Run without optimization")
@@ -42,7 +76,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         bundle = Path(tmp).resolve() / "suite"
         work = bundle.parent / "test inputs"
-        work.mkdir()
+        work.mkdir(mode=0o700)
         with zipfile.ZipFile(io.BytesIO(data)) as outer:
             verify(outer)
             outer.extractall(bundle)
@@ -56,10 +90,12 @@ def main():
         assert json.loads((plugin / "mcp.json").read_bytes())["mcpServers"]["codeverify-lab"]["command"] == "./start.sh"
         for guide in kit.GUIDES[1:]:
             assert Path(guide).name in (bundle / kit.GUIDES[0]).read_text(encoding="utf-8")
+            assert "README.md#项目验收" in (bundle / guide).read_text(encoding="utf-8")
         skill = bundle / f"CodeVerify-Skill-{version}.zip"
         phone = bundle / f"CodeVerify-Amoo-{version}.py.txt"
         for attachment, prompt in [(skill, "Step-Studio-接入.txt"), (phone, "Amoo-接入.txt")]:
             text = (bundle / prompt).read_text(encoding="utf-8")
+            assert "--project - < plan.json" in text
             assert attachment.name in text and hashlib.sha256(attachment.read_bytes()).hexdigest() in text
         studio = (bundle / "Step-Studio-接入.txt").read_text(encoding="utf-8")
         assert "JyVerify" in studio and phone.name in studio
@@ -81,7 +117,9 @@ def main():
         original = b'{"count":37}'
         sample.write_bytes(original)
         (work / "link.json").symlink_to(sample)
+        probe_project(plugin / "portable.py", work)
         for entry in (skill, unpacked / "scripts/verify.py", phone):
+            probe_project(entry, work, mobile=True)
             assert execute(entry, work, 0, "--self-test")["scope"] == "self-test"
             assert execute(entry, work, 0, "--capabilities")["scope"] == "dependency-probe"
             target = ("--file", sample.name, "--rules")
@@ -93,7 +131,7 @@ def main():
             for bad in ("link.json", "../other.json", "secret.json", str(sample)):
                 execute(entry, work, 2, "--file", bad)
             assert sample.read_bytes() == original
-            print(entry.name, "self-test, capabilities, pass, conflict, invalid inputs OK")
+            print(entry.name, "self-test, capabilities, project, pass, conflict, invalid inputs OK")
         subprocess.run([sys.executable, "-IB", "benchmarks/clients/replay.py",
                         "--entry", str(phone)], cwd=bundle, check=True)
         subprocess.run([sys.executable, "-IB", "tools/build_release.py"], cwd=bundle, check=True)

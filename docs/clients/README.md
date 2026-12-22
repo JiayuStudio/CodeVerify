@@ -1,6 +1,6 @@
 # CodeVerify 分端接入
 
-[下载四端预览套件 0.11.0-beta.2](https://github.com/JiayuStudio/CodeVerify/raw/refs/heads/main/downloads/JIAYU-CodeVerify-0.11.0-beta.2.zip) · [校验值](https://github.com/JiayuStudio/CodeVerify/blob/main/downloads/SHA256.txt)
+[下载四端预览套件 0.11.0-beta.3](../../downloads/JIAYU-CodeVerify-0.11.0-beta.3.zip) · [校验值](../../downloads/SHA256.txt)
 
 | 入口 | 交付物 | 在哪里执行 |
 |---|---|---|
@@ -11,9 +11,11 @@
 
 桌面支持 macOS 与 [Windows x64 预览](../../WINDOWS.md)。手机与 Studio 不继承桌面目录授权，也不需要连接桌面 MCP。只有经同意的文件才能交给平台处理。
 
+已经解压套件的用户可直接使用根目录中的脚本和接入指令，下载链接供仓库浏览时使用。
+
 ## 只下载手机所需文件
 
-[两端共用脚本](https://github.com/JiayuStudio/CodeVerify/raw/refs/heads/main/downloads/CodeVerify-Amoo-0.11.0-beta.2.py.txt) · [Step Studio 指令](https://github.com/JiayuStudio/CodeVerify/raw/refs/heads/main/downloads/Step-Studio-接入.txt) · [Amoo 指令](https://github.com/JiayuStudio/CodeVerify/raw/refs/heads/main/downloads/Amoo-接入.txt)
+[两端共用脚本](../../downloads/CodeVerify-Amoo-0.11.0-beta.3.py.txt) · [Step Studio 指令](../../downloads/Step-Studio-接入.txt) · [Amoo 指令](../../downloads/Amoo-接入.txt)
 
 若浏览器直接显示源码，请使用下载文件功能保留原始字节，避免复制粘贴改变换行。文件名、哈希与接入文本须来自同一版。
 
@@ -25,3 +27,51 @@
 2. 保持文件不变，用 `{"json_exact":{"count":38}}` 检查，应返回 `fail`。上一轮的结果不能沿用。
 3. 桌面用 `verify_check`，传入 paths 数组与 rules 对象。Studio 和 Amoo 调用脚本，使用 `--file sample.json --rules '{"json_exact":{"count":37}}'`。手机端退出码应分别为 0 和 1。
 4. 确认版本、实际文件和规则一致。未执行、未覆盖和缺权限都不能算通过。
+
+## 项目验收
+
+一项演出可能同时依赖多份交付文件。请从原始技术单独立整理清单，核对场次与文件的对应关系，保留助手的首判。在专用目录只放允许验收的文件，脚本放在目录外。清单由验收方控制，不使用待验交付物自带的清单。桌面 MCP 仍逐件验收，项目汇总使用独立命令行入口。
+
+例如，A 厅只使用第一个路由，B 厅需要两份路由。新建两个 UTF-8 文件，`routeA.json` 内写 `{"n":2}`，`routeB.json` 内写 `{"n":3}`。将下方清单另存为 UTF-8 无 BOM 的 `plan.json`。
+
+~~~json
+{
+  "files": {
+    "R1": {"name": "routeA.json", "rules": {"json_exact": {"n": 2}}},
+    "R2": {"name": "routeB.json", "rules": {"json_exact": {"n": 4}}}
+  },
+  "groups": {"HallA": ["R1"], "HallB": ["R1", "R2"]}
+}
+~~~
+
+项目清单限 512 KiB、64 件文件、128 个分组。每个文件使用当前目录内的文件名。实际验收可给每个文件加上 `independent` 和 `evidence`，分别记录初判和按具体证据得到的判断，取值为 `pass`、`fail` 或 `review`。两者都必须来自已有的判断，缺失时省略。
+
+如需排查交付单的引用错误，在顶层增加 `expected_groups`。用原始场次单填入该字段，用实际交付单填入 `groups`。两者应有相同的场次编号。工具逐场列出漏用的 `missing`、多用的 `extra` 和不合格的 `blocked` 文件。例如原始单要求 HallA 使用 R1，但交付单改用了 R2，即使 R1、R2 各自完全合格，HallA 也会被标记失败。不提供原始单时只能检查清单中已列出的依赖。
+
+若已知实际型号，可在顶层传入 `reviewer`。声明为 `step-5` 时，遇到明确冲突会在同一份文件快照上再验一次。型号无法由工具认证，未知时省略。返回的 `conflicts` 与 `needs_review` 需要逐项处理。技术项通过的文件也可能仍需看图、听审或核实原始需求。
+
+**Mac**　从解压后的套件根目录设置脚本路径，切换到经批准的项目目录后调用。请先按对应端的安装步骤准备环境。
+
+~~~sh
+VERIFY="$PWD/codeverify-stepcode/portable.py"
+cd "$HOME/Documents/我的测试项目" &&
+"$HOME/CodeVerify-Lab/.venv/bin/python" -IB "$VERIFY" project < plan.json
+~~~
+
+**Windows x64**　见 [PowerShell 项目命令](../../WINDOWS.md#项目清单)。
+
+**Amoo 和 Step Studio**　在有执行权限的工作区，用以下指令代替单件检查。若平台不能访问同一目录下的多件附件，改用桌面端。
+
+> 仅对已确认的两份路由执行项目验收。在两份附件所在目录，将 VERIFY 设为刚核验过的脚本绝对路径，运行 `python3 -IB "$VERIFY" --project - < plan.json`。给出实际退出码、每件文件的依据、受影响的场次以及未覆盖项。不能执行时说明情况。
+
+**结果核对**　上例中 R2 实为 3，清单要求 4。应返回 `file_bits=10` 和 `group_bits=10`。只把第二份文件改为 `{"n":4}`，保持验收清单不变，重跑后两项都应为 `11`。依据 `file_order` 和 `group_order` 对照位序。1 表示指定技术条件通过，0 表示存在失败项，? 表示未能判定。还要核对冲突、待复核信息和实际引用关系，再决定能否交付。
+
+### 可选专项条件
+
+以下对象各自作为一个文件的 `rules`。请用实际要求替换示例数字。
+
+| 用途 | 规则 | 覆盖范围 |
+|---|---|---|
+| 检查透明图层 | `{"width":1920,"height":1080,"alpha_bounds":[96,54,1823,1025]}` | 方向校正后的原尺寸像素，左上角为零点。凡透明度通道数值大于 0 的像素，都须落在左右和上下边界内，边界本身可用。仍需看实际画面。 |
+| 查单边静音 | `{"pcm_wave":{"rate":48000,"channels":2,"bits":24,"frames":96000,"require_signal":true}}` | 每个声道都须有至少一个非静音样本。同样需要试听以确认响度、噪声和内容。 |
+| 核对半帧进位 | `{"python_signature":{"name":"cue_frame","args":["ms"],"kwonly":["rate"],"half_up_rates":[44100,48000]}}` | 支持的单一算术返回式按给定采样率核对 0 到 600000 的每个整数毫秒。5 毫秒在 44100 Hz 下应返回 221。遇到范围外代码保留未覆盖，不执行源码。 |

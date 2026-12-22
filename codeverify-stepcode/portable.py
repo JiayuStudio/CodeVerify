@@ -29,7 +29,7 @@ import project_scope as access
 import billing_check
 import puzzle_check
 import enhance
-from cv_checks import cad
+from cv_checks import cad, delivery
 from types import SimpleNamespace
 
 
@@ -78,7 +78,7 @@ def mesh(data):
 FORMATS = {".jpg":"JPEG", ".jpeg":"JPEG", ".png":"PNG", ".webp":"WEBP",
            ".bmp":"BMP", ".tif":"TIFF", ".tiff":"TIFF"}
 EXTENSIONS = set(FORMATS) | {".obj", ".stl"}
-PHOTO_KEYS = {"width", "height", "aspect_ratio"}
+PHOTO_KEYS = {"width", "height", "aspect_ratio", "alpha_bounds"}
 MODEL_KEYS = {"size_mm", "tolerance_mm", "unit"}
 MAX_RULE_CHARS = 4096
 JSON_RULES = {
@@ -140,8 +140,12 @@ def decode(path):
             orientation = img.getexif().get(274, 1)
             if not isinstance(orientation, int) or orientation not in range(1, 9):
                 raise ValueError("EXIF 方向值无效")
-            ImageOps.exif_transpose(img, in_place=True)
-            return img.convert("RGBA"), orientation
+            # Pillow 9.x has the return-image API but no in_place parameter.
+            try:
+                normalized = ImageOps.exif_transpose(img)
+            except (AttributeError, TypeError, NotImplementedError) as error:
+                raise NotCovered("当前 Pillow 缺少可用的 EXIF 方向归一能力") from error
+            return normalized.convert("RGBA"), orientation
 
 
 def image_warnings(img, details, issues):
@@ -150,8 +154,10 @@ def image_warnings(img, details, issues):
     sample = img.copy()
     sample.thumbnail((1024, 1024))
     if sample.getchannel("A").getbbox() is None:
-        issues.append(issue("transparent", "存在可见画面", "图像完全透明",
-                            "回到源工程检查图层可见性和透明度，再另存预览。"))
+        # Resampling can erase isolated, nearly transparent pixels.
+        if img.getchannel("A").getbbox() is None:
+            issues.append(issue("transparent", "存在可见画面", "图像完全透明",
+                                "回到源工程检查图层可见性和透明度，再另存预览。"))
         return
     grey = Image.new("L", sample.size, 128)
     grey.paste(sample.convert("L"), mask=sample.getchannel("A"))
@@ -172,15 +178,50 @@ def image_warnings(img, details, issues):
                                 "按原尺寸查看对焦位置和文字边缘，再对照源文件确认。"))
 
 
+def check_alpha_bounds(img, bounds, details, issues):
+    if not (type(bounds) is list and len(bounds) == 4
+            and all(type(v) is int and v >= 0 for v in bounds)
+            and bounds[0] <= bounds[2] < img.width and bounds[1] <= bounds[3] < img.height):
+        issues.append(issue("rule", "alpha_bounds 为画布内闭区间 [左,上,右,下]", "规则无效",
+                            "按方向归一后的图像填写四个从零开始的整数坐标。", "unsupported"))
+        return
+    alpha = img.getchannel("A")
+    box = alpha.getbbox()
+    details.update(alpha_bbox=None, alpha_within_bounds=None)
+    if box is None:
+        # The existing transparency warning requires review even for an empty overlay.
+        return
+    x, y, stop_x, stop_y = box
+    right, bottom = stop_x - 1, stop_y - 1
+    details["alpha_bbox"] = [x, y, right, bottom]
+    l, t, r, b = bounds
+    details["alpha_within_bounds"] = l <= x and t <= y and right <= r and bottom <= b
+    if details["alpha_within_bounds"]:
+        return
+    # A bounding-box corner can be transparent. Locate a real pixel on an offending edge.
+    if x < l or right > r:
+        x = x if x < l else right
+        y = alpha.crop((x, 0, x + 1, img.height)).getbbox()[1]
+    else:
+        y = y if y < t else bottom
+        x = alpha.crop((0, y, img.width, y + 1)).getbbox()[0]
+    value = alpha.getpixel((x, y))
+    details["alpha_violation"] = dict(x=x, y=y, alpha=value)
+    issues.append(issue("alpha_bounds", f"非透明像素均在闭区间 {bounds}",
+                        f"({x},{y}) 的 alpha={value}", "将越界内容移入安全区或将该处完全透明。", "fail"))
+
+
 def photo(path, rules):
     try:
         from PIL import Image
     except ImportError as error:
-        raise NotCovered("缺少 Pillow，请改用已装 Pillow 10.1 或更新版的 Python 环境") from error
+        raise NotCovered("缺少 Pillow，请改用已装 Pillow 的 Python 环境") from error
     try:
         img, orientation = decode(path)
     except (Image.DecompressionBombWarning, Image.DecompressionBombError) as error:
         raise NotCovered("图片超出轻量解码范围") from error
+    except (ImportError, NotImplementedError) as error:
+        raise NotCovered("当前 Pillow 缺少所需的图片解码能力") from error
     w,h = img.size
     details = dict(width=w, height=h, exif_orientation=orientation, decoded=True)
     issues = []
@@ -201,8 +242,13 @@ def photo(path, rules):
             if not math.isclose(w/h, target, rel_tol=1e-6):
                 issues.append(issue("aspect", f"宽高比 {rules['aspect_ratio']}", f"{w}:{h}",
                                     "检查旋转方向与构图，按指定比例裁切后重新导出，不要拉伸。", "fail"))
-    image_warnings(img, details, issues)
-    if not ({"width","height","aspect_ratio"} & rules.keys()):
+    if "alpha_bounds" in rules:
+        check_alpha_bounds(img, rules["alpha_bounds"], details, issues)
+    try:
+        image_warnings(img, details, issues)
+    except (ImportError, NotImplementedError) as error:
+        raise NotCovered("当前 Pillow 缺少所需的图片预览能力") from error
+    if not (PHOTO_KEYS & rules.keys()):
         issues.append(issue("intent", "明确照片验收条件", "已解码，尚未指定目标尺寸或比例",
                             "对照原图核对主体、色彩和裁切，补充目标宽高或宽高比再验。"))
     if rules.keys() - PHOTO_KEYS:
@@ -530,16 +576,17 @@ class Sample:
         return io.BytesIO(self.data)
 
 
-VERSION = "0.11.0-beta.2"
+VERSION = "0.11.0-beta.3"
 
 
 def capabilities():
-    return dict(version=VERSION, edition="portable",
+    return dict(version=VERSION, edition="portable", project_cli=delivery.SPEC,
                 reviewer_source="self_reported", max_rule_chars=MAX_RULE_CHARS,
                 reviewers=sorted(enhance.REVIEWERS), contracts=enhance.contracts.FIELDS,
                 indexed_review=enhance.indexed.SPEC, solid="二进制 STL 专项",
                 cad=cad.SPEC, formats=sorted(EXTENSIONS | (cad.FORMATS - ({".dwg"} if os.name == "nt" else set())) | {".wav", ".wave", ".json", ".jsonl", ".ndjson", ".py", ".pyw", ".zip", ".docx", ".xlsx", ".pptx"}),
                 pillow=importlib.util.find_spec("PIL") is not None,
+                alpha_bounds="方向归一后的闭区间 [左,上,右,下]，左上角为 (0,0)，检查 alpha>0 的原尺寸像素。全透明需复核。",
                 condition_fields=dict(photo=sorted(PHOTO_KEYS), model=sorted(MODEL_KEYS),
                                       **{name: sorted(fields) for name, fields in JSON_RULES.items()}),
                 json_checks=dict(
@@ -914,6 +961,28 @@ def serve(root, anchor, current):
     return 0
 
 
+def project(stream, mobile=False):
+    """A separate, explicit CLI action. Existing single-file MCP scope stays unchanged."""
+    from contextlib import ExitStack
+    try:
+        plan = delivery.parse(stream.read(delivery.LIMIT + 1), access, enhance.REVIEWERS)
+        root = Path.cwd()
+        with ExitStack() as stack:
+            if os.name == "nt" and not mobile:
+                anchor = stack.enter_context(access.directory(root))
+            elif os.name == "posix" and os.open in os.supports_dir_fd and hasattr(os, "O_NOFOLLOW"):
+                anchor = os.open(".", access.DIR)
+                stack.callback(os.close, anchor)
+            else:
+                raise ValueError("当前环境不支持受限读取")
+            def check(row, reviewer, cache):
+                return inspect(row["name"], row["rules"], (root, anchor), reviewer, cache)
+            return dict(delivery.audit(plan, check, enhance.ENHANCED), version=VERSION)
+    except (OSError, ValueError, RecursionError, TypeError, OverflowError) as error:
+        message = str(error) if type(error) is ValueError else "项目清单或授权目录不可用"
+        return dict(status="unsupported", summary=message, version=VERSION)
+
+
 def main():
     if "FORMATS" not in globals():
         print("缺少完整的检查模块，请从发行包恢复 portable.py。", file=sys.stderr)
@@ -927,10 +996,15 @@ def main():
     checker.add_argument("--independent-scope")
     checker.add_argument("--rules", type=json.loads, default={})
     checker.add_argument("--json", action="store_true")
+    sub.add_parser("project", help="从标准输入读取明确授权的项目清单")
     sub.add_parser("demo", help="用临时文件运行离线演示")
     sub.add_parser("capabilities", help="查看支持范围")
     sub.add_parser("mcp", help="只读准备阶段已授权的一个根目录")
     args = cli.parse_args()
+    if args.action == "project":
+        result = project(sys.stdin.buffer)
+        print(json.dumps(result, ensure_ascii=True, allow_nan=False))
+        return EXITS[result["status"]]
     if args.action == "demo":
         return demo()
     if args.action == "mcp":

@@ -68,6 +68,7 @@ def main():
     action.add_argument("--self-test", action="store_true")
     action.add_argument("--capabilities", action="store_true")
     action.add_argument("--file")
+    action.add_argument("--project", choices=("-",), help="Read an approved project plan from stdin")
     cli.add_argument("--rules", default="{}")
     cli.add_argument("--independent", choices=("pass", "fail", "review"))
     cli.add_argument("--reviewer", choices=sorted(cv.enhance.REVIEWERS))
@@ -76,13 +77,15 @@ def main():
     if not args.file and (args.rules != "{}" or args.independent or args.reviewer or args.independent_scope):
         cli.error("Only --file accepts review options")
     try:
-        if args.self_test:
+        if args.project:
+            result = cv.project(sys.stdin.buffer, mobile=True)
+        elif args.self_test:
             result = self_test()
         elif args.capabilities:
             deps = {n: importlib.util.find_spec(n) is not None for n in ("PIL", "ezdxf", "OCP")}
             deps["dwg2dxf"] = any(os.access(p, os.X_OK) for p in cv.cad.CONVERTERS)
             result = dict(status="pass", scope="dependency-probe", detected=deps,
-                          max_bytes=cv.MAX_BYTES, max_rule_chars=cv.MAX_RULE_CHARS)
+                          project_cli=cv.delivery.SPEC, max_bytes=cv.MAX_BYTES, max_rule_chars=cv.MAX_RULE_CHARS)
         else:
             result = inspect(Path.cwd(), args.file, conditions(args.rules),
                              independent=args.independent, reviewer=args.reviewer,

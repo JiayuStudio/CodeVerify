@@ -23,7 +23,7 @@ def specialized(sample, rules, reviewer):
         summary = contracts.check(sample, rules)
         status = "review" if "pcm_wave" in rules else "pass"
         return dict(status=status, summary=summary, details=dict(technical_pass=True),
-                    issues=[] if status == "pass" else [dict(expected="听审核对",actual="仅验证 PCM 规格",next="试听内容")])
+                    issues=[] if status == "pass" else [dict(expected="听审核对",actual=summary,next="试听内容")])
     if sample.suffix in {".wav",".wave"}:
         raise ValueError("音频需指定完整 pcm_wave 规则")
 

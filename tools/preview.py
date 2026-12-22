@@ -10,11 +10,6 @@ import build_release as kit
 
 target = kit.ROOT / "downloads"
 
-# This immutable kit predates the expanded GitHub homepage. Only its top-level
-# README may differ. All other members still have to match the source build.
-PUBLISHED_KIT = "e522c5a89984d34cce438a60179dfcbb59ae76ba24e1ac0ce888f31388f5b909"
-
-
 def files():
     name, data = kit.build()
     with zipfile.ZipFile(io.BytesIO(data)) as z:
@@ -43,8 +38,6 @@ def compare_zip(actual, expected):
                 assert a.read(n) == b.read(n).replace(
                     hashlib.sha256(b.read(skill)).hexdigest().encode(),
                     hashlib.sha256(a.read(skill)).hexdigest().encode())
-            elif n == "README.md" and a.read(n) != b.read(n):
-                assert hashlib.sha256(actual).hexdigest() == PUBLISHED_KIT
             elif n != "SHA256.txt":
                 assert a.read(n) == b.read(n), n
 

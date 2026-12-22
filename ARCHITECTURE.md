@@ -1,5 +1,14 @@
 # 从 Step 5 的一次工具调用到一份验收结果
 
+## 0.11.0-beta.3 项目清单与专项复核
+
+验收方先依据需求固定文件 ID、规则和每组的依赖，再把[项目清单](docs/clients/README.md#项目验收)交给独立命令行入口。桌面用 `portable.py project`，手机脚本用 `--project -`，清单从标准输入传入。MCP 仍然只读授权目录内的单件文件。不要直接使用待验包内附带的验收标准。
+
+[项目检查器](codeverify-stepcode/cv_checks/delivery.py)逐件生成技术判定，再按明确列出的文件 ID 汇总各组。首判、证据和实测有出入时要核实原规则与原件。没有覆盖的要求不能通过汇总自动转为合格。可用原始项目单填写 expected_groups，和实际交付记录 groups 逐组比较遗漏或多余的引用。未提供原始项目单时，不作引用完整性保证。
+
+- [图层检查](codeverify-stepcode/portable.py)先按 EXIF 校正方向，在原始分辨率检测非透明像素的坐标。全透明图保留待复核。依赖不可用时不能据此判断图像损坏。
+- [音频与 Python 专项](codeverify-stepcode/cv_checks/contracts.py)可选逐声道检测 PCM 全轨数字静音，或将受支持的单一返回表达式与标准半帧进位公式逐值比对。后一项只适用于参数 ms 和仅限关键字传入的 rate，不导入或执行待验脚本。
+
 ## 0.10.0 CAD 专项
 
 [CAD 检查器](codeverify-stepcode/cv_checks/cad.py)从已授权快照复制单个文件至临时目录。macOS 子进程限制网络、写入路径和用户目录读取，设有时间及输出上限。DWG 由独立安装的 dwg2dxf 转换。DXF 使用 ezdxf 展开图块，几何按双向端点、逐坐标公差和二分图一一匹配。STEP 使用 Open CASCADE 读取实体和计算交集。解析超时、转换失败和缺失依赖都不放行。

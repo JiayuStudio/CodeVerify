@@ -1,3 +1,7 @@
+# 0.11.0-beta.3 四端验收入口
+
+运行 [四端打包测试](tools/test_clients.py) 检查各端入口与教程，再按[分端指南](docs/clients/README.md)验证项目清单。Windows x64 本机复测入口为 [test_windows.py](tools/test_windows.py)。请分别记录本机算法回归、已打包脚本调用、实际客户端对话和不支持的范围。下方历史记录沿用当时的版本、样本与统计口径。
+
 # 四端适配记录 · 0.11.0-beta.2
 
 | 入口 | 本次验证 | 尚未覆盖 |

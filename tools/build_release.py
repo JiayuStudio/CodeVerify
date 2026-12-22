@@ -35,6 +35,7 @@ DEVELOPMENT = (
     "windows_scope.py", "windows_setup.py", "plugin.json", "mcp.json", "test_enhance.py", "test_review.py",
     ".gitignore", "PRINCIPLES.md", "README.md", "experiment.py", "pack.py",
     "prepare.py", "requirements.txt", "test_billing.py", "test_lab.py",
+    "test_contract_plus.py", "test_image_plus.py", "test_delivery.py",
     "requirements-cad.txt", "test_cad.py", "test_project.py", "test_puzzle.py", "test_special.py",
 )
 
@@ -58,6 +59,14 @@ def build():
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:-[a-z]+\.[0-9]+)?", version):
         raise ValueError("Unexpected release version")
     items = {name: read(name) for name in DOCS}
+    # Repository downloads sit outside the archive. In the offline guide, link
+    # directly to the included checksums, script and per-client instructions.
+    for page in ("README.md", *GUIDES):
+        prefix = "./" if page == "README.md" else "../../"
+        text = items[page].decode()
+        label = "四端预览套件 " + ("v" if page == "README.md" else "") + version
+        text = text.replace(f"[下载{label}]({prefix}downloads/JIAYU-CodeVerify-{version}.zip)", label)
+        items[page] = text.replace(prefix + "downloads/", prefix).encode()
     for name in pack.MEMBERS + DEVELOPMENT:
         key = "codeverify-stepcode/" + name
         items[key] = read(key)

@@ -22,7 +22,7 @@ python3 -IB tools/build_release.py
 
 每次升级都要同步维护 Step Code、Codex、Step Studio 和手机 Amoo，桌面两端分别覆盖 macOS 与 Windows。每次修改核心后从源码重新打包，禁止沿用旧手机脚本或旧附件校验值。
 
-1. 同步两个插件清单、portable.VERSION 和版本断言。运行 `python3 -IB tools/test_clients.py`，检查四份教程、包内版本、两个移动端入口的内容与哈希、正反例、拒绝路径及独立重建。macOS 与 Windows 另跑各自工作流。
+1. 同步两个插件清单、portable.VERSION 和版本断言。运行 `python3 -IB tools/test_clients.py`，检查四份教程、包内版本、两个移动端入口的内容与哈希、单文件正反例、项目依赖清单、拒绝路径及独立重建。macOS 与 Windows 另跑各自工作流。
 2. 运行 `python3 -IB tools/build_release.py`。完整套件内含桌面入口、Step Studio 源码 ZIP、Amoo 纯文本脚本、两份按版本生成的接入说明和 docs/clients 目录。单独提取移动端文件可运行 `python3 -IB tools/build_mobile.py`。
 3. 对照[四端教程](docs/clients/README.md)逐端执行。Step Code 和 Codex 各自验证安装、新会话、通过、失败与授权撤销。Step Studio 验证最新私有技能预览的真实工具输出。Amoo 验证附件哈希、自检、新会话复用及实际文件正反例。
 4. 在本版测试记录逐项列出通过、失败或未验证的入口、运行环境和依赖。桌面 CI、打包测试和旧版回执均不能替代本版平台实测。缺项不得标成已实测支持。更新安装、验证、升级与撤销说明，跨端差异须在首页标注。

@@ -6,7 +6,8 @@ ROOT = Path(__file__).resolve().parent
 MEMBERS = ("step.plugin.json", "skills/codeverify-lab/SKILL.md", "start.sh", "portable.py",
            "project_scope.py", "puzzle_check.py", "billing_check.py", "enhance.py",
            "cv_checks/__init__.py", "cv_checks/cad.py", "cv_checks/contracts.py", "cv_checks/solid.py",
-           "cv_checks/small_mesh.py", "cv_checks/physics.py", "cv_checks/indexed.py", "cv_checks/second.py")
+           "cv_checks/small_mesh.py", "cv_checks/physics.py", "cv_checks/indexed.py", "cv_checks/second.py",
+           "cv_checks/delivery.py")
 
 
 def archive():

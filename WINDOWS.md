@@ -48,3 +48,20 @@ py -3.13 -IB .\codeverify-stepcode\prepare.py --revoke
 - [Windows 自动测试](https://github.com/JiayuStudio/CodeVerify/actions/workflows/windows.yml)检查 Python 安装、两份插件配置对应的 MCP 服务、目录边界和验收算法。桌面客户端的安装界面、企业策略和杀毒软件兼容性仍需在用户电脑确认。
 - 此版本不直接解析 DWG。请从可信 CAD 软件导出 DXF，另行确认转换保真度。CAD 检查在带超时的独立进程中运行，Windows 版未提供 macOS 的系统沙箱。仅使用来源可信的文件。
 - 仓库已发布的 Step 5 数据来自此前测试。离线重算用于校对计分，不能据此推断 Windows 上的新一轮模型收益。
+
+## 项目清单
+
+按[项目验收示例](docs/clients/README.md#项目验收)在专用项目中准备两份文件和清单。Windows 仍需本机 NTFS 用户目录。命令以 UTF-8 字节把清单送入标准输入，避免旧版 PowerShell 管道更改中文文件名。请在套件根目录运行，确保 `$project` 指向刚才的测试目录。
+
+~~~powershell
+$verify = (Resolve-Path '.\codeverify-stepcode\portable.py').Path
+$python = "$HOME\CodeVerify-Lab\.venv\Scripts\python.exe"
+Push-Location -LiteralPath $project -ErrorAction Stop
+try {
+    & $python -IB -Xutf8 -c "import subprocess,sys; sys.exit(subprocess.call([sys.executable, '-IB', '-Xutf8', sys.argv[1], 'project'], stdin=open('plan.json','rb')))" $verify
+} finally {
+    Pop-Location
+}
+~~~
+
+这是独立的命令行验收。MCP 连接仍按原有授权逐件读取。上例第二份路由不合格时退出码为 1，修正文件重跑后为 0。不要将未执行或待复核的项目作为通过项。

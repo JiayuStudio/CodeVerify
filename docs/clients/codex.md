@@ -1,6 +1,6 @@
 # Codex 接入
 
-[下载四端预览套件 0.11.0-beta.2](https://github.com/JiayuStudio/CodeVerify/raw/refs/heads/main/downloads/JIAYU-CodeVerify-0.11.0-beta.2.zip) · [校验值](https://github.com/JiayuStudio/CodeVerify/blob/main/downloads/SHA256.txt)
+[下载四端预览套件 0.11.0-beta.3](../../downloads/JIAYU-CodeVerify-0.11.0-beta.3.zip) · [校验值](../../downloads/SHA256.txt)
 
 ## 安装
 
@@ -29,6 +29,8 @@ codex plugin add codeverify-lab@jiayu-studio
 ## 验证
 
 在授权项目中新开会话，查看 `/mcp`。要求执行 `verify_capabilities`，核对版本和 `approved_scope=project`。用[正反例](README.md#正反例)调用 `verify_check`，核对报告中实际收到的规则。不要在未授权目录复用上一轮的验收结论。
+
+需要检查文件间的依赖关系时，请先按[项目验收](README.md#项目验收)核对清单。另用 `portable.py project` 命令从标准输入读取清单，MCP 仍限单件。核对文件及分组结果、冲突和待复核项。
 
 ## 更新与撤销
 
