@@ -1,0 +1,14 @@
+{
+  "rows": [
+    {
+      "id": "A",
+      "cents": 900
+    },
+    {
+      "id": "B",
+      "cents": 40
+    }
+  ],
+  "total": 940,
+  "formula": "SUM(B2:B3)"
+}

@@ -1,17 +1,23 @@
 """Compare an approved numbered list with one final JSON or text snapshot."""
-from collections import Counter
-from decimal import Decimal, InvalidOperation
+
 import json
 import re
+from collections import Counter
+from decimal import Decimal, InvalidOperation
 
 from .contracts import match, scalar_tree
 
-
-KINDS = {dict: "object", list: "array", int: "integer", Decimal: "number",
-         str: "string", bool: "boolean", type(None): "null"}
+KINDS = {
+    dict: "object",
+    list: "array",
+    int: "integer",
+    Decimal: "number",
+    str: "string",
+    bool: "boolean",
+    type(None): "null",
+}
 UNARY = {"absent", "exists", "unique", "manual"}
-BINARY = {"eq", "min", "max", "one_of", "unordered", "length", "type",
-          "contains", "forbid", "count"}
+BINARY = {"eq", "min", "max", "one_of", "unordered", "length", "type", "contains", "forbid", "count"}
 MISSING = object()
 
 
@@ -21,12 +27,17 @@ def require(ok, message="需求编号、路径、操作或条件值无效"):
 
 
 def validate(rules, text):
-    require(type(rules) is dict and set(rules) == {"source", "checks"})
+    require(
+        type(rules) is dict and set(rules) in ({"source", "checks"}, {"source", "checks", "bindings"})
+    )
     source, checks = rules["source"], rules["checks"]
-    require(type(source) is dict and type(checks) is dict and source and
-            len(source.keys() | checks.keys()) <= 64)
-    require(all(type(k) is str and re.fullmatch(r"[\w.-]{1,64}", k)
-                for k in [*source, *checks]))
+    require(
+        type(source) is dict
+        and type(checks) is dict
+        and source
+        and len(source.keys() | checks.keys()) <= 64
+    )
+    require(all(type(k) is str and re.fullmatch(r"[\w.-]{1,64}", k) for k in [*source, *checks]))
     require(all(type(s) is str and s.strip() for s in source.values()))
     for spec in checks.values():
         require(type(spec) is dict and type(spec.get("op")) is str)
@@ -34,8 +45,10 @@ def validate(rules, text):
         require(op in UNARY | BINARY)
         fields = {"op"} | ({"value"} if op in BINARY else set()) | ({"times"} if op == "count" else set())
         require(set(spec) - {"path"} == fields and scalar_tree(value))
-        require(type(path) is str and (not path or (
-            not text and path.startswith("/") and not re.search(r"~(?![01])", path))))
+        require(
+            type(path) is str
+            and (not path or (not text and path.startswith("/") and not re.search(r"~(?![01])", path)))
+        )
         if op in {"min", "max", "length"}:
             require(type(value) is int and (op != "length" or value >= 0))
         if op in {"one_of", "unordered"}:
@@ -44,13 +57,30 @@ def validate(rules, text):
             require(value in KINDS.values())
         if op == "count":
             require(type(spec["times"]) is int and spec["times"] >= 0)
+    if "bindings" in rules:
+        bound = rules["bindings"]
+        require(type(bound) is dict and bound.keys() == source.keys(), "批准路径必须覆盖每个需求编号")
+        for b in bound.values():
+            require(
+                type(b) is dict
+                and set(b) in ({"path"}, {"path", "items"})
+                and type(b["path"]) is str
+                and (
+                    not b["path"]
+                    or (not text and b["path"].startswith("/") and not re.search(r"~(?![01])", b["path"]))
+                )
+            )
+            if "items" in b:
+                require(type(b["items"]) is list and scalar_tree(b["items"]))
     return source, checks
 
 
 def derive(sentence):
     """Only interpret complete, unambiguous sentences with a known grammar."""
     text = sentence.strip().removesuffix("。").strip()
-    m = re.fullmatch(r"数量\s*(必须为|要求为?|等于|为|至少|至多|不少于|不超过)\s*([0-9]+)\s*[条个份件]?", text)
+    m = re.fullmatch(
+        r"数量\s*(必须为|要求为?|等于|为|至少|至多|不少于|不超过)\s*([0-9]+)\s*[条个份件]?", text
+    )
     if m:
         op = {"至少": "min", "不少于": "min", "至多": "max", "不超过": "max"}.get(m[1], "eq")
         return dict(op=op, value=int(m[2]))
@@ -148,37 +178,135 @@ def check(sample, rules):
     try:
         root = sample.data.decode("utf-8-sig")
         if sample.suffix == ".json":
-            root = json.loads(root, object_pairs_hook=distinct, parse_float=Decimal, parse_constant=reject)
+            root = json.loads(
+                root, object_pairs_hook=distinct, parse_float=Decimal, parse_constant=reject
+            )
     except (ValueError, InvalidOperation) as error:
         msg = "JSON 含重复键" if str(error) == "JSON 解码后字段重名" else "文件格式、编码或数值无效"
-        return dict(status="fail", summary=msg, details=dict(technical_pass=False, records={}),
-                    issues=[dict(expected="可解析的 UTF-8 交付文件", actual=msg, next="检查原件后重试")])
+        return dict(
+            status="fail",
+            summary=msg,
+            details=dict(technical_pass=False, records={}),
+            issues=[dict(expected="可解析的 UTF-8 交付文件", actual=msg, next="检查原件后重试")],
+        )
 
-    records, issues = {}, []
+    records, issues, probes = {}, [], []
     for key in dict.fromkeys([*source, *checks]):
         spec = checks.get(key)
         derived = derive(source[key]) if key in source else None
         linked = False
+        binding = rules.get("bindings", {}).get(key)
+        path_ok = bool(binding and spec and binding["path"] == spec.get("path", ""))
         if key not in source:
             status, actual = "fail", "条件编号未经原始清单批准"
         elif not spec:
             status, actual = "review", "原始需求缺少验收条件"
         elif spec["op"] == "manual":
             status, actual = "review", "原始需求须人工确认"
+        elif binding and not path_ok:
+            status, actual = "review", "条件指向的字段与批准的交付字段不同，不能据此修改成品"
         elif derived and not match(derived, {k: v for k, v in spec.items() if k != "path"}):
             status, actual = "fail", "条件与原句中的操作或目标值不符"
         else:
             linked = bool(derived)
             ok, actual = compare(root, spec)
             status = "pass" if ok else "fail"
-        records[key] = dict(status=status, source_checked=linked, actual=actual)
+        if status == "pass":
+            value = locate(root, spec.get("path", ""))
+            if binding and "items" in binding and not same_items(value, binding["items"]):
+                status, actual = "fail", "实交编号或重复次数与独立清单不符"
+            elif len(probes) < 64:
+                trials = challenge(value, spec, binding)
+                probes.extend(dict(id=key, **t) for t in trials)
+                if any(t["outcome"] == "survived" for t in trials):
+                    actual += "，单项条件过宽，已另用批准明细逐件比对"
+            if (
+                not binding
+                and spec.get("path", "").split("/")[-1].lower()
+                in ("requested", "planned", "expected", "plan", "计划", "应交")
+                and isinstance(root, dict)
+                and (set(root) & {"delivered", "actual", "output", "实交"})
+            ):
+                status, actual = "review", "同时存在计划与实绩，须用原始批准路径明确要检查哪个字段"
+        records[key] = dict(status=status, source_checked=linked, path_checked=path_ok, actual=actual)
         if status != "pass":
-            issues.append(dict(expected=f"满足原始需求 {key}", actual=actual,
-                               next="先对照原文、条件与目标路径，再复核成品"))
+            issues.append(
+                dict(
+                    expected=f"满足原始需求 {key}",
+                    actual=actual,
+                    next="先对照原文、条件与目标路径，再复核成品",
+                )
+            )
     failed = [k for k, row in records.items() if row["status"] == "fail"]
     review = [k for k, row in records.items() if row["status"] == "review"]
     status = "fail" if failed else "review" if review else "pass"
     summary = f"原始需求 {len(source)} 项，失败 {len(failed)} 项，待确认 {len(review)} 项"
-    return dict(status=status, summary=summary, issues=issues,
-                details=dict(technical_pass=status == "pass", records=records, failed=failed, pending=review,
-                             scope="仅按已给条件检查。source_checked 仅表示按固定原句复核了操作和目标值，不核实路径与原文来源。"))
+    return dict(
+        status=status,
+        summary=summary,
+        issues=issues,
+        details=dict(
+            technical_pass=status == "pass",
+            records=records,
+            failed=failed,
+            pending=review,
+            mutations=dict(
+                generated=len(probes),
+                cases=probes,
+                **{k: sum(t["outcome"] == k for t in probes) for k in ("caught", "allowed", "survived")},
+            ),
+            levels=(
+                [1, 2, 4]
+                if status == "pass" and any("items" in b for b in rules.get("bindings", {}).values())
+                else [1, 2]
+                if status == "pass"
+                else [1]
+            ),
+            scope="仅按已给条件检查。source_checked 仅表示按固定原句复核了操作和目标值，不核实路径与原文来源。",
+        ),
+    )
+
+
+def challenge(value, spec, binding):
+    """Test sensitivity of the predicate to edits in its approved target."""
+    if value is MISSING:
+        return []
+    trials = []
+    if isinstance(value, list) and value:
+        trials.append(("漏项", value[:-1]))
+        trials.append(("重项", value + [value[0]]))
+        if len(value) > 1 and not match(value[0], value[1]):
+            trials.append(("等量重复替换", [value[0], value[0], *value[2:]]))
+    elif type(value) is int:
+        boundary = spec.get("value")
+        pivot = boundary if type(boundary) is int else value
+        trials = [("边界减一", pivot - 1), ("边界加一", pivot + 1)]
+    elif type(value) is str and value:
+        trials = [("缺失末字", value[:-1]), ("附加文字", value + "X")]
+    elif type(value) is bool:
+        trials = [("布尔值翻转", not value)]
+    rows = []
+    for label, edit in trials:
+        if match(edit, value):
+            continue
+        ok, _ = compare(edit, {**spec, "path": ""})
+        # A passing edit might still meet a deliberately narrow requirement.
+        violates = binding and "items" in binding and not same_items(edit, binding["items"])
+        rows.append(
+            dict(fault=label, outcome="caught" if not ok else "survived" if violates else "allowed")
+        )
+    return rows
+
+
+def same_items(actual, approved):
+    if not isinstance(actual, list) or len(actual) != len(approved):
+        return False
+
+    # Separate implementation from the checker's Counter-based comparison.
+    def ordered(values):
+        return sorted(json.dumps(v, sort_keys=True, ensure_ascii=True, allow_nan=False) for v in values)
+
+    try:
+        return ordered(actual) == ordered(approved)
+    except TypeError:
+        return False

@@ -6,11 +6,26 @@ JIAYU CodeVerify 是一款 **AI 交付验收插件**。它按原始要求检查�
 
 **Mac（macOS）和 Windows** 可在 Step Code、Codex 中只读检查授权项目。**Step Studio 和手机 Amoo** 可在各自的工作区检查你指定的附件。
 
-[下载四端预览套件 v0.12.0](./downloads/JIAYU-CodeVerify-0.12.0.zip) · [SHA-256 校验值](./downloads/SHA256.txt) · [Mac 正式版 v0.10.0](https://github.com/JiayuStudio/CodeVerify/releases/tag/v0.10.0)
+[下载四端预览套件 v0.13.0](./downloads/JIAYU-CodeVerify-0.13.0.zip) · [SHA-256 校验值](./downloads/SHA256.txt) · [Mac 正式版 v0.10.0](https://github.com/JiayuStudio/CodeVerify/releases/tag/v0.10.0)
 
 [最近更新](#最近更新) · [实测结果](#实测结果) · [支持范围](#支持范围) · [Mac](#mac) · [Windows](#windows) · [Step Studio](#step-studio) · [Amoo](#amoo) · [首次验收](#首次验收)
 
 ## 最近更新
+
+**v0.13.0 · 自动反例与十二领域验收**
+
+在内存副本中自动制造漏件、重复记录、越界值和错误回读。逐项显示哪些错误被发现，哪些仍可能漏过。加入批准路径、独立清单和第二来源核对，保留初判与待确认项。默认提供完整证据，支持增量复验。桌面可另选Rattle检查两个固定数学模型。
+
+[十二领域与操作示例](docs/audit.md) · [反例测试计划](examples/audit/plan.json) · [分端操作](docs/clients/README.md)
+
+| 验收对象 | 重点 |
+|---|---|
+| UI、功能、API、自动化 | 布局遮挡、操作轨迹、重复请求和目标端读回 |
+| 数据库、Excel、备份 | 多表与外键、凭证和合计公式、恢复副本 |
+| 游戏、制造、音视频 | 存档与余额、STL截线壁厚、静音与黑场 |
+| 知识引用、软件发布 | 原文偏移与来源摘要、包内版本和依赖 |
+
+按证据选择适用的核对项。浏览器操作、生产提交、云端恢复和安装测试需在获准环境另行执行。附件回执只能证明所提交的记录符合条件。
 
 **v0.12.0 · 四端业务验收**
 
@@ -21,7 +36,7 @@ JIAYU CodeVerify 是一款 **AI 交付验收插件**。它按原始要求检查�
 | 数据库变更 | 对照批准范围和全表快照，核对重试与回滚证据，提示 SQL 整表改写风险 | [数据库规则](docs/database.md) |
 | 精准需求 | 按编号对照原文、条件和最终文件，找出缺项、错误类型和部分原文冲突 | [需求规则](docs/requirements.md) |
 
-默认只读。合同签署、现场事实与真实业务系统提交须单独核实。本版已在 Mac 试装两端，Amoo 和 Step Studio 以脚本附件实测。Windows 仅完成 Wine 下的业务规则回归，原生安装仍待复测。[四端业务验收示例](docs/clients/README.md#业务验收)
+默认只读。合同签署、现场事实与真实业务系统提交须单独核实。0.12.0 已在 Mac 试装两端，Amoo 和 Step Studio 以脚本附件实测。Windows 仅完成 Wine 下的业务规则回归，原生安装仍待复测。[四端业务验收示例](docs/clients/README.md#业务验收)
 
 **v0.11.0-beta.3 · 项目验收**
 
@@ -93,7 +108,7 @@ mkdir -m 700 "$HOME/Documents/CodeVerify-Demo" &&
 python3 -IB codeverify-stepcode/prepare.py --project "$HOME/Documents/CodeVerify-Demo"
 ~~~
 
-- **Step Code**　在插件页导入套件内的 `codeverify-lab-0.12.0.zip`，保留内层 ZIP 的压缩状态。
+- **Step Code**　在插件页导入套件内的 `codeverify-lab-0.13.0.zip`，保留内层 ZIP 的压缩状态。
 - **Codex CLI**　在同一终端执行以下两行。
 
 ~~~sh
@@ -125,13 +140,13 @@ codex plugin add codeverify-lab@jiayu-studio
 
 ### Step Studio
 
-1. 下载[共用脚本 .py.txt](./downloads/CodeVerify-Amoo-0.12.0.py.txt)和[Step Studio 接入指令](./downloads/Step-Studio-接入.txt)。
+1. 下载[共用脚本 .py.txt](./downloads/CodeVerify-Amoo-0.13.0.py.txt)和[Step Studio 接入指令](./downloads/Step-Studio-接入.txt)。
 2. 手机端切换到「插件构建器」，点「＋ → 文件」附加脚本，粘贴指令中的手机段落，创建私有插件。实测版本 1.0.4 不接收 ZIP。
 3. 项目名可用 **JyCodeVerify**，插件显示名用 **JyVerify**。在「预览」中核对脚本哈希、自检和实际执行记录，无需上架。[Step Studio 详细教程](docs/clients/step-studio.md)
 
 ### Amoo
 
-1. 下载[共用脚本 .py.txt](./downloads/CodeVerify-Amoo-0.12.0.py.txt)和[Amoo 接入指令](./downloads/Amoo-接入.txt)。
+1. 下载[共用脚本 .py.txt](./downloads/CodeVerify-Amoo-0.13.0.py.txt)和[Amoo 接入指令](./downloads/Amoo-接入.txt)。
 2. 在新对话点「＋ → 文件」，把脚本和首次安装指令一起发送。核对字节数、SHA-256 和自检结果。
 3. 另开对话发送「新会话」指令，要求调用已保存的脚本。[Amoo 详细教程](docs/clients/amoo.md)
 

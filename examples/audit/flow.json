@@ -1,0 +1,17 @@
+{
+  "events": [
+    {
+      "action": "fill",
+      "target": "name",
+      "result": "test"
+    },
+    {
+      "action": "click",
+      "target": "save",
+      "result": "saved"
+    }
+  ],
+  "reopened": {
+    "name": "test"
+  }
+}

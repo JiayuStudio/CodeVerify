@@ -8,7 +8,8 @@ MEMBERS = ("step.plugin.json", "skills/codeverify-lab/SKILL.md", "start.sh", "po
            "cv_checks/__init__.py", "cv_checks/cad.py", "cv_checks/contracts.py", "cv_checks/solid.py",
            "cv_checks/small_mesh.py", "cv_checks/physics.py", "cv_checks/indexed.py", "cv_checks/second.py",
            "cv_checks/delivery.py", "cv_checks/writing.py", "cv_checks/db_audit.py",
-           "cv_checks/requirements.py")
+           "cv_checks/requirements.py","cv_checks/assurance.py","cv_checks/audit_core.py",
+           "cv_checks/domains.py","cv_checks/artifacts.py","cv_checks/samples.py")
 
 
 def archive():

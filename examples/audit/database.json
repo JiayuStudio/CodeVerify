@@ -1,0 +1,21 @@
+{
+  "tables": {
+    "users": [
+      {
+        "id": 1,
+        "tier": "A"
+      },
+      {
+        "id": 2,
+        "tier": "B"
+      }
+    ],
+    "orders": [
+      {
+        "id": 32,
+        "user": 1,
+        "cents": 940
+      }
+    ]
+  }
+}

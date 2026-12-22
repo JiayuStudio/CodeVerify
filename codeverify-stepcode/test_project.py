@@ -174,9 +174,24 @@ class ScopeTests(unittest.TestCase):
                     caps = (await client.call_tool("verify_capabilities", {})).structuredContent
                     self.assertEqual(caps["approved_scope"], "project")
                     self.assertEqual(caps["max_files"], 1)
-                    self.assertEqual(caps["version"], "0.12.0")
+                    self.assertEqual(caps["version"], "0.13.0")
                     self.assertIn("time_billing", caps["condition_fields"])
                     self.assertIn("sokoban", caps["condition_fields"])
+                    from test_audit import ITEMS, DEMOS
+                    self.assertEqual(set(caps["audit"]["domains"]),set(ITEMS))
+                    for key, row in ITEMS.items():
+                        f=self.project/row["name"]
+                        original=(DEMOS/row["name"]).read_bytes()
+                        f.write_bytes(original)
+                        params=dict(paths=[f.name],rules=row["rules"])
+                        output=(await client.call_tool("verify_check",params)).structuredContent
+                        self.assertEqual(output["status"],"pass",output)
+                        probes=output["items"][0]["details"]["mutations"]
+                        self.assertEqual(probes["caught"],probes["generated"])
+                        compact=(await client.call_tool("verify_check",dict(params,brief=True))).structuredContent
+                        self.assertTrue(compact["compact"])
+                        self.assertTrue(compact["items"][0]["reused"])
+                        self.assertEqual(f.read_bytes(),original)
                     from test_business import samples
                     self.assertEqual(set(caps["business"]), {"copy","contract","database","requirements"})
                     for filename, text, rules, expected in samples():

@@ -49,8 +49,8 @@ def geometry(sample, item, reviewer):
     return item
 
 
-def recheck(sample, repeat):
-    if sample.suffix in (".xlsx", ".pptx"):
+def recheck(sample, repeat, *, structure_only=True):
+    if structure_only and sample.suffix in (".xlsx", ".pptx"):
         try:
             with tempfile.TemporaryDirectory() as folder:
                 path = Path(folder).resolve() / ("snapshot" + sample.suffix)

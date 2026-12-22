@@ -16,7 +16,10 @@ import build_mobile
 
 GUIDES = ("docs/clients/README.md", "docs/clients/step-code.md", "docs/clients/codex.md",
           "docs/clients/step-studio.md", "docs/clients/amoo.md")
-DOCS = GUIDES + (
+AUDIT_FILES = tuple("examples/audit/"+name+".json" for name in
+                    "plan ui flow database ledger api automation backup game manufacture media knowledge release".split())
+DOCS = GUIDES + AUDIT_FILES + (
+    "docs/audit.md","tools/prove.py","tools/observe.mjs","tools/capture.py","tools/scenarios.py",
     "docs/writing.md", "docs/database.md", "docs/requirements.md",
     "tools/build_mobile.py", "tools/test_clients.py", "mobile/amoo.py", "mobile/SKILL.md",
     "mobile/rules.md", "mobile/scripts/verify.py", "mobile/__main__.py",
@@ -33,7 +36,7 @@ DOCS = GUIDES + (
     "diagrams/distribution.svg", "diagrams/distribution.png",
 )
 DEVELOPMENT = (
-    "windows_scope.py", "windows_setup.py", "plugin.json", "mcp.json", "test_enhance.py", "test_review.py",
+    "test_audit.py","windows_scope.py", "windows_setup.py", "plugin.json", "mcp.json", "test_enhance.py", "test_review.py",
     ".gitignore", "PRINCIPLES.md", "README.md", "experiment.py", "pack.py",
     "prepare.py", "requirements.txt", "test_billing.py", "test_lab.py",
     "test_writing.py", "test_db_audit.py", "test_requirements.py", "test_business.py",

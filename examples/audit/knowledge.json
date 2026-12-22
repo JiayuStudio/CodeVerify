@@ -1,0 +1,13 @@
+{
+  "sources": {
+    "notice": "第八场于19点开始。"
+  },
+  "claims": [
+    {
+      "id": "T",
+      "source": "notice",
+      "start": 4,
+      "quote": "19点"
+    }
+  ]
+}

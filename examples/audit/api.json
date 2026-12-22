@@ -1,0 +1,27 @@
+{
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/order",
+      "key": "k1",
+      "status": 200,
+      "body": {
+        "id": "A"
+      },
+      "ms": 48
+    },
+    {
+      "method": "POST",
+      "path": "/order",
+      "key": "k1",
+      "status": 200,
+      "body": {
+        "id": "A"
+      },
+      "ms": 42
+    }
+  ],
+  "readback": [
+    "A"
+  ]
+}

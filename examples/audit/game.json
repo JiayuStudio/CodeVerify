@@ -1,0 +1,17 @@
+{
+  "events": [
+    {
+      "id": "win",
+      "delta": 3,
+      "balance": 8,
+      "tick": 1
+    },
+    {
+      "id": "buy",
+      "delta": -2,
+      "balance": 6,
+      "tick": 3
+    }
+  ],
+  "save": 6
+}

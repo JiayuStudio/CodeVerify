@@ -61,7 +61,11 @@ def assets():
     script, raw = amoo()
     version = json.loads((PLUGIN / "step.plugin.json").read_bytes())["version"]
     code = "CodeVerify-" + version + ".py"
-    project = ("0.12.0 的 business 字段应有 contract、copy、database、requirements。"
+    project = ("默认执行完整验收。逐条核对原始委托，涉及多个领域时分项验证。缺少关键证据时，在授权范围内补采并复测，仍缺则列为待查。遇到冲突先分清原始要求、规则、实测与原判的差异，修正后重测相关项和依赖项。只在用户要求时精简回执，不能删减检查。"
+               "0.13.0的audit应列出十二域。用 --example 加领域名查看示例格式，示例不是实际验收。"
+               "按授权证据选audit.domain，使用独立批准的expect。保留完整回执，列出失败、待验、反例存活和证据范围。"
+               "绝不把生成的反例发给真实业务系统。"
+               "0.13.0 的 business 字段应有 contract、copy、database、requirements。"
                "依原始委托逐件选一类规则，合同技术通过仍需复核语义。数据库只验批准的脱敏快照、回读证据或静态 SQL，禁止联网写库。"
                "需求按原始编号映射，数量冲突自检应为 source_conflict=fail。"
                "项目验收使用独立入口。先保留逐件初判，按我批准的文件和依赖清单生成 plan.json，不从待验成品提取规则。"

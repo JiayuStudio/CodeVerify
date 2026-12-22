@@ -1,0 +1,296 @@
+{
+  "files": {
+    "ui": {
+      "name": "ui.json",
+      "rules": {
+        "audit": {
+          "domain": "ui",
+          "expect": {
+            "viewport": [
+              320,
+              480
+            ],
+            "nodes": {
+              "pay": {
+                "box": [
+                  8,
+                  80,
+                  80,
+                  24
+                ],
+                "font": 16,
+                "color": "#142444"
+              }
+            },
+            "tolerance": 2
+          }
+        }
+      }
+    },
+    "flow": {
+      "name": "flow.json",
+      "rules": {
+        "audit": {
+          "domain": "flow",
+          "expect": {
+            "steps": [
+              {
+                "action": "fill",
+                "target": "name",
+                "result": "test"
+              },
+              {
+                "action": "click",
+                "target": "save",
+                "result": "saved"
+              }
+            ],
+            "saved": {
+              "name": "test"
+            }
+          }
+        }
+      }
+    },
+    "database": {
+      "name": "database.json",
+      "rules": {
+        "audit": {
+          "domain": "database",
+          "expect": {
+            "tables": {
+              "users": {
+                "key": "id",
+                "before": [
+                  {
+                    "id": 1,
+                    "tier": "A"
+                  },
+                  {
+                    "id": 2,
+                    "tier": "B"
+                  }
+                ]
+              },
+              "orders": {
+                "key": "id",
+                "before": [
+                  {
+                    "id": 32,
+                    "user": 1,
+                    "cents": 900
+                  }
+                ],
+                "update": [
+                  {
+                    "id": 32,
+                    "cents": 940
+                  }
+                ]
+              }
+            },
+            "links": [
+              [
+                "orders",
+                "user",
+                "users"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "ledger": {
+      "name": "ledger.json",
+      "rules": {
+        "audit": {
+          "domain": "ledger",
+          "expect": {
+            "amounts": {
+              "A": 900,
+              "B": 40
+            },
+            "sheet": "Sales"
+          }
+        }
+      }
+    },
+    "api": {
+      "name": "api.json",
+      "rules": {
+        "audit": {
+          "domain": "api",
+          "expect": {
+            "requests": [
+              {
+                "method": "POST",
+                "path": "/order",
+                "key": "k1",
+                "status": 200,
+                "body": {
+                  "id": "A"
+                }
+              },
+              {
+                "method": "POST",
+                "path": "/order",
+                "key": "k1",
+                "status": 200,
+                "body": {
+                  "id": "A"
+                }
+              }
+            ],
+            "effects": [
+              "A"
+            ],
+            "max_ms": 300
+          }
+        }
+      }
+    },
+    "automation": {
+      "name": "automation.json",
+      "rules": {
+        "audit": {
+          "domain": "automation",
+          "expect": {
+            "targets": {
+              "A": "2027-01-10"
+            }
+          }
+        }
+      }
+    },
+    "backup": {
+      "name": "backup.json",
+      "rules": {
+        "audit": {
+          "domain": "backup",
+          "expect": {
+            "files": {
+              "score.txt": {
+                "bytes": 3,
+                "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+              }
+            }
+          }
+        }
+      }
+    },
+    "game": {
+      "name": "game.json",
+      "rules": {
+        "audit": {
+          "domain": "game",
+          "expect": {
+            "cap": 10,
+            "initial": 5,
+            "events": [
+              {
+                "id": "win",
+                "delta": 3
+              },
+              {
+                "id": "buy",
+                "delta": -2
+              }
+            ]
+          }
+        }
+      }
+    },
+    "manufacture": {
+      "name": "manufacture.json",
+      "rules": {
+        "audit": {
+          "domain": "manufacture",
+          "expect": {
+            "size_um": [
+              40000,
+              30000,
+              20000
+            ],
+            "tolerance_um": 50,
+            "min_wall_um": 1200,
+            "probes": [
+              [
+                7630,
+                2100
+              ]
+            ],
+            "unit": "mm"
+          }
+        }
+      }
+    },
+    "media": {
+      "name": "media.json",
+      "rules": {
+        "audit": {
+          "domain": "media",
+          "expect": {
+            "duration_ms": 2000,
+            "tolerance_ms": 10,
+            "max_sync_ms": 50,
+            "max_silence_ms": 250,
+            "max_clip_samples": 0,
+            "max_black_ms": 120,
+            "subtitles": true
+          }
+        }
+      }
+    },
+    "knowledge": {
+      "name": "knowledge.json",
+      "rules": {
+        "audit": {
+          "domain": "knowledge",
+          "expect": {
+            "sources": {
+              "notice": {
+                "sha256": "a29e7e00337a0a8fd0e87121b3c35f2c00de8d890422c0cd5f85ad757a148de8",
+                "date": "2027-01-05"
+              }
+            },
+            "earliest": "2027-01-01",
+            "claims": {
+              "T": "notice"
+            }
+          }
+        }
+      }
+    },
+    "release": {
+      "name": "release.json",
+      "rules": {
+        "audit": {
+          "domain": "release",
+          "expect": {
+            "version": "1.2.0",
+            "files": {
+              "package.json": "4f25424ad711ffeb3b5f95a37e8721106e915deb1838c65f3b7a6405497c82a8",
+              "main.py": "9f56e761d79bfdb34304a012586cb04d16b435ef6130091a97702e559260a2f2"
+            }
+          }
+        }
+      }
+    }
+  },
+  "groups": {
+    "all": [
+      "ui",
+      "flow",
+      "database",
+      "ledger",
+      "api",
+      "automation",
+      "backup",
+      "game",
+      "manufacture",
+      "media",
+      "knowledge",
+      "release"
+    ]
+  }
+}

@@ -50,7 +50,16 @@ def self_test():
         results["conflict"] = conflict.get("resolution")
     ok = results == dict(json="pass", wrong_value="fail", box="review", dimensions=True, wrong_size="fail",
                          outside="unsupported", source_conflict="fail", conflict="confirmed_failure")
-    return dict(status="pass" if ok else "fail", checks=results, scope="self-test")
+    domains={}
+    for domain in cv.assurance.SPEC["domains"]:
+        example=cv.samples.example(domain)
+        with tempfile.TemporaryDirectory() as tmp:
+            f=Path(tmp).resolve()/example["filename"]
+            f.write_text(json.dumps(example["input"]),encoding="utf8")
+            receipt=inspect(f.parent,f.name,example["rules"])
+        probes=receipt.get("items",[{}])[0].get("details",{}).get("mutations",{})
+        domains[domain]=receipt.get("status")=="pass" and probes.get("caught",0)>=2 and probes["generated"]==probes["caught"]
+    return dict(status="pass" if ok and all(domains.values()) else "fail", checks=results,domains=domains,scope="self-test")
 
 
 def conditions(raw):
@@ -70,7 +79,10 @@ def main():
     action.add_argument("--self-test", action="store_true")
     action.add_argument("--capabilities", action="store_true")
     action.add_argument("--file")
+    action.add_argument("--example",choices=cv.assurance.SPEC["domains"])
     action.add_argument("--project", choices=("-",), help="Read an approved project plan from stdin")
+    cli.add_argument("--brief",action="store_true")
+    cli.add_argument("--stream",action="store_true")
     cli.add_argument("--rules", default="{}")
     cli.add_argument("--independent", choices=("pass", "fail", "review"))
     cli.add_argument("--reviewer", choices=sorted(cv.enhance.REVIEWERS))
@@ -79,15 +91,21 @@ def main():
     if not args.file and (args.rules != "{}" or args.independent or args.reviewer or args.independent_scope):
         cli.error("Only --file accepts review options")
     try:
+        if args.stream and not args.project:
+            cli.error("--stream requires --project -")
+        if args.project and args.stream:
+            return cv.project_stream(sys.stdin.buffer,args.brief,mobile=True)
         if args.project:
             result = cv.project(sys.stdin.buffer, mobile=True)
+        elif args.example:
+            result=cv.samples.example(args.example)
         elif args.self_test:
             result = self_test()
         elif args.capabilities:
             deps = {n: importlib.util.find_spec(n) is not None for n in ("PIL", "ezdxf", "OCP")}
             deps["dwg2dxf"] = any(os.access(p, os.X_OK) for p in cv.cad.CONVERTERS)
             result = dict(status="pass", scope="dependency-probe", detected=deps,
-                          business=cv.BUSINESS, project_cli=cv.delivery.SPEC, max_bytes=cv.MAX_BYTES, max_rule_chars=cv.MAX_RULE_CHARS)
+                          business=cv.BUSINESS, audit=cv.assurance.SPEC, project_cli=cv.delivery.SPEC, max_bytes=cv.MAX_BYTES, max_rule_chars=cv.MAX_RULE_CHARS)
         else:
             result = inspect(Path.cwd(), args.file, conditions(args.rules),
                              independent=args.independent, reviewer=args.reviewer,
@@ -95,6 +113,8 @@ def main():
             result["scope"] = "one-attachment"
     except (ValueError, OSError, RecursionError):
         result = {"status": "unsupported", "summary": "文件不可用或条件无效"}
+    if args.brief and (args.file or args.project):
+        result=cv.assurance.brief(result)
     result["version"] = cv.VERSION
     print(json.dumps(result, ensure_ascii=True, allow_nan=False, separators=(",", ":")))
     return cv.EXITS[result["status"]]

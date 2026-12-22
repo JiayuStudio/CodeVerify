@@ -128,8 +128,32 @@ def main():
         original = b'{"count":37}'
         sample.write_bytes(original)
         (work / "link.json").symlink_to(sample)
+        audit_examples=bundle/"examples/audit"
+        plan=json.loads((audit_examples/"plan.json").read_bytes())
+        def probe_domains(entry,mobile):
+            for key in ("ui","game","release"):
+                sample=execute(entry,work,0,("--example" if mobile else "example"),key)
+                assert sample["scope"]=="synthetic_example"
+                assert sample["rules"]==plan["files"][key]["rules"]
+            raw=(json.dumps(plan)+"\n").encode()
+            cmd=[sys.executable,"-IB",str(entry)]+(["--project","-"] if mobile else ["project"])
+            r=subprocess.run(cmd+["--stream"],cwd=audit_examples,input=raw+raw,capture_output=True,timeout=45)
+            assert r.returncode==0,(r.stdout[:320],r.stderr[-320:])
+            first,repeat=map(json.loads,r.stdout.splitlines())
+            assert first["file_bits"]==repeat["file_bits"]=="1"*12
+            for item in first["files"].values():
+                probes=item["audit"]["mutations"]
+                assert not item["audit"]["reused"] and probes["generated"]==probes["caught"]>=2
+            assert all(i["audit"]["reused"] for i in repeat["files"].values())
+            wrong=json.loads(raw)
+            wrong["files"]["game"]["rules"]["audit"]["expect"]["initial"]=3
+            r=subprocess.run(cmd+["--brief"],cwd=audit_examples,input=json.dumps(wrong).encode(),capture_output=True)
+            assert r.returncode==1 and json.loads(r.stdout)["files"]["game"]["status"]=="fail"
+            print(entry.name,"12 domains, wrong balance, incremental stream OK")
+        probe_domains(plugin/"portable.py",False)
         probe_project(plugin / "portable.py", work)
         for entry in (skill, unpacked / "scripts/verify.py", phone):
+            probe_domains(entry,True)
             probe_project(entry, work, mobile=True)
             assert execute(entry, work, 0, "--self-test")["scope"] == "self-test"
             assert execute(entry, work, 0, "--capabilities")["scope"] == "dependency-probe"

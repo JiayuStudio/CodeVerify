@@ -1,6 +1,6 @@
 # Codex 接入
 
-[下载四端预览套件 0.12.0](../../downloads/JIAYU-CodeVerify-0.12.0.zip) · [校验值](../../downloads/SHA256.txt)
+[下载四端预览套件 0.13.0](../../downloads/JIAYU-CodeVerify-0.13.0.zip) · [校验值](../../downloads/SHA256.txt)
 
 ## 安装
 
@@ -34,10 +34,14 @@ codex plugin add codeverify-lab@jiayu-studio
 
 需要检查文件间的依赖关系时，请先按[项目验收](README.md#项目验收)核对清单。另用 `portable.py project` 命令从标准输入读取清单，MCP 仍限单件。核对文件及分组结果、冲突和待复核项。
 
-## 0.12.0 业务验证
+## 业务验证
 
 在Codex中调用 verify_capabilities，核对该工具返回的 business 包含 contract、copy、database 和 requirements。按[业务验收](README.md#业务验收)跑票价 80 元的正例和 800 元的反例，再选择要核对的专项。确认版本、规则和原始文件一致，分别列出失败和待查项。SQL 仅检查文本，禁止连接生产库。合同技术项通过仍需核对条款语义。
 
 ## 更新与撤销
 
 重新准备新套件，更新本地插件源和已安装插件，重开会话后核对版本。如果旧源指向历史解压目录，保留回退副本，在插件管理中切换至新目录。将准备命令的 `--project` 和路径改为 `--revoke` 可撤销项目。执行 `codex plugin remove codeverify-lab@jiayu-studio` 可移除插件。
+
+## 0.13.0 十二领域与反例
+
+已接入该插件的独立测试环境可调用 verify_capabilities(domain="game") 查看样例。按批准的设计清单提供audit.expect，用verify_check读取实际游戏回放。核对版本、证据来源、事件和读档值、mutations.cases及未确认项。样例中余额6应通过，保存副本仅把save改成5应失败。不要用示例数据替代真实交付。详见[专项示例与边界](../audit.md)。

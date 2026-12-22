@@ -120,7 +120,7 @@ def table_name(rules):
     return name
 
 
-def snapshot(data, rules, key, before, after):
+def snapshot(data, rules, key, before, after, *, capture=None):
     try:
         import sqlite3
     except ImportError:
@@ -165,6 +165,9 @@ def snapshot(data, rules, key, before, after):
         return result("unsupported", "无法安全读取 SQLite 独立快照")
     if any(type(v) in (bytes, float) for row in records for v in row.values()):
         return result("unsupported", "快照包含 BLOB 或浮点值")
+    if capture is not None:
+        capture[table] = records
+        return None
     try:
         problem = diff(index(records, key, "快照"), after, "快照")
     except ValueError as exc:

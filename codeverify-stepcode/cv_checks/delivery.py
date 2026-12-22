@@ -60,8 +60,10 @@ def measure(row, reviewer, inspect, recheck):
     item = inspect(row, reviewer, cache)
     bit = technical(item)
     report = dict(row, status=item["status"], summary=item["summary"], bit=bit)
+    if "audit" in row["rules"] or "requirements" in row["rules"]:
+        report["audit"]=item["details"]
     if item["issues"]:
-        report["issues"] = item["issues"][:8]
+        report["issues"] = item["issues"]
     if "alpha_violation" in item["details"]:
         report["alpha_violation"] = item["details"]["alpha_violation"]
     prior = {STATES[row[key]] for key in ("independent", "evidence") if key in row}

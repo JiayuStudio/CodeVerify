@@ -1,0 +1,17 @@
+{
+  "duration_ms": 2000,
+  "black_ms": 80,
+  "silence_ms": 30,
+  "clip_samples": 0,
+  "sync_ms": 15,
+  "subtitles": [
+    [
+      0,
+      490
+    ],
+    [
+      500,
+      1900
+    ]
+  ]
+}

@@ -1,5 +1,11 @@
 # 从 Step 5 的一次工具调用到一份验收结果
 
+## 0.13.0 反例与交叉验证
+
+授权与单文件快照沿用原入口。audit通过[assurance.py](codeverify-stepcode/cv_checks/assurance.py)验证条件和可选基线摘要，由[artifacts.py](codeverify-stepcode/cv_checks/artifacts.py)提取观测值。领域检查器只处理内存数据。[反例引擎](codeverify-stepcode/cv_checks/audit_core.py)在原件无失败时，对副本按领域逐项注入变化，重新运行相同条件。无法验证的反例不计入拦截。来源记录和实际交付物分开标识。双来源差异进入交叉核对记录，同快照复跑仅说明结果能否复现。
+
+只在进程内复用相同文件内容及条件的已通过专项，复验绕过缓存。授权、读盘检查、原判合并及分组均不复用。附件和规则不能选择运行任意命令。[采集器和证明器](docs/audit.md)是单独显式调用的桌面工具。L5仅标在固定模型的证明记录中。
+
 ## 0.11.0-beta.3 项目清单与专项复核
 
 验收方先依据需求固定文件 ID、规则和每组的依赖，再把[项目清单](docs/clients/README.md#项目验收)交给独立命令行入口。桌面用 `portable.py project`，手机脚本用 `--project -`，清单从标准输入传入。MCP 仍然只读授权目录内的单件文件。不要直接使用待验包内附带的验收标准。

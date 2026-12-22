@@ -1,6 +1,6 @@
 ---
 name: jiayu-codeverify
-description: "在 Step Studio 或 Amoo 中按原始要求只读验收获准附件或项目清单，支持合同、文案、数据库变更、逐项需求、代码接口、JSON、网格尺寸、游戏回放、文档结构与可选 CAD 检查。"
+description: "在 Step Studio 或 Amoo 中按原始要求只读验收获准附件或项目清单，支持反例、独立回读、合同、文案、数据库变更、逐项需求、代码接口、JSON、网格尺寸、游戏回放、文档结构与可选 CAD 检查。"
 ---
 
 # JyVerify
@@ -34,4 +34,12 @@ python3 -IB "$VERIFY" --file result.json --rules '{"json_exact":{"count":2}}'
 - **数据变更** 用 database 核对独立批准的 key、before、update、insert、delete 与完整写入证据。JSON 的 affected 须和目标行数一致，retry 与 rollback 可设为 true。只用关闭后的 SQLite 独立副本及受控的测试库，SQL 只查风险。禁止让检查器执行写入、接入生产库或把回读样本说成已提交。
 - **逐项需求** 用 requirements 的 source 与 checks 对照编号和成品。如 {"requirements":{"source":{"Q1":"数量必须为2"},"checks":{"Q1":{"path":"/quantity","op":"eq","value":2}}}}。原话只按有限句式核对操作和值。核对路径与未覆盖原文，待审项单列。
 
-使用 --project - 的手机脚本或桌面 project 命令时，逐件看 file_bits、issues 和 needs_review，再核对分组。已核过来源和版本的执行脚本直接按入口调用，避免将整段源码或完整项目回执重复送入模型上下文。保存完整回执，优先提取版本、计数、冲突、失败项与待查内容。
+使用 --project - 的手机脚本或桌面 project 命令时，逐件看 file_bits、issues 和 needs_review，再核对分组。已核过来源和版本的执行脚本直接按入口调用，保存完整回执，核对每条实测和未覆盖内容。
+
+## 十二领域与反例
+
+默认执行完整验收。逐条核对原始委托，涉及多个领域时分项验证。缺少关键证据时，在授权范围内补采并复测，仍缺则列为待查。遇到冲突先分清原始要求、规则、实测与原判的差异，修正后重测相关项和依赖项。只在用户要求时精简回执，不能删减检查。
+
+手机在附件工作区执行 --example game，可换其他领域名。从游戏game、界面ui、软件流程flow、数据库database、凭证ledger、接口api、自动化automation、备份backup、制造manufacture、音视频media、引文knowledge、发布release中选择一项。先用独立来源确定规则，再按样例结构传audit.domain和audit.expect。只需查看适用的领域。样例和自检不能当成交付回执。
+
+对计划与实际容易混淆的JSON，使用requirements.bindings逐条固定批准路径，有清单时加items。保留完整记录。检查实测值、缺失项和mutations，若反例存活，优先检查规则漏项。交叉核对用不同来源，切勿复制同一份记录凑两路。已提交的执行记录无法独立证明真实环境。没有证据时明确待验。反例只应在内存副本运行，禁止回放到业务系统。形式化证明只认可指定模型及其范围。

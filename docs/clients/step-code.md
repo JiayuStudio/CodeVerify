@@ -1,6 +1,6 @@
 # Step Code 接入
 
-[下载四端预览套件 0.12.0](../../downloads/JIAYU-CodeVerify-0.12.0.zip) · [校验值](../../downloads/SHA256.txt)
+[下载四端预览套件 0.13.0](../../downloads/JIAYU-CodeVerify-0.13.0.zip) · [校验值](../../downloads/SHA256.txt)
 
 ## 安装
 
@@ -17,10 +17,14 @@
 
 多件文件共同影响同一场次时，按[项目验收](README.md#项目验收)核对清单后另用 `portable.py project` 命令检查。MCP 仍限单件。请按文件名核对每个受影响的场次，并处理所有冲突和未覆盖项。
 
-## 0.12.0 业务验证
+## 业务验证
 
 在Step Code中调用 verify_capabilities，核对该工具返回的 business 包含 contract、copy、database 和 requirements。按[业务验收](README.md#业务验收)跑票价 80 元的正例和 800 元的反例，再选择要核对的专项。确认版本、规则和原始文件一致，分别列出失败和待查项。SQL 仅检查文本，禁止连接生产库。合同技术项通过仍需核对条款语义。
 
 ## 更新与撤销
 
 升级时保留旧包，在新套件上重新准备并导入对应内层 ZIP，停用旧来源，重开会话复测。[插件源](../../MARKETPLACE.md)用户需确认来源与安装版本一致。撤销时把准备命令的 `--project` 及路径换成 `--revoke`。新连接仅允许独立 inbox，完全停用请移除插件。
+
+## 0.13.0 十二领域与反例
+
+Step Code在已授权项目用MCP调用 verify_capabilities(domain="game") 查看样例。按批准的设计清单提供audit.expect，用verify_check读取实际游戏回放。核对版本、证据来源、事件和读档值、mutations.cases及未确认项。样例中余额6应通过，保存副本仅把save改成5应失败。不要用示例数据替代真实交付。详见[专项示例与边界](../audit.md)。

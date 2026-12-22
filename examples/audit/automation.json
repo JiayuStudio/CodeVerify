@@ -1,0 +1,11 @@
+{
+  "receipts": [
+    {
+      "id": "A",
+      "result": "done"
+    }
+  ],
+  "readback": {
+    "A": "2027-01-10"
+  }
+}
