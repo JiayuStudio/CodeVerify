@@ -15,7 +15,7 @@ def specialized(sample, rules, reviewer):
         return indexed.inspect(sample, rules)
     if set(rules).intersection(contracts.FIELDS):
         contracts.validate(sample, rules)
-        if sample.suffix == ".py":
+        if sample.suffix in (".py", ".pyw"):
             try:
                 compile(sample.data, "input.py", "exec", dont_inherit=True)
             except (SyntaxError, ValueError) as error:

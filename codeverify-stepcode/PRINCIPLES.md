@@ -9,6 +9,10 @@
 
 只有对话中的工具记录和经核对的实际成品，才能说明这次发生了什么。安装成功、工具上线和模型主动使用是三个不同的事实。
 
+reviewer 由调用方自报，插件无法验证真实型号。reviewer_source 标明 self_reported 或 unspecified。未知时使用 unknown，仅附加证据。该字段不授予文件访问权限。
+
+逐项核对时，object_status 表示对象实测结果（pass、fail、review）。original_accuracy 和 final_accuracy 表示逐项原判和复审与实测是否一致（correct、incorrect、incomplete，未交复审时为 not_submitted）。二者不评价整份独立审核。若对象合格、原判错误、复审正确，而 independent 为 fail，综合 status 仍保留 fail。查看其他独立发现与待查项，勿仅凭综合状态修改合格对象。
+
 ## 两种专项怎样核对
 
 **时段计费。** 输入是软件实际导出的 JSON。对象中的 records 由账单组成，每笔包括本地日期时间 start、end 和实收元数 amount。日期时间格式为 YYYY-MM-DD HH:MM。若提供 total，额外比较总额。只有显式指定 rules.kind 为 time_billing 才复算费用。缺少原要求或不符合以下方式时，不能据此认定收费准确。
@@ -16,6 +20,8 @@
 - 把实际时长从起点补足到 minimum_minutes，连续划分为 block_minutes 分钟的计费段。最后不足一段按整段算。
 - 每段以开始时刻为准。夜间起点 night_start 包含在内，终点 night_end 不包含，允许跨零点。夜间把 block_price 乘以 night_multiplier。
 - 逐单四舍五入到分，再加总。可回看每单的时长、总段数、夜间段数、应收、实收和差异。缺少原始订单时不能单靠结果单核实订单是否遗漏。
+
+有独立来源时，在 rules 中附 source_rates（上述六项原始参数，不含 kind）和 source_records（非空数组，每项只含 start、end）。两者可分别提供，不接受文件路径。按起止时间及次数比较，忽略顺序，保留合法的相同时段。相同时段的不同客户无法按身份区分。核对 details.rates_check 与 details.records_check，以及缺少和多出的次数。未提供时对应状态为 not_provided。不得从结果单或待核验参数复制原始凭据。
 
 **推箱子。** 支持标准 XSB 行字符串组成的关卡数组，也可放在 JSON 对象的 levels 中。地图字符表示墙、空地、玩家、箱子及目标。若能明确识别会自动求解，主动指定 rules.kind 为 sokoban 能让残缺的关卡也进入专项检查。用户明确要求关卡数量时提供 level_count。
 

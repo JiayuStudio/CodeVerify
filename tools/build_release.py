@@ -17,12 +17,12 @@ DOCS = (
     "benchmarks/decisions.csv", "benchmarks/README.md", "benchmarks/replay.py",
     "README.md", "ARCHITECTURE.md", "INSTALL.md", "MARKETPLACE.md", "RELEASING.md",
     "TESTS.md", "LICENSE", "sessions.csv", ".step-plugin/marketplace.json",
-    "examples/before.json", "examples/after.json", "tools/build_release.py",
+    "examples/billing-rules.json", "examples/before.json", "examples/after.json", "tools/build_release.py",
     "diagrams/overview.png", "diagrams/runtime.svg", "diagrams/runtime.png",
     "diagrams/distribution.svg", "diagrams/distribution.png",
 )
 DEVELOPMENT = (
-    "plugin.json", "mcp.json", "test_enhance.py",
+    "plugin.json", "mcp.json", "test_enhance.py", "test_review.py",
     ".gitignore", "PRINCIPLES.md", "README.md", "experiment.py", "pack.py",
     "prepare.py", "requirements.txt", "test_billing.py", "test_lab.py",
     "test_project.py", "test_puzzle.py", "test_special.py",

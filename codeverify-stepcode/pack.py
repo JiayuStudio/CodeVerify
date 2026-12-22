@@ -25,7 +25,7 @@ def archive():
 
 if __name__ == "__main__":
     data = archive()
-    file = ROOT / "codeverify-lab-0.9.0.zip"
+    file = ROOT / "codeverify-lab-0.9.1.zip"
     if file.exists() or file.is_symlink():
         if file.is_symlink() or file.read_bytes() != data:
             raise SystemExit("已有同名文件，先保留并移走后再打包")

@@ -1,5 +1,6 @@
 """CodeVerify portable checks. All parsing is local. Use Python 3.11 or newer."""
 import argparse
+from copy import deepcopy
 import ast
 from collections import Counter
 from dataclasses import dataclass
@@ -78,10 +79,10 @@ FORMATS = {".jpg":"JPEG", ".jpeg":"JPEG", ".png":"PNG", ".webp":"WEBP",
 EXTENSIONS = set(FORMATS) | {".obj", ".stl"}
 PHOTO_KEYS = {"width", "height", "aspect_ratio"}
 MODEL_KEYS = {"size_mm", "tolerance_mm", "unit"}
+MAX_RULE_CHARS = 4096
 JSON_RULES = {
     "sokoban": {"kind", "level_count"},
-    "time_billing": {"kind", "block_minutes", "block_price", "minimum_minutes",
-                     "night_start", "night_end", "night_multiplier"},
+    "time_billing": billing_check.FIELDS | billing_check.OPTIONAL,
 }
 
 
@@ -529,16 +530,17 @@ class Sample:
 
 
 def capabilities():
-    return dict(version="0.9.0", edition="portable",
+    return dict(version="0.9.1", edition="portable",
+                reviewer_source="self_reported", max_rule_chars=MAX_RULE_CHARS,
                 reviewers=sorted(enhance.REVIEWERS), contracts=enhance.contracts.FIELDS,
                 indexed_review=enhance.indexed.SPEC, solid="二进制 STL 专项",
-                formats=sorted(EXTENSIONS | {".wav", ".wave", ".json", ".jsonl", ".ndjson", ".py", ".zip", ".docx", ".xlsx", ".pptx"}),
+                formats=sorted(EXTENSIONS | {".wav", ".wave", ".json", ".jsonl", ".ndjson", ".py", ".pyw", ".zip", ".docx", ".xlsx", ".pptx"}),
                 pillow=importlib.util.find_spec("PIL") is not None,
                 condition_fields=dict(photo=sorted(PHOTO_KEYS), model=sorted(MODEL_KEYS),
                                       **{name: sorted(fields) for name, fields in JSON_RULES.items()}),
                 json_checks=dict(
                     sokoban="自动识别标准推箱子关卡并逐关求解。可指定 kind=sokoban 和原要求的 level_count。",
-                    time_billing="计费结果单请显式指定 kind=time_billing 及用户给定的所有计费条件。",
+                    time_billing="计费结果单请显式指定 kind=time_billing 及全部计费条件。可附 source_records 起止清单和 source_rates 原始六项费率。",
                     other="其他 JSON 只检查格式，未校验业务逻辑。"),
                 status=LABELS, max_files=8, max_bytes=MAX_BYTES,
                 scope="仅检查文件结构或指定技术条件。照片内容、装配、文档排版与程序行为须单独验证。")
@@ -592,7 +594,7 @@ def generic(sample):
     if len(sample.data) > 2 * 1024**2:
         raise Unavailable("源文件或 JSON 超过 2 MiB")
     text = sample.data.decode("utf-8-sig")
-    if sample.suffix == ".py":
+    if sample.suffix in (".py", ".pyw"):
         ast.parse(text)
         return "Python 语法树可解析，未运行源码"
     if not text:
@@ -761,7 +763,7 @@ def run(paths, rules=None, scope=None, independent=None, reviewer=None, independ
         valid = (isinstance(paths, list) and 1 <= len(paths) <= 8
                  and all(isinstance(x, str) and 0 < len(x) <= 4096 and "\x00" not in x for x in paths)
                  and isinstance(rules, dict) and (not rules or len(paths) == 1)
-                 and len(json.dumps(rules, allow_nan=False)) <= 4096
+                 and len(json.dumps(rules, allow_nan=False)) <= MAX_RULE_CHARS
                  and (independent is None and reviewer is None and independent_scope is None or
                       len(paths) == 1 and independent in ("pass","fail","review")
                       and (reviewer is None or reviewer in enhance.REVIEWERS)
@@ -771,7 +773,7 @@ def run(paths, rules=None, scope=None, independent=None, reviewer=None, independ
     except (ValueError, TypeError, RecursionError):
         valid = False
     if not valid:
-        return dict(status="unsupported", summary="请传 1 到 8 个文件，指定条件时逐个提交有效 JSON 对象。", items=[])
+        return dict(status="unsupported", summary="请传 1 到 8 个文件，指定条件时逐个提交有效 JSON 对象，序列化后最多 4096 字符。", items=[])
     items = []
     for raw in paths:
         cache = []
@@ -779,10 +781,10 @@ def run(paths, rules=None, scope=None, independent=None, reviewer=None, independ
         name = Path(raw).name if scope is None or item["status"] != "unsupported" else "未受理文件"
         items.append(dict(name=name, **item))
     state = next((k for k in ("fail", "unsupported", "review") if any(i["status"] == k for i in items)), "pass")
-    result = dict(version="0.9.0", items=items)
+    result = dict(version="0.9.1", items=items, rules=deepcopy(rules))
     if independent is not None:
         active = reviewer in enhance.ENHANCED
-        result.update(reviewer=reviewer or "unknown", policy="enhanced" if active else "advisory",
+        result.update(reviewer=reviewer or "unknown", reviewer_source="self_reported" if reviewer else "unspecified", policy="enhanced" if active else "advisory",
                       independent=independent, supplemental=state,
                       resolution="retained" if active else "advisory")
         conflict = {independent,state} == {"pass","fail"} or item["details"].get("conflicts")
@@ -795,10 +797,21 @@ def run(paths, rules=None, scope=None, independent=None, reviewer=None, independ
                 result["resolution"] = "confirmed_failure"
         if result["resolution"] != "structure_only":
             state = next(k for k in ("fail","unsupported","review","pass") if k in (independent,state))
-    return dict(result, status=state, summary=LABELS[state])
+    summary = LABELS[state]
+    details = item["details"]
+    if "indexed_review" in rules and "object_status" in details:
+        result.update(enhance.indexed.verdict(details))
+        summary = "综合：" + summary + " · " + enhance.indexed.describe(details)
+        if details["object_status"] == "pass" and state != "pass":
+            summary += " · 请核对原判或未决项，勿仅凭综合状态修改对象"
+    elif details.get("check") == "time_billing":
+        summary += " · " + item["summary"]
+    return dict(result, status=state, summary=summary)
 
 
 def display(result):
+    if result.get("rules"):
+        print("收到条件", json.dumps(result["rules"], ensure_ascii=True))
     if result.get("independent"):
         print("综合状态", result["summary"], "· 原判", result["independent"], "· 追加", result["supplemental"])
     if not result["items"]:
@@ -875,7 +888,7 @@ def serve(root, anchor, current):
     @server.tool(annotations=hints)
     async def verify_check(paths: list[str], rules: dict | None = None, independent: str | None = None,
                            reviewer: str | None = None, independent_scope: str | None = None) -> dict[str, Any]:
-        """制作完成后、交付前，按用户原始要求只读验收已授权目录内的一份真实成品。直接传文件绝对路径或授权根内相对路径。图片用 width、height、aspect_ratio，模型用 unit、size_mm、tolerance_mm。推箱子关卡 JSON 自动逐关求解，或用 rules.kind=sokoban，可传 level_count。计费结果单 JSON 必须传 rules.kind=time_billing 以及原始 block_minutes、block_price、minimum_minutes、night_start、night_end、night_multiplier。普通 JSON 仅验格式。独立验收后传 independent 及真实 reviewer。Step 5 的装配及回放传 indexed_review。"""
+        """制作完成后、交付前，按用户原始要求只读验收已授权目录内的一份真实成品。直接传文件绝对路径或授权根内相对路径。图片用 width、height、aspect_ratio，模型用 unit、size_mm、tolerance_mm。推箱子关卡 JSON 自动逐关求解，或用 rules.kind=sokoban，可传 level_count。计费结果单 JSON 必须传 rules.kind=time_billing 以及原始 block_minutes、block_price、minimum_minutes、night_start、night_end、night_multiplier。可附 source_records 起止清单和 source_rates 六项原始费率。收到的规则原样返回，勿填秘密。普通 JSON 仅验格式。独立验收后传 independent，reviewer 由调用方声明，无法验证，未知填 unknown。Step 5 的装配及回放传 indexed_review。"""
         return authorized_run(paths, rules, root, anchor, current, independent=independent,
                               reviewer=reviewer, independent_scope=independent_scope)
 

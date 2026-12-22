@@ -1,4 +1,4 @@
-# JIAYU CodeVerify · Step Code / Codex 0.9.0
+# JIAYU CodeVerify · Step Code / Codex 0.9.1
 
 准备时指定一个独立的项目文件夹。之后在 Step Code 里照常描述要交付的文件。助手如果识别并采用了验收技能，就能在保存后直接读回成品，核对最初的要求。检查期间不需要复制文件、运行周转脚本或让用户另输检查指令。
 
@@ -21,7 +21,7 @@ python3 -IB pack.py
 
 首次准备会在个人主目录创建 CodeVerify-Lab，以及单独的 Python 环境。下载公开依赖可能需要网络。可复用 0.5.0 或 0.5.1-rc.3 已准备的环境。如目录授权已在上一候选版完成且无需变更，可直接打包并更新插件。准备程序不会创建演示文件或删除收件目录中已有的资料。
 
-将生成的 `codeverify-lab-0.9.0.zip` 导入支持本地插件的 Step Code，核对只有一个同名插件实例，再开新会话。插件包包含清单、技能、启动脚本、检查程序、目录授权模块和专项检查模块。授权记录及本地密钥都不进入插件包。
+将生成的 `codeverify-lab-0.9.1.zip` 导入支持本地插件的 Step Code，核对只有一个同名插件实例，再开新会话。插件包包含清单、技能、启动脚本、检查程序、目录授权模块和专项检查模块。授权记录及本地密钥都不进入插件包。
 
 **改用其他项目**时，重新运行带 `--project` 的准备命令。一次只允许一个目录。变更后重开会话。不要让助手在制作过程中更改授权。
 
@@ -46,13 +46,10 @@ python3 -IB prepare.py --revoke
 
 ## 离线复核
 
-已准备环境后，在源码目录运行以下测试。它们使用临时文件和临时主目录，不调用模型。第一组检查文件读取与格式。第二组在隔离配置中验证授权、撤销及打包后实际运行的检查服务。缺少 mcp 或 Pillow 时，第二组会跳过完整的工具通信测试。其他测试覆盖关卡、计费和普通 JSON 的区分，包含可重放的走法和计费边界。
+在已准备依赖的源码目录运行全部测试。当前 44 项，含授权撤销、真实 MCP 通信、原始费率与逐笔清单核对、逐项复审和 .pyw。缺少依赖时可能跳过通信测试，发布检查要求零跳过。
 
 ~~~sh
-"$HOME/CodeVerify-Lab/.venv/bin/python" -IB test_lab.py
-"$HOME/CodeVerify-Lab/.venv/bin/python" -IB test_project.py
-"$HOME/CodeVerify-Lab/.venv/bin/python" -IB test_special.py
-"$HOME/CodeVerify-Lab/.venv/bin/python" -B -m unittest test_puzzle test_billing test_enhance
+"$HOME/CodeVerify-Lab/.venv/bin/python" -B -m unittest discover -v
 ~~~
 
 [阅读设计和边界](PRINCIPLES.md) · [验收规则](skills/codeverify-lab/SKILL.md) · [目录授权](project_scope.py) · [复核测试](test_project.py)

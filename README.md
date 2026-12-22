@@ -1,10 +1,20 @@
 # JIAYU CodeVerify
 
-**Step Code 与 Codex 的本地验收插件** · [MIT 开源](LICENSE) · macOS · Python 3.11+ · v0.9.0
+**Step Code 与 Codex 的本地验收插件** · [MIT 开源](LICENSE) · macOS · Python 3.11+ · v0.9.1
 
-代码能运行，生成的账单却可能少收一半。JIAYU CodeVerify 让模型先独立验收，再按原始要求检查已授权的成品。检查器返回差异和测量值，由模型决定要不要改、改完再复测。
+代码能运行，生成的账单却可能少收一半。JIAYU CodeVerify 让模型先独立验收，再按调用方传入的条件检查已授权的成品。检查器返回差异和测量值，由模型决定要不要改、改完再复测。
 
-[下载双端安装套件](https://github.com/JiayuStudio/CodeVerify/releases/download/v0.9.0/JIAYU-CodeVerify-0.9.0.zip) · [安装和授权](INSTALL.md) · [Step Code 插件源](MARKETPLACE.md) · [完整版本记录](https://github.com/JiayuStudio/CodeVerify/releases)
+[下载双端安装套件](https://github.com/JiayuStudio/CodeVerify/releases) · [安装和授权](INSTALL.md) · [Step Code 插件源](MARKETPLACE.md)
+
+## 账单算对了，就一定收齐了吗？
+
+假设合同约定每半小时 80 元，助手误传了 40 元。按 40 元生成的账单可以通过算术检查。现在可用独立提供的 `source_rates` 对照六项计费参数，再用 `source_records` 对照每个起止时间出现的次数。检查器会回显收到的 `rules`，分别标明两项核对结果。没有原件时，金额复算通过也不能证明费率正确或订单齐全。
+
+在套件根目录复测[六笔订单](sessions.csv)和[计费条件](examples/billing-rules.json)。
+
+~~~sh
+python3 -IB codeverify-stepcode/portable.py check examples/after.json --rules "$(cat examples/billing-rules.json)" --json
+~~~
 
 ## 新版能复核哪些问题？
 
@@ -14,7 +24,9 @@
 | 小球回放要逐次记录撞墙 | 2.125 秒撞到左墙，回放漏了这次 | 返回第一个不一致的事件和时间 |
 | 按约定接口交付 | 函数签名、JSON 类型或 PCM 帧数发生变化 | 指定原条件后逐项核对 |
 
-Step 5 支持按固定编号交叉检查装配与碰撞。Sol、Terra、Luna 也支持冲突复验。Astra 和身份未确认的审核者保留原判，只附加证据。[查看输入格式与限制](codeverify-stepcode/skills/codeverify-lab/SKILL.md)。
+逐项复核分开报告对象是否合格（`object_status`）、逐项原判是否正确（`original_accuracy`）和逐项复审是否正确（`final_accuracy`）。综合状态仍会保留独立审核的失败项。
+
+审核型号由调用方声明，插件无法认证。Step 5 支持按固定编号交叉检查装配与碰撞。Sol、Terra、Luna 也支持冲突复验。Astra 和身份未确认的审核者保留原判，只附加证据。[查看输入格式与限制](codeverify-stepcode/skills/codeverify-lab/SKILL.md)。
 
 ### Step 5 的 96 道新题
 

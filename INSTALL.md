@@ -4,7 +4,7 @@
 
 如果你已从研究所安装同一版本，请先看[已有安装](MARKETPLACE.md#已有安装)。
 
-1. **先解压外层套件。** 下载 [JIAYU-CodeVerify-0.9.0.zip](https://github.com/JiayuStudio/CodeVerify/releases/download/v0.9.0/JIAYU-CodeVerify-0.9.0.zip)。GitHub 自动生成的 Source code 压缩包不含预先打包的内层 ZIP。若采用本地导入，保留里面的 codeverify-lab-0.9.0.zip 为压缩状态。
+1. **先解压外层套件。** 下载 [对应版本的 JIAYU-CodeVerify 套件](https://github.com/JiayuStudio/CodeVerify/releases)。GitHub 自动生成的 Source code 压缩包不含预先打包的内层 ZIP。若采用本地导入，保留里面的 codeverify-lab-0.9.1.zip 为压缩状态。
 2. **准备测试项目。** 在访达中打开解压后的目录，在名为 codeverify-stepcode 的文件夹上点右键，选择在文件夹位置打开新终端。在终端执行以下命令。它会创建一个新的测试目录，目录已存在时会停下，避免覆盖原文件。
 
 ~~~sh
@@ -12,10 +12,11 @@ mkdir -m 700 "$HOME/Documents/CodeVerify-Demo" &&
 python3 -IB prepare.py --project "$HOME/Documents/CodeVerify-Demo"
 ~~~
 
-3. **安装到所用的客户端。** 使用 Codex 时，在终端执行以下命令。已下载整套源码的用户也可将第一行仓库名替换为解压后含 .agents 的套件根目录绝对路径，并去掉 --ref v0.9.0。
+3. **安装到所用的客户端。** 使用 Codex 时，在第 2 步的终端执行以下命令。第一行定位到含 .agents 的套件根目录。安装后保留这个目录。
 
 ~~~sh
-codex plugin marketplace add JiayuStudio/CodeVerify --ref v0.9.0
+cd ..
+codex plugin marketplace add "$PWD"
 codex plugin add codeverify-lab@jiayu-studio
 ~~~
 

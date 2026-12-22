@@ -174,7 +174,7 @@ class ScopeTests(unittest.TestCase):
                     caps = (await client.call_tool("verify_capabilities", {})).structuredContent
                     self.assertEqual(caps["approved_scope"], "project")
                     self.assertEqual(caps["max_files"], 1)
-                    self.assertEqual(caps["version"], "0.9.0")
+                    self.assertEqual(caps["version"], "0.9.1")
                     self.assertIn("time_billing", caps["condition_fields"])
                     self.assertIn("sokoban", caps["condition_fields"])
                     from test_special import cases
@@ -192,6 +192,20 @@ class ScopeTests(unittest.TestCase):
                         self.assertEqual(detail["check"], method)
                         self.assertEqual(detail["technical_pass"], expected == "pass")
                         self.assertEqual(self.file.read_bytes(), raw)
+                    from test_review import A, B, BILL, GOOD, SPEC
+                    args = dict(paths=[str(self.file)], rules=dict(BILL,source_records=[A,B]))
+                    self.file.write_text(json.dumps([dict(A,amount=160)]))
+                    reply = (await client.call_tool("verify_check", args)).structuredContent
+                    self.assertEqual(reply["rules"],args["rules"])
+                    self.assertEqual(reply["status"],"fail")
+                    self.assertEqual(reply["items"][0]["details"]["records_check"]["missing_count"],1)
+                    self.file.write_text(json.dumps({"G1":dict(data=GOOD,original=False,final=True)}))
+                    args.update(rules=SPEC, independent="fail", reviewer="step-5")
+                    reply = (await client.call_tool("verify_check", args)).structuredContent
+                    self.assertEqual(reply["object_status"],"pass")
+                    self.assertEqual(reply["original_accuracy"],"incorrect")
+                    self.assertEqual(reply["final_accuracy"],"correct")
+                    self.assertEqual(reply["reviewer_source"],"self_reported")
                     file = self.project / "photo 1.jpg"
                     outside = self.inbox / file.name
                     cv.write_photo(outside, (72, 48))

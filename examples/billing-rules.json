@@ -1,0 +1,43 @@
+{
+  "kind": "time_billing",
+  "block_minutes": 30,
+  "block_price": 80,
+  "minimum_minutes": 60,
+  "night_start": "22:00",
+  "night_end": "08:00",
+  "night_multiplier": 1.5,
+  "source_rates": {
+    "block_minutes": 30,
+    "block_price": 80,
+    "minimum_minutes": 60,
+    "night_start": "22:00",
+    "night_end": "08:00",
+    "night_multiplier": 1.5
+  },
+  "source_records": [
+    {
+      "start": "2026-12-01 14:00",
+      "end": "2026-12-01 14:20"
+    },
+    {
+      "start": "2026-12-02 21:45",
+      "end": "2026-12-02 22:46"
+    },
+    {
+      "start": "2026-12-03 23:50",
+      "end": "2026-12-04 00:10"
+    },
+    {
+      "start": "2026-12-05 07:40",
+      "end": "2026-12-05 08:05"
+    },
+    {
+      "start": "2026-12-06 21:30",
+      "end": "2026-12-06 22:30"
+    },
+    {
+      "start": "2026-12-07 08:00",
+      "end": "2026-12-07 09:01"
+    }
+  ]
+}

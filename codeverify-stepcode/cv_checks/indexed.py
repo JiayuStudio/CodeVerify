@@ -113,6 +113,27 @@ def replay(data,room):
             return False,info
     return True,info
 
+def accuracy(records, field):
+    if any(row.get(field + "_correct") is False for row in records.values()):
+        return "incorrect"
+    if any(row.get(field + "_correct") is None for row in records.values()):
+        return "incomplete"
+    return "correct"
+
+
+def verdict(details):
+    keys = ("object_status", "original_accuracy", "final_accuracy")
+    return {key: details[key] for key in keys if key in details}
+
+
+def describe(details):
+    objects = {"pass":"合格", "fail":"不合格", "review":"未测完"}
+    accuracy_labels = {"correct":"正确", "incorrect":"有误", "incomplete":"待核", "not_submitted":"未提交"}
+    return ("对象实测" + objects[details["object_status"]]
+            + " · 逐项原判" + accuracy_labels[details["original_accuracy"]]
+            + " · 逐项复审" + accuracy_labels[details["final_accuracy"]])
+
+
 def inspect(path,rules):
     validate(path,rules)
     try:
@@ -145,14 +166,20 @@ def inspect(path,rules):
             pending.append(key)
             continue
         records[key]=dict(original=prior,measured=ok,**details)
+        records[key]["original_correct"] = None if prior is None else prior == ok
         if ok!=prior:
             conflicts.append(key)
         if final:
             records[key]['final']=r['final']
+            records[key]['final_correct']=r['final']==ok
             if r['final']!=ok:
                 pending.append(key)
         if not ok:
             failed.append(key)
+    unmeasured = any(row["measured"] is None for row in records.values())
+    scores = dict(object_status="fail" if failed else "review" if unmeasured else "pass",
+                  original_accuracy=accuracy(records, "original"),
+                  final_accuracy=accuracy(records, "final") if final else "not_submitted")
     # A rejected test object is still a defect even if the reviewer correctly rejected it.
     status='fail' if failed else 'review' if pending or (conflicts and not final) else 'pass'
     summary=f'{kind} 共 {len(ids)} 项，实测不合格 {len(failed)}，原判分歧或缺答 {len(conflicts)}，待核 {len(pending)}'
@@ -160,5 +187,5 @@ def inspect(path,rules):
     if status!='pass':
         issues.append(dict(expected='逐项满足指定技术条件',actual=summary,next='按编号复核，未决项不放行。'))
     return dict(status=status,summary=summary,issues=issues,
-                details=dict(kind=kind,records=records,conflicts=conflicts,failed=failed,pending=pending,
+                details=dict(**scores,kind=kind,records=records,conflicts=conflicts,failed=failed,pending=pending,
                              methods=['sat','edge_clip'] if kind=='tetra' else ['plane','open_interval']))

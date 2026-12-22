@@ -1,8 +1,8 @@
 # 从 Step 5 的一次工具调用到一份验收结果
 
-## 0.9.0 追加复核
+## 0.9.1 追加复核
 
-Step Code 读取 step.plugin.json，Codex 读取 plugin.json 和 mcp.json。两端启动同一份 start.sh 与 portable.py。目录授权和单文件快照在所有规则之前。只有确认原判且声明审核身份后才会应用相应策略。冲突在同一份快照上重核，避免第一次和第二次读取不同文件。
+Step Code 读取 step.plugin.json，Codex 读取 plugin.json 和 mcp.json。两端启动同一份 start.sh 与 portable.py。目录授权和单文件快照在所有规则之前。reviewer 由调用方自报，插件无法验证真实型号。reviewer_source 标明 self_reported 或 unspecified。未知时使用 unknown，仅附加证据。该字段不授予文件访问权限。冲突在同一份快照上重核，避免第一次和第二次读取不同文件。
 
 - [路由](codeverify-stepcode/portable.py)保存独立结论，调用[增强模块](codeverify-stepcode/enhance.py)。身份不明和 Astra 的原判只附加证据。二次检查一般用于确认结果能否复现。仅当初判范围限定为 Office 包结构、主路径与独立复验都通过时，允许使用 structure_only。Office 复验将受限快照暂存后调用系统 unzip 校验，随后清除临时副本。
 - [几何与回放](codeverify-stepcode/cv_checks/indexed.py)按预期 ID 逐件核对。四面体用分离轴投影和线段裁剪。移动矩形用碰撞平面和开区间交集，碰撞时刻使用有理数。两条路径不一致时待查。此类题返回首处差异或接触证据，不运行被检程序。
@@ -32,7 +32,7 @@ CodeVerify 的核心接口是 `verify_check(paths, rules)`。**路径决定读�
 
 1. [SKILL.md](codeverify-stepcode/skills/codeverify-lab/SKILL.md) 给 Agent 一套操作说明。保留原有功能测试，从原话提取明确条件，写完文件后主动请求核验，修改后按原条件复测。它没有注册保存事件或拦截最终回复。能否触发取决于本轮 Agent。
 2. [prepare.py](codeverify-stepcode/prepare.py) 由用户在首次使用时运行。它建立独立 Python 环境并记录授权目录。[start.sh](codeverify-stepcode/start.sh) 由宿主启动，调用该环境里的 `python -IB ./portable.py mcp`。
-3. [serve()](codeverify-stepcode/portable.py#L793-L822) 通过 FastMCP 注册两项只读工具，进程用标准输入输出（stdio）同宿主交换消息。服务不需要监听网络端口。接入后可按需查询能力，也可以直接检查。
+3. [serve()](codeverify-stepcode/portable.py) 通过 FastMCP 注册两项只读工具，进程用标准输入输出（stdio）同宿主交换消息。服务不需要监听网络端口。接入后可按需查询能力，也可以直接检查。
 
 | 工具 | 输入 | 应该看什么 |
 | --- | --- | --- |
@@ -41,34 +41,23 @@ CodeVerify 的核心接口是 `verify_check(paths, rules)`。**路径决定读�
 
 ## 02　一次请求怎样读到正确的文件
 
-[project_scope.py](codeverify-stepcode/project_scope.py#L98-L145) 把授权目录的路径、文件系统身份和每次授权的随机版本写入本地记录，用 HMAC 校验记录完整性。服务启动时打开该目录，保留目录文件描述符 `anchor`。切换项目或撤销授权会改变记录，旧连接不能沿用原权限。
+[project_scope.py](codeverify-stepcode/project_scope.py) 把授权目录的路径、文件系统身份和每次授权的随机版本写入本地记录，用 HMAC 校验记录完整性。服务启动时打开该目录，保留目录文件描述符 `anchor`。切换项目或撤销授权会改变记录，旧连接不能沿用原权限。
 
-下面是 [authorized_run() 原码](codeverify-stepcode/portable.py#L783-L790)。两次 `current()` 分别在执行前和返回前核对授权。即使程序已经算完，若期间授权失效，也不把这份结果作为有效结论交回去。
+[authorized_run()](codeverify-stepcode/portable.py) 在执行前和返回前分别核对授权。若期间授权失效，结果不会作为有效结论交回。
 
-~~~python
-def authorized_run(paths, rules, root, anchor, current):
-    if len(paths) != 1:
-        return dict(status="unsupported", summary="每次只检查一份获准成品", items=[])
-    if current():
-        result = run(paths, rules, scope=(root, anchor))
-        if current():
-            return result
-    return dict(status="unsupported", summary="目录或授权已变化，旧连接停止受理", items=[])
-~~~
+[run() 与 inspect()](codeverify-stepcode/portable.py) 负责校验请求并按格式分派。命令行批量入口和 MCP 的限制不同。MCP 每次只收一份成品，路径最长 4096 个字符，条件按 `json.dumps(rules, allow_nan=False)` 序列化后最多 4096 个字符，含转义与空格。超限不截断，返回 unsupported。
 
-[run() 与 inspect()](codeverify-stepcode/portable.py#L697-L744) 负责校验请求并按格式分派。命令行批量入口和 MCP 的限制不同。MCP 每次只收一份成品，路径最长 4096 个字符，序列化后的条件最长 2048 个字符。
-
-[local_file() 与 snapshot()](codeverify-stepcode/portable.py#L590-L645) 从固定的目录描述符逐级打开子路径，使用 `O_NOFOLLOW` 拒绝跟随符号链接。要求文件属于当前用户、为单链接的普通文件、至多 16 MiB。读取前后核对文件身份及大小、修改时间等属性，再把后缀和字节交给解析器。JSON 另限 2 MiB。
+[local_file() 与 snapshot()](codeverify-stepcode/portable.py) 从固定的目录描述符逐级打开子路径，使用 `O_NOFOLLOW` 拒绝跟随符号链接。要求文件属于当前用户、为单链接的普通文件、至多 16 MiB。读取前后核对文件身份及大小、修改时间等属性，再把后缀和字节交给解析器。JSON 另限 2 MiB。
 
 **权限边界**　检查器不会执行成品代码。它可以读取授权目录中已有的受支持文件，建议只放本次任务的材料。检查结果可能包含文件名、金额、尺寸或走法，并会返回 Step Code 会话。范围限制针对这个工具，不能约束 Agent 的其他工具，也不等同于整个会话离线。
 
 ## 03　检查器怎样得出结论
 
-**先区分格式和业务。** [generic()](codeverify-stepcode/portable.py#L574-L588) 对 Python 文件做语法检查，运行和功能测试仍由开发流程负责。[json_check()](codeverify-stepcode/portable.py#L652-L695) 对未指定规则且未识别为关卡的 JSON 只检查能否解析。`details.check = "json"` 即使通过，也没有验证业务逻辑。专项检查按如下方式处理。
+**先区分格式和业务。** [generic()](codeverify-stepcode/portable.py) 对 Python 文件（.py、.pyw）做语法检查，运行和功能测试仍由开发流程负责。[json_check()](codeverify-stepcode/portable.py) 对未指定规则且未识别为关卡的 JSON 只检查能否解析。`details.check = "json"` 即使通过，也没有验证业务逻辑。专项检查按如下方式处理。
 
 ### 软件输出　按规则重算
 
-[计费检查器](codeverify-stepcode/billing_check.py#L85-L157) 要求 `kind = "time_billing"` 和六项原始计费参数。它读取结果单中每条记录的起止时间和金额。先应用最低时长，再向上取整为计费段数。每段按开始时刻判定是否属于夜间，跨午夜用一天 1440 分钟取模。每单按十进制四舍五入到分，再汇总。
+[计费检查器](codeverify-stepcode/billing_check.py) 要求 `kind = "time_billing"` 和六项原始计费参数。它读取结果单中每条记录的起止时间和金额。先应用最低时长，再向上取整为计费段数。每段按开始时刻判定是否属于夜间，跨午夜用一天 1440 分钟取模。每单按十进制四舍五入到分，再汇总。
 
 ~~~python
 blocks = (max(minutes, minimum)+step-1)//step
@@ -77,28 +66,30 @@ nights = sum((offset + j*step) % 1440 < span for j in range(blocks))
 due = (price * (blocks - nights + nights*factor)).quantize(CENT, rounding=ROUND_HALF_UP)
 ~~~
 
-这里的 `step` 是每段分钟数，`begin` 和 `span` 是夜间开始时刻及持续分钟数。程序独立重算提交的记录，没有同时读取原始 CSV。缺单、重复或错误拆单仍需单独比对原始数据。
+这里的 `step` 是每段分钟数，`begin` 和 `span` 是夜间开始时刻及持续分钟数。有独立来源时，在 rules 中附 source_rates（上述六项原始参数，不含 kind）和 source_records（非空数组，每项只含 start、end）。两者可分别提供，不接受文件路径。按起止时间及次数比较，忽略顺序，保留合法的相同时段。相同时段的不同客户无法按身份区分。核对 details.rates_check 与 details.records_check，以及缺少和多出的次数。未提供时对应状态为 not_provided。不得从结果单或待核验参数复制原始凭据。
 
 ### 三维建模　拓扑与尺寸分开验
 
-[mesh()](codeverify-stepcode/portable.py#L41-L73) 核对二进制 STL 的长度是否等于 `84 + 50 × 面数`，上限 10 万面。精确相同的顶点坐标共用一个编号，叉积为零的三角形被拒绝。每条有向边只能出现一次，且反向边必须存在，最后检查有向总体积为正。这些检查能发现部分拼接问题，仍可能漏掉自相交等缺陷。
+[mesh()](codeverify-stepcode/portable.py) 核对二进制 STL 的长度是否等于 `84 + 50 × 面数`，上限 10 万面。精确相同的顶点坐标共用一个编号，叉积为零的三角形被拒绝。每条有向边只能出现一次，且反向边必须存在，最后检查有向总体积为正。这些检查能发现部分拼接问题，仍可能漏掉自相交等缺陷。
 
-[model()](codeverify-stepcode/portable.py#L296-L344) 另算三个坐标轴上的最大值减最小值，按 `unit` 换算为毫米，再逐轴与 `size_mm` 的三个值比较，`tolerance_mm` 为单个容差。缺少单位或公差须保留待确认项。即使技术项都符合，实际装配和打印仍待验证。
+[model()](codeverify-stepcode/portable.py) 另算三个坐标轴上的最大值减最小值，按 `unit` 换算为毫米，再逐轴与 `size_mm` 的三个值比较，`tolerance_mm` 为单个容差。缺少单位或公差须保留待确认项。即使技术项都符合，实际装配和打印仍待验证。
 
 ### 游戏关卡　搜索可重放的走法
 
-[推箱子求解器](codeverify-stepcode/puzzle_check.py#L100-L150) 用玩家所在格与箱子位置位图组成状态，按移动步数广度优先搜索。每发现一个新状态就记录上一个状态与方向。箱子全部到位后沿父节点回溯，得到可重放的按键序列。
+[推箱子求解器](codeverify-stepcode/puzzle_check.py) 用玩家所在格与箱子位置位图组成状态，按移动步数广度优先搜索。每发现一个新状态就记录上一个状态与方向。箱子全部到位后沿父节点回溯，得到可重放的按键序列。
 
 单关最多 4 万个状态、约 0.35 秒，整批最多 15 万个状态、约 1.5 秒。达到搜索预算留作 `review`。只有穷尽合法状态仍未到达目标，才能判无解。这个结论针对读入的关卡与求解器规则。游戏界面的输入、碰撞和关卡加载还要在实际游戏里核对。
 
 ## 04　读返回值，决定下一步
+
+受理后回显传入的 `rules`，便于逐项对照原话。逐项核对时，object_status 表示对象实测结果（pass、fail、review）。original_accuracy 和 final_accuracy 表示逐项原判和复审与实测是否一致（correct、incorrect、incomplete，未交复审时为 not_submitted）。二者不评价整份独立审核。若对象合格、原判错误、复审正确，而 independent 为 fail，综合 status 仍保留 fail。查看其他独立发现与待查项，勿仅凭综合状态修改合格对象。
 
 返回对象含 `status`、`summary` 和 `items`。每个受理项含文件名、状态、摘要、测量详情和问题列表。`issues` 里的 `expected`、`actual`、`next` 分别是预期、实测与下一步建议。请求被拒时 `items` 可以为空。
 
 | 状态 | Agent 应怎样处理 |
 | --- | --- |
 | `pass` | 只报告实际执行且通过的检查，并说明适用文件 |
-| `fail` | 查看差异或解析错误，在授权范围内修正，重新生成后用原条件再查。若重复尝试没有进展，报告剩余问题 |
+| `fail` | 先区分规则、判断和成品错误。确认成品有误再在授权范围内修正，重新生成后用原条件再查。若重复尝试没有进展，报告剩余问题 |
 | `review` | 保留实机、目视或计算未完成项。`technical_pass = true` 可以与 `review` 同时出现 |
 | `unsupported` | 检查授权、格式和规则是否受支持，明确这项没有有效结论 |
 
