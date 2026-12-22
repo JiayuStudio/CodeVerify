@@ -1,10 +1,12 @@
-# 第一次安装
+# macOS 桌面端安装
+
+使用其他平台时，先看[四端接入指南](docs/clients/README.md)。
 
 准备好 macOS、支持插件的 Step Code 或 Codex，以及 Python 3.11 或以上版本。两种安装方式都要先在本机准备环境并授权。使用[独立插件源](MARKETPLACE.md)或导入内层 ZIP，任选其一。
 
 如果你已从研究所安装同一版本，请先看[已有安装](MARKETPLACE.md#已有安装)。
 
-1. **先解压外层套件。** 下载 [对应版本的 JIAYU-CodeVerify 套件](https://github.com/JiayuStudio/CodeVerify/releases)。GitHub 自动生成的 Source code 压缩包不含预先打包的内层 ZIP。若采用本地导入，保留里面的 codeverify-lab-0.10.0.zip 为压缩状态。
+1. **先解压外层套件。** 下载 [对应版本的 JIAYU-CodeVerify 套件](https://github.com/JiayuStudio/CodeVerify/releases)。GitHub 自动生成的 Source code 压缩包不含预先打包的内层 ZIP。若采用本地导入，保留里面的 codeverify-lab-版本号.zip 为压缩状态。
 2. **准备测试项目。** 在访达中打开解压后的目录，在名为 codeverify-stepcode 的文件夹上点右键，选择在文件夹位置打开新终端。在终端执行以下命令。它会创建一个新的测试目录，目录已存在时会停下，避免覆盖原文件。
 
 ~~~sh

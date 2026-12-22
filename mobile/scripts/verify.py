@@ -1,0 +1,99 @@
+"""One explicit attachment in the working directory. No MCP server or stored grant."""
+import argparse
+import importlib.util
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+
+sys.path.insert(0, str(Path(__file__).absolute().parent / "core"))
+import portable as cv
+import project_scope as access
+
+
+def inspect(directory, name, rules, **opts):
+    if (Path(name).name != name or not access.name_ok(name) or "/" in name
+            or os.name != "posix" or os.open not in os.supports_dir_fd
+            or not hasattr(os, "O_NOFOLLOW")):
+        return {"status": "unsupported", "summary": "仅在支持受限读取的执行环境检查当前目录的一份附件"}
+    fd = os.open(directory, access.DIR)
+    try:
+        return cv.run([name], rules, scope=(directory, fd), **opts)
+    finally:
+        os.close(fd)
+
+
+def self_test():
+    results = {}
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder).resolve()
+        data = root / "计数.json"
+        data.write_bytes(b'{"count":2}')
+        cv.write_box(root / "box.stl", (40, 30, 20))
+        for tag, name, rules in (
+            ("json", data.name, {"json_exact": {"count": 2}}),
+            ("wrong_value", data.name, {"json_exact": {"count": 3}}),
+            ("box", "box.stl", cv.BOX_RULES),
+            ("wrong_size", "box.stl", dict(cv.BOX_RULES, size_mm=[40, 30, 22])),
+            ("outside", "../outside.json", {}),
+        ):
+            item = inspect(root, name, rules)
+            results[tag] = item["status"]
+            if tag == "box":
+                d = item["items"][0]["details"]
+                results["dimensions"] = d["technical_pass"] and d["size_mm"] == [40, 30, 20]
+        conflict = inspect(root, data.name, {"json_exact": {"count": 3}},
+                           independent="pass", reviewer="step-5")
+        results["conflict"] = conflict.get("resolution")
+    ok = results == dict(json="pass", wrong_value="fail", box="review", dimensions=True, wrong_size="fail",
+                         outside="unsupported", conflict="confirmed_failure")
+    return dict(status="pass" if ok else "fail", checks=results, scope="self-test")
+
+
+def conditions(raw):
+    def unique(pairs):
+        if len(pairs) != len(dict(pairs)):
+            raise ValueError("duplicate keys")
+        return dict(pairs)
+    value = json.loads(raw, object_pairs_hook=unique)
+    if not isinstance(value, dict):
+        raise ValueError("expected object")
+    return value
+
+
+def main():
+    cli = argparse.ArgumentParser()
+    action = cli.add_mutually_exclusive_group(required=True)
+    action.add_argument("--self-test", action="store_true")
+    action.add_argument("--capabilities", action="store_true")
+    action.add_argument("--file")
+    cli.add_argument("--rules", default="{}")
+    cli.add_argument("--independent", choices=("pass", "fail", "review"))
+    cli.add_argument("--reviewer", choices=sorted(cv.enhance.REVIEWERS))
+    cli.add_argument("--independent-scope", choices=("office_structure",))
+    args = cli.parse_args()
+    if not args.file and (args.rules != "{}" or args.independent or args.reviewer or args.independent_scope):
+        cli.error("Only --file accepts review options")
+    try:
+        if args.self_test:
+            result = self_test()
+        elif args.capabilities:
+            deps = {n: importlib.util.find_spec(n) is not None for n in ("PIL", "ezdxf", "OCP")}
+            deps["dwg2dxf"] = any(os.access(p, os.X_OK) for p in cv.cad.CONVERTERS)
+            result = dict(status="pass", scope="dependency-probe", detected=deps,
+                          max_bytes=cv.MAX_BYTES, max_rule_chars=cv.MAX_RULE_CHARS)
+        else:
+            result = inspect(Path.cwd(), args.file, conditions(args.rules),
+                             independent=args.independent, reviewer=args.reviewer,
+                             independent_scope=args.independent_scope)
+            result["scope"] = "one-attachment"
+    except (ValueError, OSError, RecursionError):
+        result = {"status": "unsupported", "summary": "文件不可用或条件无效"}
+    result["version"] = cv.VERSION
+    print(json.dumps(result, ensure_ascii=True, allow_nan=False, separators=(",", ":")))
+    return cv.EXITS[result["status"]]
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

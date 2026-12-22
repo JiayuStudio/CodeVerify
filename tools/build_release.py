@@ -1,4 +1,4 @@
-"""Build the public macOS community kit using an explicit file list."""
+"""Build the multi-client community kit using an explicit file list."""
 from pathlib import Path
 import hashlib
 import io
@@ -11,8 +11,14 @@ ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "codeverify-stepcode"
 sys.path.insert(0, str(PLUGIN))
 import pack
+sys.path.insert(0, str(ROOT / "tools"))
+import build_mobile
 
-DOCS = (
+GUIDES = ("docs/clients/README.md", "docs/clients/step-code.md", "docs/clients/codex.md",
+          "docs/clients/step-studio.md", "docs/clients/amoo.md")
+DOCS = GUIDES + (
+    "tools/build_mobile.py", "tools/test_clients.py", "mobile/amoo.py", "mobile/SKILL.md",
+    "mobile/rules.md", "mobile/scripts/verify.py", "mobile/__main__.py",
     ".agents/plugins/marketplace.json", "benchmarks/cases.json", "benchmarks/results.json",
     "benchmarks/cad/README.md", "benchmarks/cad/decisions.csv", "benchmarks/cad/cases.json",
     "benchmarks/cad/measurements.json", "benchmarks/cad/replay.py",
@@ -54,6 +60,14 @@ def build():
     for name in pack.MEMBERS + DEVELOPMENT:
         key = "codeverify-stepcode/" + name
         items[key] = read(key)
+    import portable
+    if json.loads(items["codeverify-stepcode/plugin.json"])["version"] != version or portable.VERSION != version:
+        raise ValueError("Step Code, Codex and verification core versions must match")
+    for page in GUIDES[1:]:
+        guide = items[page].decode()
+        if not all(heading in guide for heading in ("## 安装", "## 验证", "## 更新与撤销")):
+            raise ValueError(f"Incomplete integration guide {page}")
+    items.update(build_mobile.assets())
     items[f"{manifest['id']}-{version}.zip"] = pack.archive()
     items["SHA256.txt"] = "".join(
         f"{hashlib.sha256(items[n]).hexdigest()}  {n}\n" for n in sorted(items)

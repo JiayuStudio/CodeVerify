@@ -1,6 +1,6 @@
 """Build the Step Code import package from a fixed list of source files."""
 from pathlib import Path
-import io, zipfile, hashlib
+import io, zipfile, hashlib, json
 
 ROOT = Path(__file__).resolve().parent
 MEMBERS = ("step.plugin.json", "skills/codeverify-lab/SKILL.md", "start.sh", "portable.py",
@@ -25,7 +25,8 @@ def archive():
 
 if __name__ == "__main__":
     data = archive()
-    file = ROOT / "codeverify-lab-0.11.0-beta.1.zip"
+    version = json.loads((ROOT / "step.plugin.json").read_bytes())["version"]
+    file = ROOT / f"codeverify-lab-{version}.zip"
     if file.exists() or file.is_symlink():
         if file.is_symlink() or file.read_bytes() != data:
             raise SystemExit("已有同名文件，先保留并移走后再打包")

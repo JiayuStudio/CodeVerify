@@ -1,0 +1,33 @@
+# Codex 接入
+
+## 安装
+
+需要支持本地插件源的 Codex CLI。从解压后的套件根目录执行命令。项目路径须指向当前用户拥有的独立子目录，授权前先确认其中只有允许检查的文件。
+
+**macOS**
+
+~~~sh
+python3 -IB codeverify-stepcode/prepare.py --project "$HOME/Documents/我的测试项目"
+codex plugin marketplace add "$PWD"
+codex plugin add codeverify-lab@jiayu-studio
+~~~
+
+**Windows x64**
+
+先按[Windows 安装指南](../../WINDOWS.md)建立本机 NTFS 私有测试目录，在套件根目录执行。
+
+~~~powershell
+py -3.13 -IB .\codeverify-stepcode\prepare.py --project "$HOME\CodeVerify-Projects\Demo"
+codex plugin marketplace add "$HOME\CodeVerify-Lab\windows"
+codex plugin add codeverify-lab@jiayu-studio
+~~~
+
+启用 DXF、STEP 时在准备命令末尾追加 `--cad`。Windows 预览暂不支持 DWG。请保留套件和本地插件源目录。
+
+## 验证
+
+在授权项目中新开会话，查看 `/mcp`。要求执行 `verify_capabilities`，核对版本和 `approved_scope=project`。用[正反例](README.md#正反例)调用 `verify_check`，核对报告中实际收到的规则。不要在未授权目录复用上一轮的验收结论。
+
+## 更新与撤销
+
+重新准备新套件，更新本地插件源和已安装插件，重开会话后核对版本。如果旧源指向历史解压目录，保留回退副本，在插件管理中切换至新目录。将准备命令的 `--project` 和路径改为 `--revoke` 可撤销项目。执行 `codex plugin remove codeverify-lab@jiayu-studio` 可移除插件。

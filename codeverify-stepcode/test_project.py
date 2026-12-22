@@ -174,7 +174,7 @@ class ScopeTests(unittest.TestCase):
                     caps = (await client.call_tool("verify_capabilities", {})).structuredContent
                     self.assertEqual(caps["approved_scope"], "project")
                     self.assertEqual(caps["max_files"], 1)
-                    self.assertEqual(caps["version"], "0.11.0-beta.1")
+                    self.assertEqual(caps["version"], "0.11.0-beta.2")
                     self.assertIn("time_billing", caps["condition_fields"])
                     self.assertIn("sokoban", caps["condition_fields"])
                     from test_special import cases

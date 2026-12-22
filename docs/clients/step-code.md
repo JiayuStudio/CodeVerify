@@ -1,0 +1,18 @@
+# Step Code 接入
+
+## 安装
+
+先解压 JIAYU-CodeVerify 外层套件，保留解压目录。一次只启用一个 `codeverify-lab`。
+
+- **macOS**　在套件根目录打开终端，执行 `python3 -IB codeverify-stepcode/prepare.py --project "$HOME/Documents/我的测试项目"`。将路径替换为已存在的独立项目目录。在 Step Code 的插件管理中导入外层根目录下的 `codeverify-lab-版本号.zip`。从源码安装时先执行 `python3 -IB codeverify-stepcode/pack.py`，导入生成在 codeverify-stepcode 内的 ZIP。
+- **Windows x64**　在套件根目录打开 PowerShell，执行 `py -3.13 -IB .\codeverify-stepcode\prepare.py --project "$HOME\CodeVerify-Projects\Demo"`。请先创建该私有目录，见[Windows 安装指南](../../WINDOWS.md)。在插件管理里导入本机生成的 `%USERPROFILE%\CodeVerify-Lab\windows\codeverify-lab-windows.zip`。此文件含本机路径，不要转发。
+
+如需 DXF 和 STEP，给上述准备命令追加 `--cad`。macOS 上的 DWG 另需安装 LibreDWG，转换后仍要检查保真度。Windows 预览暂不转换 DWG。
+
+## 验证
+
+重开会话，查看 `/mcp`。让助手调用 `verify_capabilities` 并确认 `approved_scope=project` 和版本。再运行[正反例](README.md#正反例)。验收时查看 `verify_check` 的文件名、规则和结果，单靠开关状态无法确认工具是否运行。
+
+## 更新与撤销
+
+升级时保留旧包，在新套件上重新准备并导入对应内层 ZIP，停用旧来源，重开会话复测。[插件源](../../MARKETPLACE.md)用户需确认来源与安装版本一致。撤销时把准备命令的 `--project` 及路径换成 `--revoke`。新连接仅允许独立 inbox，完全停用请移除插件。

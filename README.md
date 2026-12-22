@@ -1,10 +1,8 @@
 # JIAYU CodeVerify
 
-JIAYU CodeVerify 是为 **Step Code 和 Codex** 开发的本地验收插件，用来检查 AI 交付的代码、CAD 图纸、三维模型和游戏数据是否符合原始要求。
+JIAYU CodeVerify 是面向 **Step Code、Codex、Step Studio 和手机 Amoo** 的文件验收工具，用来检查 AI 交付的代码、CAD 图纸、三维模型和游戏数据是否符合原始要求。
 
-模型通过 MCP 提交文件路径和验收条件，插件在授权目录内只读检查成品，返回实测值、与要求的偏差和待复核项。模型可以据此定位错误，修改后再用同一组条件复测。
-
-**Windows x64 预览版**　[安装与试用](WINDOWS.md) · [下载测试分支 ZIP](https://github.com/JiayuStudio/CodeVerify/archive/refs/heads/windows-preview.zip) · [Windows 自动测试](https://github.com/JiayuStudio/CodeVerify/actions/workflows/windows.yml)
+桌面端通过 MCP 只读检查授权项目，Step Studio 和 Amoo 通过 Python 脚本逐件核对获准附件。各端共用检查核心，返回实测值、与要求的偏差和待复核项。移动端以所在工作区实际具备的依赖为准。
 
 ## Step 5 实测提升
 
@@ -25,8 +23,12 @@ JIAYU CodeVerify 是为 **Step Code 和 Codex** 开发的本地验收插件，�
 
 | 客户端 | 安装方式 |
 |---|---|
-| Step Code | 导入套件内的 `codeverify-lab-0.10.0.zip`，或添加[社区插件源](MARKETPLACE.md) |
-| Codex | 添加套件根目录为本地插件源，安装 `codeverify-lab@jiayu-studio` |
+| [Step Code](docs/clients/step-code.md) | macOS 导入内层 ZIP，Windows 导入本机生成的 ZIP |
+| [Codex](docs/clients/codex.md) | macOS 或 Windows 添加本地插件源 |
+| [Step Studio](docs/clients/step-studio.md) | 导入技能源码与测试指令，平台私有预览待验证 |
+| [手机 Amoo](docs/clients/amoo.md) | 发送 Python 文本附件，已验证脚本调用及跨会话复用 |
+
+[四端接入与验证](docs/clients/README.md) · [Windows 环境](WINDOWS.md) · [构建多端套件](RELEASING.md)
 
 | 模型 | 验收方式 |
 |---|---|
@@ -49,15 +51,11 @@ JIAYU CodeVerify 是为 **Step Code 和 Codex** 开发的本地验收插件，�
 
 插件按传入的条件检查。图形外观、交互体验和未指定的工程公差仍需单独验收。
 
-## macOS 正式版安装 v0.10.0
+## 安装与更新
 
-**运行环境**　macOS、Python 3.11 及以上。CAD 功能需额外安装依赖，推荐 Python 3.13。
+从源码运行 `python3 -IB tools/build_release.py`，解压 dist 内的完整套件，按[分端接入教程](docs/clients/README.md)操作。手机和 Studio 使用平台执行工作区，只发送获准交给平台的文件。
 
-1. [下载双端安装套件](https://github.com/JiayuStudio/CodeVerify/releases/download/v0.10.0/JIAYU-CodeVerify-0.10.0.zip)，解压外层 ZIP。
-2. 按[安装与授权指南](INSTALL.md)选择项目目录，使用图纸或实体检查时先[启用 CAD](INSTALL.md#启用-cad)。
-3. 在客户端安装插件，重开会话，通过 `/mcp` 确认连接。可在工具记录中查看 `verify_check` 实际检查的文件与结果。
-
-[发布说明](https://github.com/JiayuStudio/CodeVerify/releases/tag/v0.10.0) · [验收规则](codeverify-stepcode/skills/codeverify-lab/SKILL.md) · [实现原理](ARCHITECTURE.md) · [构建与测试](RELEASING.md) · [反馈问题](https://github.com/JiayuStudio/CodeVerify/issues)
+[已发布版本](https://github.com/JiayuStudio/CodeVerify/releases) · [验收规则](codeverify-stepcode/skills/codeverify-lab/SKILL.md) · [实现原理](ARCHITECTURE.md) · [反馈问题](https://github.com/JiayuStudio/CodeVerify/issues)
 
 ## 来源与许可
 

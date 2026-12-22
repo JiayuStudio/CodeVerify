@@ -1,0 +1,100 @@
+"""Check the shipped bundle from outside the working tree. No accounts or network."""
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import zipfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_release as kit
+import portable as cv
+
+
+def verify(z):
+    names = z.namelist()
+    assert not z.testzip() and len(set(names)) == len(names)
+    assert all(not Path(n).is_absolute() and ".." not in Path(n).parts
+               and Path(n).name.lower() != ".ds_store" for n in names)
+    expected = "".join(f"{hashlib.sha256(z.read(n)).hexdigest()}  {n}\n"
+                       for n in sorted(names) if n != "SHA256.txt")
+    assert z.read("SHA256.txt").decode() == expected
+
+
+def execute(path, cwd, expected, *args):
+    r = subprocess.run([sys.executable, "-IB", str(path), *args], cwd=cwd,
+                       stdin=subprocess.DEVNULL, capture_output=True, timeout=50)
+    assert r.returncode == expected, (path.name, r.returncode, r.stderr[-500:], r.stdout[:400])
+    result = json.loads(r.stdout)
+    assert result["version"] == cv.VERSION and result["status"] == {0:"pass",1:"fail",2:"unsupported"}[expected]
+    return result
+
+
+def main():
+    if not __debug__:
+        raise SystemExit("Run without optimization")
+    name, data = kit.build()
+    assert (name, data) == kit.build()
+    version = cv.VERSION
+    with tempfile.TemporaryDirectory() as tmp:
+        bundle = Path(tmp).resolve() / "suite"
+        work = bundle.parent / "test inputs"
+        work.mkdir()
+        with zipfile.ZipFile(io.BytesIO(data)) as outer:
+            verify(outer)
+            outer.extractall(bundle)
+            step = zipfile.ZipFile(io.BytesIO(outer.read(f"codeverify-lab-{version}.zip")))
+            with step:
+                assert json.loads(step.read("step.plugin.json"))["version"] == version
+                assert "start.sh" in step.namelist()
+                assert step.read("portable.py") == outer.read("codeverify-stepcode/portable.py")
+        plugin = bundle / "codeverify-stepcode"
+        assert json.loads((plugin / "plugin.json").read_bytes())["version"] == version
+        assert json.loads((plugin / "mcp.json").read_bytes())["mcpServers"]["codeverify-lab"]["command"] == "./start.sh"
+        for guide in kit.GUIDES[1:]:
+            assert Path(guide).name in (bundle / kit.GUIDES[0]).read_text(encoding="utf-8")
+        skill = bundle / f"CodeVerify-Skill-{version}.zip"
+        phone = bundle / f"CodeVerify-Amoo-{version}.py.txt"
+        for attachment, prompt in [(skill, "Step-Studio-接入.txt"), (phone, "Amoo-接入.txt")]:
+            text = (bundle / prompt).read_text(encoding="utf-8")
+            assert attachment.name in text and hashlib.sha256(attachment.read_bytes()).hexdigest() in text
+        unpacked = bundle.parent / "extracted"
+        with zipfile.ZipFile(skill) as z:
+            verify(z)
+            assert z.read("VERSION").decode().strip() == version
+            assert "name: jiayu-codeverify" in z.read("SKILL.md").decode()
+            for f in kit.pack.MEMBERS:
+                if f.endswith(".py"):
+                    assert z.read("scripts/core/" + f) == (plugin / f).read_bytes()
+            z.extractall(unpacked)
+        # POSIX is the target execution environment for both mobile entries.
+        if os.name != "posix":
+            print("Client packages verified. Run the mobile commands on POSIX.")
+            return
+        sample = work / "测试 1.json"
+        original = b'{"count":37}'
+        sample.write_bytes(original)
+        (work / "link.json").symlink_to(sample)
+        for entry in (skill, unpacked / "scripts/verify.py", phone):
+            assert execute(entry, work, 0, "--self-test")["scope"] == "self-test"
+            assert execute(entry, work, 0, "--capabilities")["scope"] == "dependency-probe"
+            target = ("--file", sample.name, "--rules")
+            execute(entry, work, 0, *target, '{"json_exact":{"count":37}}')
+            fail = execute(entry, work, 1, *target, '{"json_exact":{"count":38}}',
+                           "--independent", "pass", "--reviewer", "step-5")
+            assert fail["resolution"] == "confirmed_failure"
+            execute(entry, work, 2, *target, '{"x":1,"x":2}')
+            for bad in ("link.json", "../other.json", "secret.json", str(sample)):
+                execute(entry, work, 2, "--file", bad)
+            assert sample.read_bytes() == original
+            print(entry.name, "self-test, capabilities, pass, conflict, invalid inputs OK")
+        subprocess.run([sys.executable, "-IB", "tools/build_release.py"], cwd=bundle, check=True)
+        assert (bundle / "dist" / name).read_bytes() == data
+        print("Four clients, docs, hashes and isolated rebuild OK", version)
+
+
+if __name__ == "__main__":
+    main()

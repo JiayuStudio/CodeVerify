@@ -1,10 +1,10 @@
 # Windows 安装与试用
 
-此分支为 **0.11.0-beta.1 预览版**。目标环境为 Windows x64、Python 3.13 x64、本地 NTFS 磁盘。Step Code 和 Codex 共用同一份授权，每次只开放一个文件夹。无需 WSL、Git Bash 或管理员权限。
+当前为 Windows 预览版。目标环境为 Windows x64、Python 3.13 x64、本地 NTFS 磁盘。Step Code 和 Codex 共用同一份授权，每次只开放一个文件夹。无需 WSL、Git Bash 或管理员权限。
 
 ## 安装
 
-1. [下载 Windows 测试分支 ZIP](https://github.com/JiayuStudio/CodeVerify/archive/refs/heads/windows-preview.zip)，全部解压到本机可信目录。保留解压后的文件，客户端会从这里启动检查服务。
+1. 选择对应版本的源码或完整套件 ZIP，全部解压到本机可信目录。保留解压后的文件，客户端会从这里启动检查服务。
 2. 安装带 Python Launcher 的 Python 3.13 x64。在包含 `README.md` 和 `codeverify-stepcode` 的文件夹内打开 PowerShell。
 3. 运行下列命令。它会在用户目录中创建一个独立项目，安装基础依赖，并授权只读检查这个项目。如果已有同名目录，请先改用新名称。
 

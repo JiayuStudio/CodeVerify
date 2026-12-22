@@ -85,7 +85,9 @@ def inspect(sample, rules):
         env = dict(HOME=str(root), TMPDIR=str(root), PATH="/usr/bin:/bin",
                    OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
         worker_path = root / "cad_worker.py"
-        worker_path.write_bytes(Path(__file__).read_bytes())
+        # The mobile CLI may be running directly from a Python ZIP application.
+        source = Path(__file__)
+        worker_path.write_bytes(source.read_bytes() if source.is_file() else __loader__.get_data(__file__))
         cmd = [sys.executable, "-IB", str(worker_path), suffix]
         if os.name == "nt":
             system = os.environ["SystemRoot"]

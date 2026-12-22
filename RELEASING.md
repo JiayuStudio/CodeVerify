@@ -14,6 +14,15 @@ python3 -IB tools/build_release.py
 
 外层套件保留安装说明、源码、测试、图解、示例和许可。内层 ZIP 由 [pack.py](codeverify-stepcode/pack.py) 的固定清单生成。进入解压后的根目录，可运行 `shasum -a 256 -c SHA256.txt` 核对套件内容。
 
-0.10.0 外层同时带有 Codex 市场目录与 Step Code 源码。内层仅用于 Step Code。双端都要在独立目录验证新会话与授权撤销。
+完整套件中的 codeverify-lab 插件 ZIP 用于 macOS Step Code。Windows 从源码生成本机配置，移动端使用另外两份入口。
 
 [项目首页](README.md) · [版本与下载](https://github.com/JiayuStudio/CodeVerify/releases)
+
+## 每个版本的四端适配与接入教程
+
+每次升级都要同步维护 Step Code、Codex、Step Studio 和手机 Amoo，桌面两端分别覆盖 macOS 与 Windows。每次修改核心后从源码重新打包，禁止沿用旧手机脚本或旧附件校验值。
+
+1. 同步两个插件清单、portable.VERSION 和版本断言。运行 `python3 -IB tools/test_clients.py`，检查四份教程、包内版本、两个移动端入口的内容与哈希、正反例、拒绝路径及独立重建。macOS 与 Windows 另跑各自工作流。
+2. 运行 `python3 -IB tools/build_release.py`。完整套件内含桌面入口、Step Studio 源码 ZIP、Amoo 纯文本脚本、两份按版本生成的接入说明和 docs/clients 目录。单独提取移动端文件可运行 `python3 -IB tools/build_mobile.py`。
+3. 对照[四端教程](docs/clients/README.md)逐端执行。Step Code 和 Codex 各自验证安装、新会话、通过、失败与授权撤销。Step Studio 验证最新私有技能预览的真实工具输出。Amoo 验证附件哈希、自检、新会话复用及实际文件正反例。
+4. 在本版测试记录逐项列出通过、失败或未验证的入口、运行环境和依赖。桌面 CI、打包测试和旧版回执均不能替代本版平台实测。缺项不得标成已实测支持。更新安装、验证、升级与撤销说明，跨端差异须在首页标注。

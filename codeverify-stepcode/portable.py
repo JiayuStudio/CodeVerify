@@ -530,8 +530,11 @@ class Sample:
         return io.BytesIO(self.data)
 
 
+VERSION = "0.11.0-beta.2"
+
+
 def capabilities():
-    return dict(version="0.11.0-beta.1", edition="portable",
+    return dict(version=VERSION, edition="portable",
                 reviewer_source="self_reported", max_rule_chars=MAX_RULE_CHARS,
                 reviewers=sorted(enhance.REVIEWERS), contracts=enhance.contracts.FIELDS,
                 indexed_review=enhance.indexed.SPEC, solid="二进制 STL 专项",
@@ -796,7 +799,7 @@ def run(paths, rules=None, scope=None, independent=None, reviewer=None, independ
         name = Path(raw).name if scope is None or item["status"] != "unsupported" else "未受理文件"
         items.append(dict(name=name, **item))
     state = next((k for k in ("fail", "unsupported", "review") if any(i["status"] == k for i in items)), "pass")
-    result = dict(version="0.11.0-beta.1", items=items, rules=deepcopy(rules))
+    result = dict(version=VERSION, items=items, rules=deepcopy(rules))
     if independent is not None:
         active = reviewer in enhance.ENHANCED
         result.update(reviewer=reviewer or "unknown", reviewer_source="self_reported" if reviewer else "unspecified", policy="enhanced" if active else "advisory",
