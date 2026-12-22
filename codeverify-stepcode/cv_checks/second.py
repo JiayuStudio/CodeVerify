@@ -3,6 +3,7 @@ from pathlib import PurePosixPath
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.parsers import expat
 from zipfile import ZipFile, BadZipFile
+import os
 import subprocess
 
 PACKAGE = 'http://schemas.openxmlformats.org/package/2006/'
@@ -135,14 +136,19 @@ def office(path):
                 raise Unknown('包大小超过复验上限')
             names = set(z.namelist())
             require(len(names)==len(z.filelist), 'ZIP 重名成员')
-            # Info-ZIP can expand wildcards. Only allow a literal absolute filename.
-            if any(s in str(path) for s in '*?[]\\'):
-                raise Unknown('路径含模式字符')
-            proc = subprocess.run(['/usr/bin/unzip','-tqq',str(path)], timeout=12,
-                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                env={'PATH':'/usr/bin:/bin','HOME':'/var/empty'})
-            if proc.returncode:
-                raise Unknown('系统 ZIP 校验未通过')
+            if os.name == "nt":
+                method = "ZIP CRC + Expat"
+                if z.testzip() is not None:
+                    raise Unknown("ZIP 校验未通过")
+            else:
+                # Info-ZIP can expand wildcards. Only allow a literal absolute filename.
+                if any(s in str(path) for s in '*?[]\\'):
+                    raise Unknown('路径含模式字符')
+                proc = subprocess.run(['/usr/bin/unzip','-tqq',str(path)], timeout=12,
+                    stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                    env={'PATH':'/usr/bin:/bin','HOME':'/var/empty'})
+                if proc.returncode:
+                    raise Unknown('系统 ZIP 校验未通过')
             count = graph(z,names,path.suffix.lower()=='.xlsx')
         return dict(method=method,status='pass',pages=count,summary=f'包校验及 {count} 页关系与 XML 通过')
     except (Defect, expat.ExpatError, BadZipFile, KeyError) as exc:

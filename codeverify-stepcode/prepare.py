@@ -15,6 +15,9 @@ MARKER = "codeverify-lab-0.5.0"
 
 
 def setup(project, revoke, cad=False):
+    if os.name == "nt":
+        import windows_setup
+        return windows_setup.setup(project, revoke, cad)
     if sys.version_info < (3, 11) or os.name != "posix":
         sys.exit("插件示例需要 macOS 或兼容的 POSIX 环境和 Python 3.11 以上。")
     os.umask(0o077)

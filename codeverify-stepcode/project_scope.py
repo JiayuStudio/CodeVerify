@@ -14,7 +14,7 @@ LAB = HOME / "CodeVerify-Lab"
 INBOX = LAB / "inbox"
 GRANT = ".approved-root"
 KEY = ".approval-key"
-DIR = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+DIR = None if os.name == "nt" else os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
 RISKY = re.compile(r"credential|secret|private[-_ ]?key|access[-_ ]?key|api[-_ ]?key|password|passwd|token|auth|cookie|keychain|keyring|id_rsa|id_ed25519|login|account|identity|passport|wallet|账户|账号|密钥|口令|凭据|密码|银行卡|身份证|登录|登入|令牌", re.I)
 BLOCKED = {"codeverify-lab", "library", "applications", "public", "shared", "icloud drive", "mobile documents",
            "cloudstorage", "keychains", "mail", "photos library.photoslibrary", "dropbox", "onedrive"}
@@ -31,6 +31,19 @@ def name_ok(part):
     text = unicodedata.normalize("NFKC", part)
     return (text and not text.startswith(".") and text.isprintable() and ":" not in text
             and "\\" not in text and not RISKY.search(text))
+
+
+def local_windows_path(path):
+    if path.anchor and (not path.is_absolute() or not re.fullmatch("[A-Za-z]:", path.drive)):
+        return False
+    parts = path.parts[1:] if path.anchor else path.parts
+    return all(part and not part.endswith((" ", ".")) and ":" not in part
+               and not re.fullmatch(r"(?i)(?:CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³]|CONIN\$|CONOUT\$)(?:[ .].*)?", part)
+               for part in parts)
+
+
+def pinned(fd):
+    return fd[1] if os.name == "nt" else identity(os.fstat(fd))
 
 
 def identity(info):
@@ -54,6 +67,10 @@ def directory(root):
 
 
 def validate(root, *, project):
+    if os.name == "nt":
+        check(local_windows_path(root))
+        check(all(p.casefold() != "appdata" and not p.casefold().startswith("onedrive")
+                  for p in root.parts))
     if project:
         check(root.is_relative_to(HOME), "请选择主目录内的独立项目子目录")
         parts = root.relative_to(HOME).parts
@@ -66,10 +83,10 @@ def validate(root, *, project):
     with directory(root) as fd:
         if project:
             # Count top-level entries only. Never descend into other files.
-            with os.scandir(fd) as entries:
+            with os.scandir(root if os.name == "nt" else fd) as entries:
                 for index, _ in enumerate(entries):
                     check(index < 4096, "项目根目录直接包含的项目超过 4096，请缩小授权范围")
-        return identity(os.fstat(fd))
+        return pinned(fd)
 
 
 def read_record(lab, name):
@@ -95,6 +112,24 @@ def write_record(lab, name, data):
         os.close(fd)
 
 
+if os.name == "nt":
+    # Imported lazily so prepare.py can bootstrap the Windows venv.
+    def directory(root):
+        from windows_scope import directory as locked
+        return locked(root)
+
+    def read_windows(anchor, path, limit):
+        from windows_scope import read
+        return read(anchor, path, limit)
+
+    def read_record(lab, name):
+        return read_windows(lab, Path(name), 16384)
+
+    def write_record(lab, name, data):
+        from windows_scope import write
+        write(lab, name, data)
+
+
 def authorize(project=None):
     root = INBOX if project is None else project
     pin = validate(root, project=project is not None)
@@ -106,17 +141,22 @@ def authorize(project=None):
             key = read_record(lab, KEY)
         check(len(key) == 32)
         try:
-            old = os.stat(GRANT, dir_fd=lab, follow_symlinks=False)
+            if os.name == "nt":
+                read_record(lab, GRANT)
+            else:
+                old = os.stat(GRANT, dir_fd=lab, follow_symlinks=False)
+                check(stat.S_ISREG(old.st_mode) and old.st_nlink == 1 and old.st_uid == os.getuid())
         except FileNotFoundError:
             pass
-        else:
-            check(stat.S_ISREG(old.st_mode) and old.st_nlink == 1 and old.st_uid == os.getuid())
         temp = ".approval-" + secrets.token_hex(16)
         record = dict(project=project is not None, path=str(root), pin=pin, revision=secrets.token_hex(16))
         body = json.dumps(record, separators=(",", ":")).encode()
         write_record(lab, temp, hmac.digest(key, body, "sha256") + body)
-        os.replace(temp, GRANT, src_dir_fd=lab, dst_dir_fd=lab)
-        os.fsync(lab)
+        if os.name == "nt":
+            os.replace(LAB / temp, LAB / GRANT)
+        else:
+            os.replace(temp, GRANT, src_dir_fd=lab, dst_dir_fd=lab)
+            os.fsync(lab)
 
 
 def load():
@@ -133,12 +173,12 @@ def approved():
     root = Path(record["path"])
     check(validate(root, project=record["project"]) == record["pin"])
     with directory(root) as anchor:
-        check(identity(os.fstat(anchor)) == record["pin"])
+        check(pinned(anchor) == record["pin"])
 
         def current():
             try:
                 with directory(root) as now:
-                    return load() == record and identity(os.fstat(now)) == record["pin"]
+                    return load() == record and pinned(now) == record["pin"]
             except (OSError, ValueError):
                 return False
 

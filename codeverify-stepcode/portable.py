@@ -531,11 +531,11 @@ class Sample:
 
 
 def capabilities():
-    return dict(version="0.10.0", edition="portable",
+    return dict(version="0.11.0-beta.1", edition="portable",
                 reviewer_source="self_reported", max_rule_chars=MAX_RULE_CHARS,
                 reviewers=sorted(enhance.REVIEWERS), contracts=enhance.contracts.FIELDS,
                 indexed_review=enhance.indexed.SPEC, solid="二进制 STL 专项",
-                cad=cad.SPEC, formats=sorted(EXTENSIONS | cad.FORMATS | {".wav", ".wave", ".json", ".jsonl", ".ndjson", ".py", ".pyw", ".zip", ".docx", ".xlsx", ".pptx"}),
+                cad=cad.SPEC, formats=sorted(EXTENSIONS | (cad.FORMATS - ({".dwg"} if os.name == "nt" else set())) | {".wav", ".wave", ".json", ".jsonl", ".ndjson", ".py", ".pyw", ".zip", ".docx", ".xlsx", ".pptx"}),
                 pillow=importlib.util.find_spec("PIL") is not None,
                 condition_fields=dict(photo=sorted(PHOTO_KEYS), model=sorted(MODEL_KEYS),
                                       **{name: sorted(fields) for name, fields in JSON_RULES.items()}),
@@ -620,8 +620,14 @@ def snapshot(fd, suffix):
 
 def local_file(raw, scope):
     p = Path(raw)
+    if os.name == "nt" and p.suffix.lower() == ".dwg":
+        raise Unavailable("Windows 预览版暂不转换 DWG，请提供 DXF 并复核转换保真度")
     if not p.name or p.suffix.lower() not in capabilities()["formats"]:
         raise Unavailable("不支持该文件类型")
+    if os.name == "nt":
+        # Reject drive-relative, UNC, device, alternate streams and DOS aliases.
+        if not access.local_windows_path(p):
+            raise Unavailable("请选择本地普通文件路径")
     if scope is None:
         if p.is_symlink() or not p.is_file():
             raise Unavailable("需要已下载的常规文件")
@@ -635,6 +641,12 @@ def local_file(raw, scope):
             p = p.relative_to(root)
         if not p.parts or len(p.parts) > 32 or not all(map(access.name_ok, p.parts)):
             raise Unavailable("不允许该路径")
+        if os.name == "nt":
+            try:
+                data = access.read_windows(anchor, p, MAX_BYTES)
+            except (OSError, ValueError) as error:
+                raise Unavailable("只检查授权目录中的本地单链接文件") from error
+            return Sample(p.suffix.lower(), data)
         # Each component is opened relative to its pinned parent, with no symlink traversal.
         fd = os.dup(anchor)
         try:
@@ -784,7 +796,7 @@ def run(paths, rules=None, scope=None, independent=None, reviewer=None, independ
         name = Path(raw).name if scope is None or item["status"] != "unsupported" else "未受理文件"
         items.append(dict(name=name, **item))
     state = next((k for k in ("fail", "unsupported", "review") if any(i["status"] == k for i in items)), "pass")
-    result = dict(version="0.10.0", items=items, rules=deepcopy(rules))
+    result = dict(version="0.11.0-beta.1", items=items, rules=deepcopy(rules))
     if independent is not None:
         active = reviewer in enhance.ENHANCED
         result.update(reviewer=reviewer or "unknown", reviewer_source="self_reported" if reviewer else "unspecified", policy="enhanced" if active else "advisory",
@@ -867,7 +879,7 @@ def authorized_run(paths, rules, root, anchor, current, **opts):
 
 
 def serve(root, anchor, current):
-    if os.open not in os.supports_dir_fd or not hasattr(os, "O_NOFOLLOW"):
+    if os.name != "nt" and (os.open not in os.supports_dir_fd or not hasattr(os, "O_NOFOLLOW")):
         print("本系统不支持受限目录访问，请用 check 单独检查。", file=sys.stderr)
         return 2
     try:

@@ -25,7 +25,7 @@ DOCS = (
     "diagrams/distribution.svg", "diagrams/distribution.png",
 )
 DEVELOPMENT = (
-    "plugin.json", "mcp.json", "test_enhance.py", "test_review.py",
+    "windows_scope.py", "windows_setup.py", "plugin.json", "mcp.json", "test_enhance.py", "test_review.py",
     ".gitignore", "PRINCIPLES.md", "README.md", "experiment.py", "pack.py",
     "prepare.py", "requirements.txt", "test_billing.py", "test_lab.py",
     "requirements-cad.txt", "test_cad.py", "test_project.py", "test_puzzle.py", "test_special.py",

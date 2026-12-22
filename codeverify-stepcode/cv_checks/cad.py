@@ -71,6 +71,8 @@ def report(state, summary, details=None, issues=None):
 
 def inspect(sample, rules):
     suffix = sample.suffix.lower()
+    if os.name == "nt" and suffix == ".dwg":
+        return report("unsupported", "Windows 预览版暂不转换 DWG，请提供 DXF 并复核转换保真度")
     r = validate(suffix, rules)
     require(sample.stat().st_size <= MAX, "CAD 文件超过 16 MiB")
     with sample.open("rb") as stream:
@@ -85,6 +87,11 @@ def inspect(sample, rules):
         worker_path = root / "cad_worker.py"
         worker_path.write_bytes(Path(__file__).read_bytes())
         cmd = [sys.executable, "-IB", str(worker_path), suffix]
+        if os.name == "nt":
+            system = os.environ["SystemRoot"]
+            env.update(SystemRoot=system, WINDIR=system, USERPROFILE=str(root),
+                       TEMP=str(root), TMP=str(root), PATH=str(Path(system) / "System32"))
+            cmd.insert(2, "-Xutf8")
         if sys.platform == "darwin":
             # Do not let a drawing reference other project files or remote content.
             allow = [root, Path(sys.prefix).resolve(), Path(sys.base_prefix).resolve(),
@@ -96,13 +103,16 @@ def inspect(sample, rules):
                        '(allow file-read-data ' + allowed + ')')
             cmd = ["/usr/bin/sandbox-exec", "-p", profile] + cmd
         try:
-            with subprocess.Popen(cmd, env=env, cwd=root, start_new_session=True,
+            with subprocess.Popen(cmd, env=env, cwd=root, start_new_session=os.name != "nt",
                                   stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                                   stderr=subprocess.DEVNULL) as child:
                 try:
                     code = child.wait(timeout=24)
                 except subprocess.TimeoutExpired:
-                    os.killpg(child.pid, signal.SIGKILL)
+                    if os.name == "nt":
+                        child.kill()
+                    else:
+                        os.killpg(child.pid, signal.SIGKILL)
                     return report("review", "CAD 解析超时，未完成验收")
             path = root / "result.json"
             if code or not path.is_file() or path.stat().st_size > 262144:
@@ -334,9 +344,10 @@ def solid(path, r, details, check, pending):
 
 
 def worker(suffix):
-    import resource
-    resource.setrlimit(resource.RLIMIT_CPU, (18,20))
-    resource.setrlimit(resource.RLIMIT_FSIZE,(67108864,67108864))
+    if os.name != "nt":
+        import resource
+        resource.setrlimit(resource.RLIMIT_CPU, (18,20))
+        resource.setrlimit(resource.RLIMIT_FSIZE,(67108864,67108864))
     r=json.loads(Path("rules.json").read_text())
     details={"format":suffix[1:]}
     issues, pending = [], []

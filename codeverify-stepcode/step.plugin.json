@@ -1,7 +1,7 @@
 {
   "id": "codeverify-lab",
   "name": "JIAYU CodeVerify · 验收实验室",
-  "version": "0.10.0",
+  "version": "0.11.0-beta.1",
   "description": "独立验收后，用原始要求复核本地成品。支持 CAD、计费、装配、游戏碰撞和文档结构。一次只读一个已授权目录。 需 Python 3.11+ 运行 prepare.py。",
   "skills": [
     "skills"
