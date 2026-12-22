@@ -27,6 +27,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import project_scope as access
 import billing_check
 import puzzle_check
+import enhance
+from types import SimpleNamespace
 
 
 class Rejected(ValueError):
@@ -514,10 +516,23 @@ class Sample:
     suffix: str
     data: bytes
 
+    def stat(self):
+        return SimpleNamespace(st_size=len(self.data))
+
+    def read_bytes(self):
+        return self.data
+
+    def open(self, mode):
+        if mode != "rb":
+            raise ValueError("read-only")
+        return io.BytesIO(self.data)
+
 
 def capabilities():
-    return dict(version="0.5.1-rc.4", edition="portable",
-                formats=sorted(EXTENSIONS | {".json", ".jsonl", ".ndjson", ".py", ".zip", ".docx", ".xlsx", ".pptx"}),
+    return dict(version="0.9.0", edition="portable",
+                reviewers=sorted(enhance.REVIEWERS), contracts=enhance.contracts.FIELDS,
+                indexed_review=enhance.indexed.SPEC, solid="二进制 STL 专项",
+                formats=sorted(EXTENSIONS | {".wav", ".wave", ".json", ".jsonl", ".ndjson", ".py", ".zip", ".docx", ".xlsx", ".pptx"}),
                 pillow=importlib.util.find_spec("PIL") is not None,
                 condition_fields=dict(photo=sorted(PHOTO_KEYS), model=sorted(MODEL_KEYS),
                                       **{name: sorted(fields) for name, fields in JSON_RULES.items()}),
@@ -694,13 +709,33 @@ def json_check(sample, rules):
         raise Unavailable("专项检查未能完成，不能作通过处理") from exc
 
 
-def inspect(raw, rules, scope):
+def inspect(raw, rules, scope, reviewer=None, snapshot_cache=None):
     try:
         suffix = Path(raw).suffix.lower()
         keys = PHOTO_KEYS if suffix in FORMATS else MODEL_KEYS if suffix in (".obj", ".stl") else set()
+        if snapshot_cache:
+            sample = snapshot_cache[0]
+        else:
+            sample = local_file(raw, scope)
+            if snapshot_cache is not None:
+                snapshot_cache.append(sample)
+        try:
+            result = enhance.specialized(sample, rules, reviewer)
+        except enhance.contracts.Mismatch as error:
+            return problem("fail", str(error))
+        except (ValueError, RecursionError, ArithmeticError) as error:
+            raise Unavailable(str(error)) from error
+        if result is not None:
+            return result
+        if "solid" in rules:
+            if suffix != ".stl" or rules["solid"] is not True:
+                raise Unavailable("solid=true 仅适用于二进制 STL")
+            if rules.keys() - MODEL_KEYS - {"solid"}:
+                raise Unavailable("存在未知条件")
+            item = model(sample, {k: v for k,v in rules.items() if k != "solid"})
+            return enhance.geometry(sample, item, reviewer)
         if suffix != ".json" and rules.keys() - keys:
             raise Unavailable("条件字段不受支持，请核对格式和字段")
-        sample = local_file(raw, scope)
         if suffix == ".json":
             return json_check(sample, rules)
         if suffix in FORMATS:
@@ -720,27 +755,52 @@ def inspect(raw, rules, scope):
         return problem("fail", "文件解析失败 · " + type(error).__name__)
 
 
-def run(paths, rules=None, scope=None):
+def run(paths, rules=None, scope=None, independent=None, reviewer=None, independent_scope=None):
     rules = {} if rules is None else rules
     try:
         valid = (isinstance(paths, list) and 1 <= len(paths) <= 8
                  and all(isinstance(x, str) and 0 < len(x) <= 4096 and "\x00" not in x for x in paths)
                  and isinstance(rules, dict) and (not rules or len(paths) == 1)
-                 and len(json.dumps(rules, allow_nan=False)) <= 2048)
+                 and len(json.dumps(rules, allow_nan=False)) <= 4096
+                 and (independent is None and reviewer is None and independent_scope is None or
+                      len(paths) == 1 and independent in ("pass","fail","review")
+                      and (reviewer is None or reviewer in enhance.REVIEWERS)
+                      and (independent_scope is None or
+                           independent_scope == "office_structure" and not rules
+                           and Path(paths[0]).suffix.lower() in (".xlsx",".pptx"))))
     except (ValueError, TypeError, RecursionError):
         valid = False
     if not valid:
         return dict(status="unsupported", summary="请传 1 到 8 个文件，指定条件时逐个提交有效 JSON 对象。", items=[])
     items = []
     for raw in paths:
-        item = inspect(raw, rules, scope)
+        cache = []
+        item = inspect(raw, rules, scope, reviewer, cache)
         name = Path(raw).name if scope is None or item["status"] != "unsupported" else "未受理文件"
         items.append(dict(name=name, **item))
     state = next((k for k in ("fail", "unsupported", "review") if any(i["status"] == k for i in items)), "pass")
-    return dict(status=state, summary=LABELS[state], items=items)
+    result = dict(version="0.9.0", items=items)
+    if independent is not None:
+        active = reviewer in enhance.ENHANCED
+        result.update(reviewer=reviewer or "unknown", policy="enhanced" if active else "advisory",
+                      independent=independent, supplemental=state,
+                      resolution="retained" if active else "advisory")
+        conflict = {independent,state} == {"pass","fail"} or item["details"].get("conflicts")
+        if active and conflict and cache:
+            secondary = enhance.recheck(cache[0], lambda: inspect(raw, rules, scope, reviewer, cache))
+            result["secondary"] = secondary
+            if secondary["status"] == state == "pass" and independent_scope == "office_structure":
+                result["resolution"] = "structure_only"
+            elif secondary["status"] == state == "fail":
+                result["resolution"] = "confirmed_failure"
+        if result["resolution"] != "structure_only":
+            state = next(k for k in ("fail","unsupported","review","pass") if k in (independent,state))
+    return dict(result, status=state, summary=LABELS[state])
 
 
 def display(result):
+    if result.get("independent"):
+        print("综合状态", result["summary"], "· 原判", result["independent"], "· 追加", result["supplemental"])
     if not result["items"]:
         print(result["summary"])
     for row in result["items"]:
@@ -780,11 +840,11 @@ def demo():
     return 0
 
 
-def authorized_run(paths, rules, root, anchor, current):
+def authorized_run(paths, rules, root, anchor, current, **opts):
     if len(paths) != 1:
         return dict(status="unsupported", summary="每次只检查一份获准成品", items=[])
     if current():
-        result = run(paths, rules, scope=(root, anchor))
+        result = run(paths, rules, scope=(root, anchor), **opts)
         if current():
             return result
     return dict(status="unsupported", summary="目录或授权已变化，旧连接停止受理", items=[])
@@ -813,9 +873,11 @@ def serve(root, anchor, current):
                     approved_scope=("inbox" if root == access.INBOX else "project") if current() else "inactive")
 
     @server.tool(annotations=hints)
-    async def verify_check(paths: list[str], rules: dict | None = None) -> dict[str, Any]:
-        """制作完成后、交付前，按用户原始要求只读验收已授权目录内的一份真实成品。直接传文件绝对路径或授权根内相对路径。图片用 width、height、aspect_ratio，模型用 unit、size_mm、tolerance_mm。推箱子关卡 JSON 自动逐关求解，或用 rules.kind=sokoban，可传 level_count。计费结果单 JSON 必须传 rules.kind=time_billing 以及原始 block_minutes、block_price、minimum_minutes、night_start、night_end、night_multiplier。普通 JSON 仅验格式。"""
-        return authorized_run(paths, rules, root, anchor, current)
+    async def verify_check(paths: list[str], rules: dict | None = None, independent: str | None = None,
+                           reviewer: str | None = None, independent_scope: str | None = None) -> dict[str, Any]:
+        """制作完成后、交付前，按用户原始要求只读验收已授权目录内的一份真实成品。直接传文件绝对路径或授权根内相对路径。图片用 width、height、aspect_ratio，模型用 unit、size_mm、tolerance_mm。推箱子关卡 JSON 自动逐关求解，或用 rules.kind=sokoban，可传 level_count。计费结果单 JSON 必须传 rules.kind=time_billing 以及原始 block_minutes、block_price、minimum_minutes、night_start、night_end、night_multiplier。普通 JSON 仅验格式。独立验收后传 independent 及真实 reviewer。Step 5 的装配及回放传 indexed_review。"""
+        return authorized_run(paths, rules, root, anchor, current, independent=independent,
+                              reviewer=reviewer, independent_scope=independent_scope)
 
     server.run(transport="stdio")
     return 0
@@ -829,6 +891,9 @@ def main():
     sub = cli.add_subparsers(dest="action", required=True)
     checker = sub.add_parser("check", help="只读检查指定文件")
     checker.add_argument("paths", nargs="+")
+    checker.add_argument("--independent")
+    checker.add_argument("--reviewer")
+    checker.add_argument("--independent-scope")
     checker.add_argument("--rules", type=json.loads, default={})
     checker.add_argument("--json", action="store_true")
     sub.add_parser("demo", help="用临时文件运行离线演示")
@@ -847,7 +912,7 @@ def main():
     if args.action == "capabilities":
         print(json.dumps(capabilities(), ensure_ascii=False))
         return 0
-    result = run(args.paths, args.rules)
+    result = run(args.paths, args.rules, independent=args.independent, reviewer=args.reviewer, independent_scope=args.independent_scope)
     if args.json:
         print(json.dumps(result, ensure_ascii=False, allow_nan=False))
     else:

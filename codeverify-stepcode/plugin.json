@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "codeverify-lab",
+  "version": "0.9.0",
+  "description": "独立验收后，用原始要求复核本地成品。支持计费、装配、游戏碰撞和文档结构。一次只读一个已授权目录。"
+}

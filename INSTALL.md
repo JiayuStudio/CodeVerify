@@ -1,10 +1,10 @@
 # 第一次安装
 
-准备好 macOS、支持插件的 Step Code，以及 Python 3.11 或以上版本。两种安装方式都要先在本机准备环境并授权。使用[独立插件源](MARKETPLACE.md)或导入内层 ZIP，任选其一。
+准备好 macOS、支持插件的 Step Code 或 Codex，以及 Python 3.11 或以上版本。两种安装方式都要先在本机准备环境并授权。使用[独立插件源](MARKETPLACE.md)或导入内层 ZIP，任选其一。
 
 如果你已从研究所安装同一版本，请先看[已有安装](MARKETPLACE.md#已有安装)。
 
-1. **先解压外层套件。** 下载 [JIAYU-CodeVerify-StepCode-0.5.1-rc.4.zip](https://github.com/JiayuStudio/CodeVerify/releases/download/v0.5.1-rc.4/JIAYU-CodeVerify-StepCode-0.5.1-rc.4.zip)。GitHub 自动生成的 Source code 压缩包不含预先打包的内层 ZIP。若采用本地导入，保留里面的 codeverify-lab-0.5.1-rc.4.zip 为压缩状态。
+1. **先解压外层套件。** 下载 [JIAYU-CodeVerify-0.9.0.zip](https://github.com/JiayuStudio/CodeVerify/releases/download/v0.9.0/JIAYU-CodeVerify-0.9.0.zip)。GitHub 自动生成的 Source code 压缩包不含预先打包的内层 ZIP。若采用本地导入，保留里面的 codeverify-lab-0.9.0.zip 为压缩状态。
 2. **准备测试项目。** 在访达中打开解压后的目录，在名为 codeverify-stepcode 的文件夹上点右键，选择在文件夹位置打开新终端。在终端执行以下命令。它会创建一个新的测试目录，目录已存在时会停下，避免覆盖原文件。
 
 ~~~sh
@@ -12,8 +12,15 @@ mkdir -m 700 "$HOME/Documents/CodeVerify-Demo" &&
 python3 -IB prepare.py --project "$HOME/Documents/CodeVerify-Demo"
 ~~~
 
-3. **选一种安装方式。** 看到授权目录的提示后，在 Step Code 的「插件」页面导入内层 ZIP，或按[市场说明](MARKETPLACE.md)添加本项目来源并安装。已有同类插件时先核对插件 ID 和版本，本版 ID 为 `codeverify-lab`。不同 ID 可以并存，请只启用需要的那一个，避免同一文件被重复检查。
-4. **重启并验证。** 重启 Step Code，在刚才创建的「文稿 → CodeVerify-Demo」打开新会话。用 `/mcp` 确认服务已连接。让 Agent 调用 `verify_capabilities` 查看授权范围，`approved_scope` 应为 `project`。真正检查后，还要在对话中核对 `verify_check` 使用的文件和返回状态。
+3. **安装到所用的客户端。** 使用 Codex 时，在终端执行以下命令。已下载整套源码的用户也可将第一行仓库名替换为解压后含 .agents 的套件根目录绝对路径，并去掉 --ref v0.9.0。
+
+~~~sh
+codex plugin marketplace add JiayuStudio/CodeVerify --ref v0.9.0
+codex plugin add codeverify-lab@jiayu-studio
+~~~
+
+使用 Step Code 时， 看到授权目录的提示后，在 Step Code 的「插件」页面导入内层 ZIP，或按[市场说明](MARKETPLACE.md)添加本项目来源并安装。已有同类插件时先核对插件 ID 和版本，本版 ID 为 `codeverify-lab`。不同 ID 可以并存，请只启用需要的那一个，避免同一文件被重复检查。
+4. **重启并验证。** 重新打开相应客户端，在刚才创建的「文稿 → CodeVerify-Demo」打开新会话。用 `/mcp` 确认服务已连接。让 Agent 调用 `verify_capabilities` 查看授权范围，`approved_scope` 应为 `project`。真正检查后，还要在对话中核对 `verify_check` 使用的文件和返回状态。
 
 **可选复测**　用访达把套件根目录的 sessions.csv 复制到新建的空项目，保留已有文件。把 [TESTS.md](TESTS.md) 中第一组提示词完整发给 Step 5。查看它是否实际检查 bill.json，且 `details.check` 为 `time_billing`。每次生成的文件和触发情况都可能不同。
 
@@ -34,7 +41,7 @@ python3 -IB prepare.py --project "$HOME/Documents/CodeVerify-Demo"
 python3 -IB prepare.py --project "$HOME/Documents/我的测试项目"
 ~~~
 
-撤销项目授权时执行下方命令。旧连接会停止受理，新连接退回到 CodeVerify-Lab/inbox。要完全停用，请在 Step Code 中关闭或移除插件并重启 Step Code。
+撤销项目授权时执行下方命令。旧连接会停止受理，新连接退回到 CodeVerify-Lab/inbox。要完全停用，请在相应客户端中关闭或移除插件。Codex 可用 `codex plugin remove codeverify-lab@jiayu-studio`。
 
 ~~~sh
 python3 -IB prepare.py --revoke

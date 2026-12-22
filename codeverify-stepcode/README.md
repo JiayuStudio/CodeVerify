@@ -1,10 +1,10 @@
-# JIAYU CodeVerify · Step Code 本地候选版 0.5.1-rc.4
+# JIAYU CodeVerify · Step Code / Codex 0.9.0
 
 准备时指定一个独立的项目文件夹。之后在 Step Code 里照常描述要交付的文件。助手如果识别并采用了验收技能，就能在保存后直接读回成品，核对最初的要求。检查期间不需要复制文件、运行周转脚本或让用户另输检查指令。
 
-这是本地候选版。插件会把使用说明和只读工具提供给助手。能否主动使用、遇到问题是否修正，仍取决于实际会话。Step Code 自己的审批策略照常生效。
+插件会把使用说明和只读工具提供给助手。能否主动使用、遇到问题是否修正，仍取决于实际会话。Step Code 自己的审批策略照常生效。
 
-本版新增推箱子关卡求解与按时段复算账单。两个检查器直接读交付文件里的数据。只检查用户授权目录内的成品，不执行助手生成的软件。
+本版新增逐项装配与碰撞回放复核，继续支持推箱子关卡求解与按时段复算账单。两个检查器直接读交付文件里的数据。只检查用户授权目录内的成品，不执行助手生成的软件。
 
 ## 准备与授权
 
@@ -21,7 +21,7 @@ python3 -IB pack.py
 
 首次准备会在个人主目录创建 CodeVerify-Lab，以及单独的 Python 环境。下载公开依赖可能需要网络。可复用 0.5.0 或 0.5.1-rc.3 已准备的环境。如目录授权已在上一候选版完成且无需变更，可直接打包并更新插件。准备程序不会创建演示文件或删除收件目录中已有的资料。
 
-将生成的 `codeverify-lab-0.5.1-rc.4.zip` 导入支持本地插件的 Step Code，核对只有一个同名插件实例，再开新会话。插件包包含清单、技能、启动脚本、检查程序、目录授权模块和两个专项检查模块。授权记录及本地密钥都不进入插件包。
+将生成的 `codeverify-lab-0.9.0.zip` 导入支持本地插件的 Step Code，核对只有一个同名插件实例，再开新会话。插件包包含清单、技能、启动脚本、检查程序、目录授权模块和专项检查模块。授权记录及本地密钥都不进入插件包。
 
 **改用其他项目**时，重新运行带 `--project` 的准备命令。一次只允许一个目录。变更后重开会话。不要让助手在制作过程中更改授权。
 
@@ -40,7 +40,7 @@ python3 -IB prepare.py --revoke
 
 - 照片可检查像素尺寸和比例。构图、人物身份和文字还要看实际画面。
 - 二进制 STL 和基础 OBJ 可检查按坐标轴测得的外形尺寸。按原要求核实单位和容差。若未给容差就标为未指定。外形一致无法说明孔位和装配是否正确。
-- 工作簿和演示文稿可检查已声明页面的引用。Word 和 ZIP 可检查基础结构。JSON 可验格式，Python 只验语法。程序不会运行交付物的代码。
+- 工作簿和演示文稿可检查已声明页面的引用。Word 和 ZIP 可检查基础结构。JSON 可验格式与精确对象，Python 可验语法与约定的函数签名。程序不会运行交付物的代码。
 
 `pass` 只适用于已检查的项目。`fail` 给出检测到的差异。`review` 表示还有需要确认的事项。`unsupported` 表示没有获得有效的检查结论。如果没有调用记录，就无法声称助手已经检查。
 
@@ -52,7 +52,7 @@ python3 -IB prepare.py --revoke
 "$HOME/CodeVerify-Lab/.venv/bin/python" -IB test_lab.py
 "$HOME/CodeVerify-Lab/.venv/bin/python" -IB test_project.py
 "$HOME/CodeVerify-Lab/.venv/bin/python" -IB test_special.py
-"$HOME/CodeVerify-Lab/.venv/bin/python" -B -m unittest test_puzzle test_billing
+"$HOME/CodeVerify-Lab/.venv/bin/python" -B -m unittest test_puzzle test_billing test_enhance
 ~~~
 
 [阅读设计和边界](PRINCIPLES.md) · [验收规则](skills/codeverify-lab/SKILL.md) · [目录授权](project_scope.py) · [复核测试](test_project.py)

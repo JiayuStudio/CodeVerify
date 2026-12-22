@@ -1,5 +1,17 @@
 # 从 Step 5 的一次工具调用到一份验收结果
 
+## 0.9.0 追加复核
+
+Step Code 读取 step.plugin.json，Codex 读取 plugin.json 和 mcp.json。两端启动同一份 start.sh 与 portable.py。目录授权和单文件快照在所有规则之前。只有确认原判且声明审核身份后才会应用相应策略。冲突在同一份快照上重核，避免第一次和第二次读取不同文件。
+
+- [路由](codeverify-stepcode/portable.py)保存独立结论，调用[增强模块](codeverify-stepcode/enhance.py)。身份不明和 Astra 的原判只附加证据。二次检查一般用于确认结果能否复现。仅当初判范围限定为 Office 包结构、主路径与独立复验都通过时，允许使用 structure_only。Office 复验将受限快照暂存后调用系统 unzip 校验，随后清除临时副本。
+- [几何与回放](codeverify-stepcode/cv_checks/indexed.py)按预期 ID 逐件核对。四面体用分离轴投影和线段裁剪。移动矩形用碰撞平面和开区间交集，碰撞时刻使用有理数。两条路径不一致时待查。此类题返回首处差异或接触证据，不运行被检程序。
+- [小网格](codeverify-stepcode/cv_checks/small_mesh.py)使用浮点坐标的精确二进制数值，限制 128 面。包围盒相交且不能排除包含时保留待查。[规格检查](codeverify-stepcode/cv_checks/contracts.py)覆盖明确指定的 Python 函数、JSON 和 PCM 结构。音频要另行听审。
+- MCP 只读本机已授权目录。模型客户端可接收文件名、测量值和报告，不要用敏感样本或在规则中放入秘密。终端手工运行 check 时由调用者明确指定文件，不使用 MCP 的目录授权。
+
+以下保留早期账单与文件检查的实验背景。
+
+
 CodeVerify 的核心接口是 `verify_check(paths, rules)`。**路径决定读哪一份成品，条件决定拿什么去比。** Step 5 负责把自然语言变成参数，本机检查器用已有算法读文件、独立计算、给出差异。拿到差异后，仍由 Step 5 决定怎么修改和是否再查。
 
 设计上把两份输入分开很重要。验收条件来自用户原话，测量值来自本轮成品。如果 Agent 从成品倒推出要求，即使检查器算对了，也可能把同一个错误再确认一遍。开发者排查时，先对照原话看 `rules`，再看返回的检查类型与测量值。

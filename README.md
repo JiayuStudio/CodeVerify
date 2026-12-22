@@ -1,14 +1,28 @@
 # JIAYU CodeVerify
 
-**Step Code 的本地验收插件** · **[MIT 开源](LICENSE)** · macOS · Python 3.11+ · 社区测试版 0.5.1-rc.4
+**Step Code 与 Codex 的本地验收插件** · [MIT 开源](LICENSE) · macOS · Python 3.11+ · v0.9.0
 
-你照常在 Step Code 里描述想做的东西。交付前，Agent 可以把原始要求和成品路径交给 CodeVerify。插件读取实际文件，把差在哪里、哪些还没验清楚告诉 Agent。Agent 可以据此修改，再用原来的条件检查一遍。
+代码能运行，生成的账单却可能少收一半。JIAYU CodeVerify 让模型先独立验收，再按原始要求检查已授权的成品。检查器返回差异和测量值，由模型决定要不要改、改完再复测。
 
-**[下载完整安装套件](https://github.com/JiayuStudio/CodeVerify/releases/download/v0.5.1-rc.4/JIAYU-CodeVerify-StepCode-0.5.1-rc.4.zip)**　·　[第一次安装](INSTALL.md)　·　[添加插件源](MARKETPLACE.md)　·　[查看版本](https://github.com/JiayuStudio/CodeVerify/releases)
+[下载双端安装套件](https://github.com/JiayuStudio/CodeVerify/releases/download/v0.9.0/JIAYU-CodeVerify-0.9.0.zip) · [安装和授权](INSTALL.md) · [Step Code 插件源](MARKETPLACE.md) · [观看新版演示](https://github.com/JiayuStudio/CodeVerify/releases/download/v0.9.0/CodeVerify-0.9.0-zh-CN.mp4) · [完整版本记录](https://github.com/JiayuStudio/CodeVerify/releases)
 
-> 已从 StepX Neo 研究所安装 0.5.1-rc.4 的用户可以继续使用。插件 ID 和检查程序不变，无需重复安装。[查看来源切换说明](MARKETPLACE.md#已有安装)
+[![扫码访问仓库，点击观看实测宣传片](diagrams/overview.png)](https://github.com/JiayuStudio/CodeVerify/releases/download/v0.9.0/CodeVerify-0.9.0-zh-CN.mp4)
 
-[观看插件原理篇 · 2 分 35 秒](https://github.com/JiayuStudio/CodeVerify/releases/download/v0.5.1-rc.4/Step5-CodeVerify-zh-CN.mp4)　·　[中文字幕](https://github.com/JiayuStudio/CodeVerify/releases/download/v0.5.1-rc.4/Step5-CodeVerify-zh-CN.srt)
+## 新版能复核哪些问题？
+
+| 交付要求 | 实际测量 | 如何处理 |
+| --- | --- | --- |
+| 两个四面体必须分开 | 一个顶点恰好接触另一个面 | 核对投影间隙和边与实体的接触 |
+| 小球回放要逐次记录撞墙 | 2.125 秒撞到左墙，回放漏了这次 | 返回第一个不一致的事件和时间 |
+| 按约定接口交付 | 函数签名、JSON 类型或 PCM 帧数发生变化 | 指定原条件后逐项核对 |
+
+Step 5 支持按固定编号交叉检查装配与碰撞。Sol、Terra、Luna 也支持冲突复验。Astra 和身份未确认的审核者保留原判，只附加证据。[查看输入格式与限制](codeverify-stepcode/skills/codeverify-lab/SKILL.md)。
+
+### Step 5 的 96 道新题
+
+按答案内容统计，独立判断答对 62 道（64.58%），读取测量并复审后答对 96 道（100%），**净增 35.42 个百分点**。总 token 增加 20.19%。预设的严格编号与按内容统计有差异。只涉及两个合成题型，包含额外一次复审，不代表日常项目普遍收益。
+
+[查看逐题数据、计分差异与复现办法](benchmarks/README.md) · [上一版原理视频](https://github.com/JiayuStudio/CodeVerify/releases/download/v0.5.1-rc.4/Step5-CodeVerify-zh-CN.mp4)
 
 ## 一份能打开的账单，为什么少了 680 元？
 

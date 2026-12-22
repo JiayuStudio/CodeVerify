@@ -4,7 +4,9 @@ import io, zipfile, hashlib
 
 ROOT = Path(__file__).resolve().parent
 MEMBERS = ("step.plugin.json", "skills/codeverify-lab/SKILL.md", "start.sh", "portable.py",
-           "project_scope.py", "puzzle_check.py", "billing_check.py")
+           "project_scope.py", "puzzle_check.py", "billing_check.py", "enhance.py",
+           "cv_checks/__init__.py", "cv_checks/contracts.py", "cv_checks/solid.py",
+           "cv_checks/small_mesh.py", "cv_checks/physics.py", "cv_checks/indexed.py", "cv_checks/second.py")
 
 
 def archive():
@@ -23,7 +25,7 @@ def archive():
 
 if __name__ == "__main__":
     data = archive()
-    file = ROOT / "codeverify-lab-0.5.1-rc.4.zip"
+    file = ROOT / "codeverify-lab-0.9.0.zip"
     if file.exists() or file.is_symlink():
         if file.is_symlink() or file.read_bytes() != data:
             raise SystemExit("已有同名文件，先保留并移走后再打包")

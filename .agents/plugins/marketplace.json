@@ -1,0 +1,20 @@
+{
+  "name": "jiayu-studio",
+  "interface": {
+    "displayName": "JIAYU Studio"
+  },
+  "plugins": [
+    {
+      "name": "codeverify-lab",
+      "source": {
+        "source": "local",
+        "path": "./codeverify-stepcode"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

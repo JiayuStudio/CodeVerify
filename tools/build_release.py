@@ -13,13 +13,16 @@ sys.path.insert(0, str(PLUGIN))
 import pack
 
 DOCS = (
+    ".agents/plugins/marketplace.json", "benchmarks/cases.json", "benchmarks/results.json",
+    "benchmarks/decisions.csv", "benchmarks/README.md", "benchmarks/replay.py",
     "README.md", "ARCHITECTURE.md", "INSTALL.md", "MARKETPLACE.md", "RELEASING.md",
     "TESTS.md", "LICENSE", "sessions.csv", ".step-plugin/marketplace.json",
     "examples/before.json", "examples/after.json", "tools/build_release.py",
-    "diagrams/runtime.svg", "diagrams/runtime.png",
+    "diagrams/overview.png", "diagrams/runtime.svg", "diagrams/runtime.png",
     "diagrams/distribution.svg", "diagrams/distribution.png",
 )
 DEVELOPMENT = (
+    "plugin.json", "mcp.json", "test_enhance.py",
     ".gitignore", "PRINCIPLES.md", "README.md", "experiment.py", "pack.py",
     "prepare.py", "requirements.txt", "test_billing.py", "test_lab.py",
     "test_project.py", "test_puzzle.py", "test_special.py",
@@ -57,9 +60,9 @@ def build():
         for name in sorted(items):
             info = zipfile.ZipInfo(name)
             info.create_system = 3
-            info.external_attr = 0o100644 << 16
+            info.external_attr = (0o100755 if name.endswith("/start.sh") else 0o100644) << 16
             archive.writestr(info, items[name], compress_type=zipfile.ZIP_DEFLATED)
-    return f"JIAYU-CodeVerify-StepCode-{version}.zip", buf.getvalue()
+    return f"JIAYU-CodeVerify-{version}.zip", buf.getvalue()
 
 
 if __name__ == "__main__":
