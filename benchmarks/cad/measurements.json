@@ -1,0 +1,1526 @@
+{
+  "A01": {
+    "format": "dxf",
+    "lines": [
+      [
+        56.07356581528046,
+        173.6457168062459,
+        -38.46408602924704,
+        -301.2560571257146
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "A02": {
+    "format": "dxf",
+    "lines": [
+      [
+        -25.027895738725448,
+        -152.6955901720674,
+        107.2600607588529,
+        17.122988583894468
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "A03": {
+    "format": "dxf",
+    "lines": [
+      [
+        17.18108515849597,
+        -43.31351655015938,
+        -196.24544896071095,
+        -15.059056125953475
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "A04": {
+    "format": "dxf",
+    "lines": [
+      [
+        -100.27677614391034,
+        -124.97898678968465,
+        -48.41864849008839,
+        -101.55278145805005
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "A05": {
+    "format": "dxf",
+    "lines": [
+      [
+        8.621671548086354,
+        74.36847624494524,
+        162.73801789950735,
+        -18.75222117130501
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "A06": {
+    "format": "dxf",
+    "lines": [
+      [
+        163.38583020010606,
+        165.51528103398218,
+        -4.028157018845967,
+        -252.18571176284198
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "A07": {
+    "format": "dxf",
+    "lines": [
+      [
+        206.28903395730822,
+        -122.44977585179028,
+        136.44909324526796,
+        -123.28355120445029
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "A08": {
+    "format": "dxf",
+    "lines": [
+      [
+        104.73880335297339,
+        26.1647660080692,
+        89.87562521932998,
+        -75.00151881927623
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "A09": {
+    "format": "dxf",
+    "lines": [
+      [
+        -49.38909530875733,
+        -263.0597466727002,
+        115.24168978350703,
+        133.42703381298588
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "A10": {
+    "format": "dxf",
+    "lines": [
+      [
+        -16.22028937423804,
+        60.191307738659994,
+        -174.57824559871966,
+        -143.96255017346755
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "A11": {
+    "format": "dxf",
+    "lines": [
+      [
+        -19.075111860178577,
+        259.7587321436955,
+        177.93553482663182,
+        164.45694783697445
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "A12": {
+    "format": "dxf",
+    "lines": [
+      [
+        -81.29766390679174,
+        -70.272316436028,
+        -0.45665004349055494,
+        55.07113364236079
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "B01": {
+    "format": "dxf",
+    "lines": [
+      [
+        -68.94298495275035,
+        -9.789402521154198,
+        -103.56842385410401,
+        -40.175731369645
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "B02": {
+    "format": "dxf",
+    "lines": [
+      [
+        -35.77828884879644,
+        57.942481995426775,
+        -6.721807531446608,
+        43.10211412753012
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "B03": {
+    "format": "dxf",
+    "lines": [
+      [
+        290.1688951687391,
+        18.436509380268895,
+        156.65087237861954,
+        -60.803632531625226
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "fail",
+    "secondary": "pass"
+  },
+  "B04": {
+    "format": "dxf",
+    "lines": [
+      [
+        -179.63627031523316,
+        -32.936914636629005,
+        -46.91689621745543,
+        -80.12939538403336
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "B05": {
+    "format": "dxf",
+    "lines": [
+      [
+        -94.96221286940033,
+        -180.65524852164899,
+        -173.49852116030326,
+        -40.86609200356906
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "B06": {
+    "format": "dxf",
+    "lines": [
+      [
+        -113.11892350993162,
+        -117.0354080835046,
+        43.38760226787413,
+        -35.25173068415415
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "B07": {
+    "format": "dxf",
+    "lines": [
+      [
+        49.79280061942128,
+        114.63003889734972,
+        206.4774640910452,
+        81.18700923818206
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "B08": {
+    "format": "dxf",
+    "lines": [
+      [
+        -70.21805956404513,
+        -296.2360588471836,
+        84.81024887981253,
+        -127.36488433526124
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "B09": {
+    "format": "dxf",
+    "lines": [
+      [
+        -89.44774799067125,
+        28.825929054760294,
+        -194.4402530658296,
+        -260.4037787521018
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "fail",
+    "secondary": "pass"
+  },
+  "B10": {
+    "format": "dxf",
+    "lines": [
+      [
+        42.00282012652921,
+        101.18785865599133,
+        -11.080722770058333,
+        40.819903799576394
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "fail",
+    "secondary": "pass"
+  },
+  "B11": {
+    "format": "dxf",
+    "lines": [
+      [
+        -73.72744562214992,
+        -20.14346380274128,
+        -182.56454865918204,
+        -121.81811650687618
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": "fail"
+  },
+  "B12": {
+    "format": "dxf",
+    "lines": [
+      [
+        182.05161165990276,
+        18.28595785781522,
+        -26.496157937953328,
+        3.6253713838865878
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": "fail"
+  },
+  "C01": {
+    "format": "dwg",
+    "lines": [
+      [
+        122.90088082727375,
+        -144.09575647407425,
+        49.65824982018947,
+        292.0718053678859
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [
+      "DWG 只核对转换后的模型空间，须复核转换保真度"
+    ],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": "fail"
+  },
+  "C02": {
+    "format": "dwg",
+    "lines": [
+      [
+        -161.14353018348118,
+        142.3204798469238,
+        -93.60631957696339,
+        -126.51353061955506
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [
+      "DWG 只核对转换后的模型空间，须复核转换保真度"
+    ],
+    "supplemental": "review",
+    "combined": "review",
+    "secondary": ""
+  },
+  "C03": {
+    "format": "dwg",
+    "lines": [
+      [
+        27.52085398795289,
+        86.19782858286746,
+        132.22251526442892,
+        97.4478119582364
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [
+      "DWG 只核对转换后的模型空间，须复核转换保真度"
+    ],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": "fail"
+  },
+  "C04": {
+    "format": "dwg",
+    "lines": [
+      [
+        130.69694152844912,
+        -14.754066793911333,
+        -26.084663235894332,
+        -70.45693617706966
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [
+      "DWG 只核对转换后的模型空间，须复核转换保真度"
+    ],
+    "supplemental": "review",
+    "combined": "review",
+    "secondary": ""
+  },
+  "C05": {
+    "format": "dwg",
+    "lines": [
+      [
+        0.34662845720336577,
+        38.408044262047135,
+        -65.92257935256768,
+        95.6514027961634
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [
+      "DWG 只核对转换后的模型空间，须复核转换保真度"
+    ],
+    "supplemental": "review",
+    "combined": "review",
+    "secondary": ""
+  },
+  "C06": {
+    "format": "dwg",
+    "lines": [
+      [
+        -115.15859052606451,
+        -101.51352336889991,
+        17.514838944752267,
+        48.23947697650958
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [
+      "DWG 只核对转换后的模型空间，须复核转换保真度"
+    ],
+    "supplemental": "review",
+    "combined": "review",
+    "secondary": ""
+  },
+  "C07": {
+    "format": "dwg",
+    "lines": [
+      [
+        65.66562301183009,
+        77.04936987197054,
+        109.7380124258852,
+        99.0992449585982
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [
+      "DWG 只核对转换后的模型空间，须复核转换保真度"
+    ],
+    "supplemental": "review",
+    "combined": "review",
+    "secondary": ""
+  },
+  "C08": {
+    "format": "dwg",
+    "lines": [
+      [
+        -26.717793644399464,
+        -93.40033135588892,
+        -65.08917407515499,
+        -141.8799950184829
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [
+      "DWG 只核对转换后的模型空间，须复核转换保真度"
+    ],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": "fail"
+  },
+  "C09": {
+    "format": "dwg",
+    "lines": [
+      [
+        -158.82244645214743,
+        101.52457614008036,
+        -166.02505105290362,
+        207.97795789456092
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [
+      "DWG 只核对转换后的模型空间，须复核转换保真度"
+    ],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "C10": {
+    "format": "dwg",
+    "lines": [
+      [
+        135.2448578809564,
+        -45.8929155119807,
+        -166.6316860495926,
+        -264.5641635638161
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [
+      "DWG 只核对转换后的模型空间，须复核转换保真度"
+    ],
+    "supplemental": "review",
+    "combined": "review",
+    "secondary": ""
+  },
+  "C11": {
+    "format": "dwg",
+    "lines": [
+      [
+        157.64546057324952,
+        -74.81477970594531,
+        58.30408664349365,
+        -10.654013456247078
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [
+      "DWG 只核对转换后的模型空间，须复核转换保真度"
+    ],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "C12": {
+    "format": "dwg",
+    "lines": [
+      [
+        61.08674445512502,
+        154.17488865771446,
+        97.0408426913016,
+        213.62541699870877
+      ]
+    ],
+    "blocks": {
+      "VALVE": 1
+    },
+    "entities": {
+      "LINE": 1,
+      "CIRCLE": 1
+    },
+    "pending": [
+      "DWG 只核对转换后的模型空间，须复核转换保真度"
+    ],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "D01": {
+    "format": "step",
+    "volumes_mm3": [
+      13122.032746379404,
+      5343.849103756237
+    ],
+    "volume_mm3": 18465.88185013564,
+    "min_clearance_mm": 0.012000166594542288,
+    "max_overlap_mm3": 0.0,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.012000166594542288,
+        "overlap_mm3": 0.0
+      }
+    ],
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "D02": {
+    "format": "step",
+    "volumes_mm3": [
+      16824.963604516284,
+      7412.776361704331
+    ],
+    "volume_mm3": 24237.739966220615,
+    "min_clearance_mm": 0.03199999546403728,
+    "max_overlap_mm3": 0.0,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.03199999546403728,
+        "overlap_mm3": 0.0
+      }
+    ],
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "D03": {
+    "format": "step",
+    "volumes_mm3": [
+      14741.198604465288,
+      3050.6121303418327
+    ],
+    "volume_mm3": 17791.81073480712,
+    "min_clearance_mm": 0.251999685157836,
+    "max_overlap_mm3": 0.0,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.251999685157836,
+        "overlap_mm3": 0.0
+      }
+    ],
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "D04": {
+    "format": "step",
+    "volumes_mm3": [
+      14000.729143004977,
+      6729.951198446591
+    ],
+    "volume_mm3": 20730.680341451567,
+    "min_clearance_mm": 0.0,
+    "max_overlap_mm3": 0.608407333711989,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.0,
+        "overlap_mm3": 0.608407333711989
+      }
+    ],
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "D05": {
+    "format": "step",
+    "volumes_mm3": [
+      13176.251923191374,
+      2618.486060840556
+    ],
+    "volume_mm3": 15794.73798403193,
+    "min_clearance_mm": 0.05599992411153148,
+    "max_overlap_mm3": 0.0,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.05599992411153148,
+        "overlap_mm3": 0.0
+      }
+    ],
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "D06": {
+    "format": "step",
+    "volumes_mm3": [
+      18895.20247739727,
+      7982.7869327716635
+    ],
+    "volume_mm3": 26877.989410168935,
+    "min_clearance_mm": 0.3699997678311468,
+    "max_overlap_mm3": 0.0,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.3699997678311468,
+        "overlap_mm3": 0.0
+      }
+    ],
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "D07": {
+    "format": "step",
+    "volumes_mm3": [
+      17646.450813521842,
+      8128.588247824766
+    ],
+    "volume_mm3": 25775.039061346608,
+    "min_clearance_mm": 0.0220003857890699,
+    "max_overlap_mm3": 0.0,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.0220003857890699,
+        "overlap_mm3": 0.0
+      }
+    ],
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "D08": {
+    "format": "step",
+    "volumes_mm3": [
+      13778.744206102345,
+      2618.486060840556
+    ],
+    "volume_mm3": 16397.2302669429,
+    "min_clearance_mm": 0.08800006668401915,
+    "max_overlap_mm3": 0.0,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.08800006668401915,
+        "overlap_mm3": 0.0
+      }
+    ],
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "D09": {
+    "format": "step",
+    "volumes_mm3": [
+      10433.826105175882,
+      808.1747101359741
+    ],
+    "volume_mm3": 11242.000815311856,
+    "min_clearance_mm": 0.0,
+    "max_overlap_mm3": 0.2544868049310956,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.0,
+        "overlap_mm3": 0.2544868049310956
+      }
+    ],
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "D10": {
+    "format": "step",
+    "volumes_mm3": [
+      9057.562693278416,
+      2143.477251617781
+    ],
+    "volume_mm3": 11201.039944896198,
+    "min_clearance_mm": 0.043999558154833814,
+    "max_overlap_mm3": 0.0,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.043999558154833814,
+        "overlap_mm3": 0.0
+      }
+    ],
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "D11": {
+    "format": "step",
+    "volumes_mm3": [
+      9766.338197252971,
+      808.1747101359741
+    ],
+    "volume_mm3": 10574.512907388946,
+    "min_clearance_mm": 0.02199969769985215,
+    "max_overlap_mm3": 0.0,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.02199969769985215,
+        "overlap_mm3": 0.0
+      }
+    ],
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "D12": {
+    "format": "step",
+    "volumes_mm3": [
+      13410.367334727702,
+      5706.043320788605
+    ],
+    "volume_mm3": 19116.41065551631,
+    "min_clearance_mm": 0.2479997825892533,
+    "max_overlap_mm3": 0.0,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.2479997825892533,
+        "overlap_mm3": 0.0
+      }
+    ],
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "E01": {
+    "format": "step",
+    "volumes_mm3": [
+      15398.870606142062,
+      4766.581453659113
+    ],
+    "volume_mm3": 20165.452059801173,
+    "min_clearance_mm": 0.0,
+    "max_overlap_mm3": 1.2989153107869351,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.0,
+        "overlap_mm3": 1.2989153107869351
+      }
+    ],
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "E02": {
+    "format": "step",
+    "volumes_mm3": [
+      12948.17936512422,
+      1995.6967331929159
+    ],
+    "volume_mm3": 14943.876098317136,
+    "min_clearance_mm": 0.041999542348996104,
+    "max_overlap_mm3": 0.0,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.041999542348996104,
+        "overlap_mm3": 0.0
+      }
+    ],
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "E03": {
+    "format": "step",
+    "volumes_mm3": [
+      13859.602517820427,
+      5463.261040519184
+    ],
+    "volume_mm3": 19322.86355833961,
+    "min_clearance_mm": 0.0,
+    "max_overlap_mm3": 5.067683695536291,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.0,
+        "overlap_mm3": 5.067683695536291
+      }
+    ],
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "E04": {
+    "format": "step",
+    "volumes_mm3": [
+      13950.624667171047,
+      7695.142709408983
+    ],
+    "volume_mm3": 21645.76737658003,
+    "min_clearance_mm": 0.0,
+    "max_overlap_mm3": 6.437411955836471,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.0,
+        "overlap_mm3": 6.437411955836471
+      }
+    ],
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "E05": {
+    "format": "step",
+    "volumes_mm3": [
+      11274.898788182096,
+      3140.9957509856113
+    ],
+    "volume_mm3": 14415.894539167708,
+    "min_clearance_mm": 0.06000013376372593,
+    "max_overlap_mm3": 0.0,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.06000013376372593,
+        "overlap_mm3": 0.0
+      }
+    ],
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "E06": {
+    "format": "step",
+    "volumes_mm3": [
+      16042.56252051035,
+      7273.572391223768
+    ],
+    "volume_mm3": 23316.134911734116,
+    "min_clearance_mm": 0.0,
+    "max_overlap_mm3": 5.350622433825325,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.0,
+        "overlap_mm3": 5.350622433825325
+      }
+    ],
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "E07": {
+    "format": "step",
+    "volumes_mm3": [
+      12436.90243951209,
+      2143.4772516177804
+    ],
+    "volume_mm3": 14580.37969112987,
+    "min_clearance_mm": 0.012000485385325277,
+    "max_overlap_mm3": 0.0,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.012000485385325277,
+        "overlap_mm3": 0.0
+      }
+    ],
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "E08": {
+    "format": "step",
+    "volumes_mm3": [
+      11479.669368139388,
+      3612.705887922119
+    ],
+    "volume_mm3": 15092.375256061507,
+    "min_clearance_mm": 0.0,
+    "max_overlap_mm3": 4.618778345850285,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.0,
+        "overlap_mm3": 4.618778345850285
+      }
+    ],
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "E09": {
+    "format": "step",
+    "volumes_mm3": [
+      9390.472554390337,
+      2454.8719154416003
+    ],
+    "volume_mm3": 11845.344469831936,
+    "min_clearance_mm": 0.2520001116609724,
+    "max_overlap_mm3": 0.0,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.2520001116609724,
+        "overlap_mm3": 0.0
+      }
+    ],
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "E10": {
+    "format": "step",
+    "volumes_mm3": [
+      15244.77705727981,
+      7553.299801099405
+    ],
+    "volume_mm3": 22798.076858379216,
+    "min_clearance_mm": 0.2560003180927136,
+    "max_overlap_mm3": 0.0,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.2560003180927136,
+        "overlap_mm3": 0.0
+      }
+    ],
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "E11": {
+    "format": "step",
+    "volumes_mm3": [
+      13591.791168879869,
+      4993.530106954438
+    ],
+    "volume_mm3": 18585.321275834307,
+    "min_clearance_mm": 0.0,
+    "max_overlap_mm3": 1.4503462239582812,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.0,
+        "overlap_mm3": 1.4503462239582812
+      }
+    ],
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "E12": {
+    "format": "step",
+    "volumes_mm3": [
+      16042.751016069575,
+      5954.103476716054
+    ],
+    "volume_mm3": 21996.854492785627,
+    "min_clearance_mm": 0.08000041170794316,
+    "max_overlap_mm3": 0.0,
+    "pairs": [
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "clearance_mm": 0.08000041170794316,
+        "overlap_mm3": 0.0
+      }
+    ],
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "F01": {
+    "format": "step",
+    "volumes_mm3": [
+      211421.1958423869
+    ],
+    "volume_mm3": 211421.1958423869,
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "F02": {
+    "format": "step",
+    "volumes_mm3": [
+      150118.5176543243
+    ],
+    "volume_mm3": 150118.5176543243,
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "F03": {
+    "format": "step",
+    "volumes_mm3": [
+      129631.06867836854
+    ],
+    "volume_mm3": 129631.06867836854,
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "F04": {
+    "format": "step",
+    "volumes_mm3": [
+      272296.0345743369
+    ],
+    "volume_mm3": 272296.0345743369,
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "F05": {
+    "format": "step",
+    "volumes_mm3": [
+      372056.5858208754
+    ],
+    "volume_mm3": 372056.5858208754,
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "F06": {
+    "format": "step",
+    "volumes_mm3": [
+      233685.71653906914
+    ],
+    "volume_mm3": 233685.71653906914,
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "F07": {
+    "format": "step",
+    "volumes_mm3": [
+      268378.13959649706
+    ],
+    "volume_mm3": 268378.13959649706,
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "F08": {
+    "format": "step",
+    "volumes_mm3": [
+      222122.6202751925
+    ],
+    "volume_mm3": 222122.6202751925,
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "F09": {
+    "format": "step",
+    "volumes_mm3": [
+      178583.4411185143
+    ],
+    "volume_mm3": 178583.4411185143,
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  },
+  "F10": {
+    "format": "step",
+    "volumes_mm3": [
+      21270.623984842638
+    ],
+    "volume_mm3": 21270.623984842638,
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "pass",
+    "secondary": ""
+  },
+  "F11": {
+    "format": "step",
+    "volumes_mm3": [
+      271735.600757269
+    ],
+    "volume_mm3": 271735.600757269,
+    "pending": [],
+    "supplemental": "pass",
+    "combined": "fail",
+    "secondary": "pass"
+  },
+  "F12": {
+    "format": "step",
+    "volumes_mm3": [
+      208535.99031879398
+    ],
+    "volume_mm3": 208535.99031879398,
+    "pending": [],
+    "supplemental": "fail",
+    "combined": "fail",
+    "secondary": ""
+  }
+}

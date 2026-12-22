@@ -1,6 +1,6 @@
 ---
 name: codeverify-lab
-description: 在 Step Code 或 Codex 制作或修改软件、计费工具、游戏关卡、照片、三维模型、文档或数据时，交付前主动调用只读工具核对真实成品。特别适用于时段计费结果复算和推箱子关卡可解性。普通问答跳过。
+description: 支持 DXF、DWG 和 STEP 图纸与实体。在 Step Code 或 Codex 制作或修改软件、计费工具、游戏关卡、照片、三维模型、文档或数据时，交付前主动调用只读工具核对真实成品。特别适用于时段计费结果复算和推箱子关卡可解性。普通问答跳过。
 ---
 
 按本轮用户原话提取条件，保留单位、方向和计费口径。只推导能由原要求唯一确定的条件。未给定的公差、单位或费率要标明未指定，不能根据成品数值倒推。
@@ -23,3 +23,12 @@ description: 在 Step Code 或 Codex 制作或修改软件、计费工具、游�
 - 有明确规格时可单独传 rules.python_signature（name、args、kwonly），json_exact（完整无浮点期望对象），pcm_wave（rate、channels、bits、frames）。不得传入秘密。PCM 仅测结构，另须听审。二进制 STL 仅在要求封闭实体时传 solid=true。Step 5 精确复验至多 128 面。未确定的接触、包含、配合及外观保留待查。
 - 仅 Step 5 在有原始输入与逐件独立结论时用 indexed_review。最多 32 项，512 KiB，整数坐标。按原始清单固定编号，rules 示例为 {"indexed_review":{"kind":"room","ids":["G1"]}}。文件示例为 {"G1":{"data":[[10,8,0,0,1,2,9,0,1],[[1,1,[2]]]],"original":true}}。缺失初判用 null。核对 details.records、conflicts、failed、pending，在授权副本逐项补充布尔 final 后重新核对。编号缺失、重复或冲突未解决时不能放行。发现坏件后修好再测，不能将判断正确等同于坏件合格。
 - tetra 的 data 为两个四面体，每体四个三维顶点。仅测严格分离。room 的 data 为 [[宽,高,房间速度X,房间速度Y,球X,球Y,球速度X,球速度Y,帧长],回放]，初始左下角在原点，回放逐次为 [时刻分子,分母,升序墙号数组]，左右下上为 1 至 4。walls 用 [[x,y,vx,vy,帧长,墙列表],回放]，每墙为 [编号,xmin,ymin,xmax,ymax,ux,uy]，回放每次追加反射后 vx、vy。仅限点弹丸、平移矩形、相对速度镜面反射、最简分数绝对时刻，含帧尾且最多 64 次。条件不合时保留待查。
+
+### CAD 图块与实体
+
+对授权目录的 .dxf、.dwg、.step、.stp 逐件复核。读取 verify_capabilities 的 cad 字段。只从原始要求和获准原件提供 rules.cad，不从交付物反推。省略条件只测量，review 保留待核。ZIP 校验不含内部图纸。单件上限 16 MiB，规则序列化后最多 4096 字符。
+
+- DXF 示例为 `{"cad":{"blocks":{"VALVE":1,"PUMP":1},"entities":{"LINE":5,"CIRCLE":1},"no_text":true,"circles":[[25,0,5]],"tolerance_mm":0.01}}`。blocks 核对模型空间全部顶层插入名和次数，entities 核对展开后全部图元类型和次数。no_text 禁止可识别的文本和属性。以原件限定图元种类、数量和坐标排查残框，不能凭矩形形状断定它是边框。
+- 原图和结果图分别检查。在图块坐标系一致、已知单位且原图仅含受支持的干净线圆弧时，可从原件 details.geometry_reference 取条件，附原要求的 tolerance_mm 再查成品。坐标按展开后的世界坐标换算为毫米。lines 每项为 [x1,y1,x2,y2]，可交换首尾。circles 为 [cx,cy,r]。arcs 为 [cx,cy,r,起始角,终止角]，角度按逆时针度数比较。各类型全量一一配对，不能复用同一条线。图纸空间、未插入图块、OCR、符号语义和布局未覆盖。看到 truncated 或 pending 先核对未覆盖项。
+- DWG 经本机 LibreDWG 转为临时 DXF。转换丢失、代理对象和外部引用须另验，转换成功不保证保真。无冲突时仍为 review，缺少转换器时 unsupported。
+- STEP 示例为 `{"cad":{"solids":2,"no_interference":true,"min_clearance_mm":0.1}}`。检查实际实体有效性。size_mm 按 XYZ 包围盒且须带 tolerance_mm。volume_mm3 为各实体体积之和，须带 volume_tolerance_mm3，不扣除重叠。按要求检查 2 至 12 个实体的所有两两间隙和交集。无干涉允许面接触，要求不接触时还需指定正间隙。间隙、重叠或体积处于数值精度附近的情形须工程复核。只核对声明的技术条件，不能替代装配试验。

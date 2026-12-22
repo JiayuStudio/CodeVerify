@@ -1,6 +1,19 @@
 # 从 Step 5 的一次工具调用到一份验收结果
 
-## 0.9.1 追加复核
+## 0.10.0 CAD 专项
+
+[CAD 检查器](codeverify-stepcode/cv_checks/cad.py)从已授权快照复制单个文件至临时目录。macOS 子进程限制网络、写入路径和用户目录读取，设有时间及输出上限。DWG 由独立安装的 dwg2dxf 转换。DXF 使用 ezdxf 展开图块，几何按双向端点、逐坐标公差和二分图一一匹配。STEP 使用 Open CASCADE 读取实体和计算交集。解析超时、转换失败和缺失依赖都不放行。
+
+### CAD 图块与实体
+
+对授权目录的 .dxf、.dwg、.step、.stp 逐件复核。读取 verify_capabilities 的 cad 字段。只从原始要求和获准原件提供 rules.cad，不从交付物反推。省略条件只测量，review 保留待核。ZIP 校验不含内部图纸。单件上限 16 MiB，规则序列化后最多 4096 字符。
+
+- DXF 示例为 `{"cad":{"blocks":{"VALVE":1,"PUMP":1},"entities":{"LINE":5,"CIRCLE":1},"no_text":true,"circles":[[25,0,5]],"tolerance_mm":0.01}}`。blocks 核对模型空间全部顶层插入名和次数，entities 核对展开后全部图元类型和次数。no_text 禁止可识别的文本和属性。以原件限定图元种类、数量和坐标排查残框，不能凭矩形形状断定它是边框。
+- 原图和结果图分别检查。在图块坐标系一致、已知单位且原图仅含受支持的干净线圆弧时，可从原件 details.geometry_reference 取条件，附原要求的 tolerance_mm 再查成品。坐标按展开后的世界坐标换算为毫米。lines 每项为 [x1,y1,x2,y2]，可交换首尾。circles 为 [cx,cy,r]。arcs 为 [cx,cy,r,起始角,终止角]，角度按逆时针度数比较。各类型全量一一配对，不能复用同一条线。图纸空间、未插入图块、OCR、符号语义和布局未覆盖。看到 truncated 或 pending 先核对未覆盖项。
+- DWG 经本机 LibreDWG 转为临时 DXF。转换丢失、代理对象和外部引用须另验，转换成功不保证保真。无冲突时仍为 review，缺少转换器时 unsupported。
+- STEP 示例为 `{"cad":{"solids":2,"no_interference":true,"min_clearance_mm":0.1}}`。检查实际实体有效性。size_mm 按 XYZ 包围盒且须带 tolerance_mm。volume_mm3 为各实体体积之和，须带 volume_tolerance_mm3，不扣除重叠。按要求检查 2 至 12 个实体的所有两两间隙和交集。无干涉允许面接触，要求不接触时还需指定正间隙。间隙、重叠或体积处于数值精度附近的情形须工程复核。只核对声明的技术条件，不能替代装配试验。
+
+## 追加复核
 
 Step Code 读取 step.plugin.json，Codex 读取 plugin.json 和 mcp.json。两端启动同一份 start.sh 与 portable.py。目录授权和单文件快照在所有规则之前。reviewer 由调用方自报，插件无法验证真实型号。reviewer_source 标明 self_reported 或 unspecified。未知时使用 unknown，仅附加证据。该字段不授予文件访问权限。冲突在同一份快照上重核，避免第一次和第二次读取不同文件。
 

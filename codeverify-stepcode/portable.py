@@ -29,6 +29,7 @@ import project_scope as access
 import billing_check
 import puzzle_check
 import enhance
+from cv_checks import cad
 from types import SimpleNamespace
 
 
@@ -530,11 +531,11 @@ class Sample:
 
 
 def capabilities():
-    return dict(version="0.9.1", edition="portable",
+    return dict(version="0.10.0", edition="portable",
                 reviewer_source="self_reported", max_rule_chars=MAX_RULE_CHARS,
                 reviewers=sorted(enhance.REVIEWERS), contracts=enhance.contracts.FIELDS,
                 indexed_review=enhance.indexed.SPEC, solid="二进制 STL 专项",
-                formats=sorted(EXTENSIONS | {".wav", ".wave", ".json", ".jsonl", ".ndjson", ".py", ".pyw", ".zip", ".docx", ".xlsx", ".pptx"}),
+                cad=cad.SPEC, formats=sorted(EXTENSIONS | cad.FORMATS | {".wav", ".wave", ".json", ".jsonl", ".ndjson", ".py", ".pyw", ".zip", ".docx", ".xlsx", ".pptx"}),
                 pillow=importlib.util.find_spec("PIL") is not None,
                 condition_fields=dict(photo=sorted(PHOTO_KEYS), model=sorted(MODEL_KEYS),
                                       **{name: sorted(fields) for name, fields in JSON_RULES.items()}),
@@ -722,6 +723,8 @@ def inspect(raw, rules, scope, reviewer=None, snapshot_cache=None):
             if snapshot_cache is not None:
                 snapshot_cache.append(sample)
         try:
+            if suffix in cad.FORMATS or "cad" in rules:
+                return cad.inspect(sample, rules)
             result = enhance.specialized(sample, rules, reviewer)
         except enhance.contracts.Mismatch as error:
             return problem("fail", str(error))
@@ -781,7 +784,7 @@ def run(paths, rules=None, scope=None, independent=None, reviewer=None, independ
         name = Path(raw).name if scope is None or item["status"] != "unsupported" else "未受理文件"
         items.append(dict(name=name, **item))
     state = next((k for k in ("fail", "unsupported", "review") if any(i["status"] == k for i in items)), "pass")
-    result = dict(version="0.9.1", items=items, rules=deepcopy(rules))
+    result = dict(version="0.10.0", items=items, rules=deepcopy(rules))
     if independent is not None:
         active = reviewer in enhance.ENHANCED
         result.update(reviewer=reviewer or "unknown", reviewer_source="self_reported" if reviewer else "unspecified", policy="enhanced" if active else "advisory",
@@ -804,7 +807,7 @@ def run(paths, rules=None, scope=None, independent=None, reviewer=None, independ
         summary = "综合：" + summary + " · " + enhance.indexed.describe(details)
         if details["object_status"] == "pass" and state != "pass":
             summary += " · 请核对原判或未决项，勿仅凭综合状态修改对象"
-    elif details.get("check") == "time_billing":
+    elif details.get("check") in ("time_billing", "cad"):
         summary += " · " + item["summary"]
     return dict(result, status=state, summary=summary)
 
@@ -888,7 +891,7 @@ def serve(root, anchor, current):
     @server.tool(annotations=hints)
     async def verify_check(paths: list[str], rules: dict | None = None, independent: str | None = None,
                            reviewer: str | None = None, independent_scope: str | None = None) -> dict[str, Any]:
-        """制作完成后、交付前，按用户原始要求只读验收已授权目录内的一份真实成品。直接传文件绝对路径或授权根内相对路径。图片用 width、height、aspect_ratio，模型用 unit、size_mm、tolerance_mm。推箱子关卡 JSON 自动逐关求解，或用 rules.kind=sokoban，可传 level_count。计费结果单 JSON 必须传 rules.kind=time_billing 以及原始 block_minutes、block_price、minimum_minutes、night_start、night_end、night_multiplier。可附 source_records 起止清单和 source_rates 六项原始费率。收到的规则原样返回，勿填秘密。普通 JSON 仅验格式。独立验收后传 independent，reviewer 由调用方声明，无法验证，未知填 unknown。Step 5 的装配及回放传 indexed_review。"""
+        """制作完成后、交付前，按用户原始要求只读验收已授权目录内的一份真实成品。直接传文件绝对路径或授权根内相对路径。DXF、DWG、STEP、STP 用 rules.cad，字段查 verify_capabilities 的 cad。无条件仅测量，DWG 需复核转换。图片用 width、height、aspect_ratio，模型用 unit、size_mm、tolerance_mm。推箱子关卡 JSON 自动逐关求解，或用 rules.kind=sokoban，可传 level_count。计费结果单 JSON 必须传 rules.kind=time_billing 以及原始 block_minutes、block_price、minimum_minutes、night_start、night_end、night_multiplier。可附 source_records 起止清单和 source_rates 六项原始费率。收到的规则原样返回，勿填秘密。普通 JSON 仅验格式。独立验收后传 independent，reviewer 由调用方声明，无法验证，未知填 unknown。Step 5 的装配及回放传 indexed_review。"""
         return authorized_run(paths, rules, root, anchor, current, independent=independent,
                               reviewer=reviewer, independent_scope=independent_scope)
 

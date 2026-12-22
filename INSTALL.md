@@ -4,7 +4,7 @@
 
 如果你已从研究所安装同一版本，请先看[已有安装](MARKETPLACE.md#已有安装)。
 
-1. **先解压外层套件。** 下载 [对应版本的 JIAYU-CodeVerify 套件](https://github.com/JiayuStudio/CodeVerify/releases)。GitHub 自动生成的 Source code 压缩包不含预先打包的内层 ZIP。若采用本地导入，保留里面的 codeverify-lab-0.9.1.zip 为压缩状态。
+1. **先解压外层套件。** 下载 [对应版本的 JIAYU-CodeVerify 套件](https://github.com/JiayuStudio/CodeVerify/releases)。GitHub 自动生成的 Source code 压缩包不含预先打包的内层 ZIP。若采用本地导入，保留里面的 codeverify-lab-0.10.0.zip 为压缩状态。
 2. **准备测试项目。** 在访达中打开解压后的目录，在名为 codeverify-stepcode 的文件夹上点右键，选择在文件夹位置打开新终端。在终端执行以下命令。它会创建一个新的测试目录，目录已存在时会停下，避免覆盖原文件。
 
 ~~~sh
@@ -49,3 +49,7 @@ python3 -IB prepare.py --revoke
 ~~~
 
 准备脚本最后会提示运行 pack.py。套件已含打包好的插件，常规安装可以跳过这一步。自行修改源码、重新打包或查看自动测试时，请读 [开发说明](codeverify-stepcode/README.md)。
+
+## 启用 CAD
+
+在套件内的 codeverify-stepcode 目录运行 `python3 -IB prepare.py --cad`。已准备过的环境会保留目录授权。首次准备可与 `--project` 一起使用。建议使用 macOS 上的 Python 3.13。此步骤需要下载 ezdxf 和 cadquery-ocp 等二进制依赖。DWG 还需本机独立命令行工具，可通过 Homebrew 安装 `brew install libredwg`。安装后开启新会话，分别用有已知尺寸的文件试测。缺少相应依赖时不会给出通过结论。

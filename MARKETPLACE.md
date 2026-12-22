@@ -19,13 +19,13 @@
 /plugin list
 ~~~
 
-确认显示 **JIAYU CodeVerify · 验收实验室**，版本与所选来源一致（本套件为 **0.9.1**）。重启 Step Code，在已授权的文件夹打开新会话。用 `/mcp` 查看连接，再按[验证步骤](INSTALL.md)检查实际调用。
+确认显示 **JIAYU CodeVerify · 验收实验室**，版本与所选来源一致（本套件为 **0.10.0**）。重启 Step Code，在已授权的文件夹打开新会话。用 `/mcp` 查看连接，再按[验证步骤](INSTALL.md)检查实际调用。
 
 要刷新来源，执行 `/plugin marketplace update CodeVerify`。随后用 `/plugin list` 核对已安装版本。更新来源索引和更新本机插件是两个步骤。
 
 ## 从 ZIP 安装
 
-[下载完整套件](https://github.com/JiayuStudio/CodeVerify/releases)，解压外层。准备好环境后，在插件管理页只导入内层 `codeverify-lab-0.9.1.zip`。重启并核对授权。GitHub 自动生成的源码归档不包含这个内层 ZIP。
+[下载完整套件](https://github.com/JiayuStudio/CodeVerify/releases)，解压外层。准备好环境后，在插件管理页只导入内层 `codeverify-lab-0.10.0.zip`。重启并核对授权。GitHub 自动生成的源码归档不包含这个内层 ZIP。
 
 下图记录 0.5.1-rc.4 时的分发方式。当前版本与命令以上文为准。
 

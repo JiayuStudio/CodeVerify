@@ -14,6 +14,9 @@ import pack
 
 DOCS = (
     ".agents/plugins/marketplace.json", "benchmarks/cases.json", "benchmarks/results.json",
+    "benchmarks/cad/README.md", "benchmarks/cad/decisions.csv", "benchmarks/cad/cases.json",
+    "benchmarks/cad/measurements.json", "benchmarks/cad/replay.py",
+    "benchmarks/cad/sessions.json", "benchmarks/cad/summary.json",
     "benchmarks/decisions.csv", "benchmarks/README.md", "benchmarks/replay.py",
     "README.md", "ARCHITECTURE.md", "INSTALL.md", "MARKETPLACE.md", "RELEASING.md",
     "TESTS.md", "LICENSE", "sessions.csv", ".step-plugin/marketplace.json",
@@ -25,7 +28,7 @@ DEVELOPMENT = (
     "plugin.json", "mcp.json", "test_enhance.py", "test_review.py",
     ".gitignore", "PRINCIPLES.md", "README.md", "experiment.py", "pack.py",
     "prepare.py", "requirements.txt", "test_billing.py", "test_lab.py",
-    "test_project.py", "test_puzzle.py", "test_special.py",
+    "requirements-cad.txt", "test_cad.py", "test_project.py", "test_puzzle.py", "test_special.py",
 )
 
 

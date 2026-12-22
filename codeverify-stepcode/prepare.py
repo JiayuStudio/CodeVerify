@@ -14,7 +14,7 @@ LAB = Path.home() / "CodeVerify-Lab"
 MARKER = "codeverify-lab-0.5.0"
 
 
-def setup(project, revoke):
+def setup(project, revoke, cad=False):
     if sys.version_info < (3, 11) or os.name != "posix":
         sys.exit("插件示例需要 macOS 或兼容的 POSIX 环境和 Python 3.11 以上。")
     os.umask(0o077)
@@ -28,7 +28,8 @@ def setup(project, revoke):
     py = venv / "bin/python"
     inbox = LAB / "inbox"
     marker = LAB / ".edition"
-    if LAB.is_symlink() or LAB.exists():
+    existing = LAB.exists()
+    if LAB.is_symlink() or existing:
         if (LAB.is_symlink() or not LAB.is_dir() or marker.is_symlink() or not marker.is_file()
                 or marker.stat().st_nlink != 1 or marker.stat().st_size != len(MARKER)
                 or marker.read_text() != MARKER or venv.is_symlink() or inbox.is_symlink()
@@ -56,6 +57,15 @@ def setup(project, revoke):
                 LAB.rmdir()
             raise
     inbox.mkdir(mode=0o700, exist_ok=True)
+    if cad:
+        installer = (["uv", "pip", "install", "--python", str(py)] if shutil.which("uv")
+                     else [str(py), "-IB", "-m", "pip", "install"])
+        subprocess.run(installer + ["--only-binary", ":all:", "-r", str(ROOT/"requirements-cad.txt")],check=True)
+        subprocess.run([str(py), "-IB", "-c", "import ezdxf; from OCP.STEPControl import STEPControl_Reader"],check=True)
+        print("DXF 与 STEP 依赖已验证。DWG 另需 LibreDWG。")
+        if existing and project is None:
+            print("保留原有目录授权。")
+            return
     access.authorize(project)
     print("仅授权只读检查目录", project or inbox)
     print("运行 python3 -IB pack.py，在 Step Code 导入插件并开新会话。")
@@ -66,8 +76,11 @@ if __name__ == "__main__":
     choice = cli.add_mutually_exclusive_group()
     choice.add_argument("--project", type=Path, help="已存在的独立项目绝对路径")
     choice.add_argument("--revoke", action="store_true", help="撤销项目授权，恢复 inbox")
+    cli.add_argument("--cad",action="store_true",help="安装并验证可选 CAD 解析依赖")
     args = cli.parse_args()
+    if args.revoke and args.cad:
+        cli.error("撤销与安装请分别操作")
     try:
-        setup(args.project, args.revoke)
-    except (OSError, ValueError) as exc:
+        setup(args.project, args.revoke, args.cad)
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         sys.exit("未更改授权，请检查目录、权限和环境。" + (str(exc) if isinstance(exc, ValueError) else ""))

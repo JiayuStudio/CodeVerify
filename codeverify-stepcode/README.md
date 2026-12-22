@@ -1,4 +1,4 @@
-# JIAYU CodeVerify · Step Code / Codex 0.9.1
+# JIAYU CodeVerify · Step Code / Codex 0.10.0
 
 准备时指定一个独立的项目文件夹。之后在 Step Code 里照常描述要交付的文件。助手如果识别并采用了验收技能，就能在保存后直接读回成品，核对最初的要求。检查期间不需要复制文件、运行周转脚本或让用户另输检查指令。
 
@@ -21,7 +21,7 @@ python3 -IB pack.py
 
 首次准备会在个人主目录创建 CodeVerify-Lab，以及单独的 Python 环境。下载公开依赖可能需要网络。可复用 0.5.0 或 0.5.1-rc.3 已准备的环境。如目录授权已在上一候选版完成且无需变更，可直接打包并更新插件。准备程序不会创建演示文件或删除收件目录中已有的资料。
 
-将生成的 `codeverify-lab-0.9.1.zip` 导入支持本地插件的 Step Code，核对只有一个同名插件实例，再开新会话。插件包包含清单、技能、启动脚本、检查程序、目录授权模块和专项检查模块。授权记录及本地密钥都不进入插件包。
+将生成的 `codeverify-lab-0.10.0.zip` 导入支持本地插件的 Step Code，核对只有一个同名插件实例，再开新会话。插件包包含清单、技能、启动脚本、检查程序、目录授权模块和专项检查模块。授权记录及本地密钥都不进入插件包。
 
 **改用其他项目**时，重新运行带 `--project` 的准备命令。一次只允许一个目录。变更后重开会话。不要让助手在制作过程中更改授权。
 
@@ -46,10 +46,14 @@ python3 -IB prepare.py --revoke
 
 ## 离线复核
 
-在已准备依赖的源码目录运行全部测试。当前 44 项，含授权撤销、真实 MCP 通信、原始费率与逐笔清单核对、逐项复审和 .pyw。缺少依赖时可能跳过通信测试，发布检查要求零跳过。
+在已准备依赖的源码目录运行全部测试。启用 CAD 依赖后共 54 项，含授权撤销、真实 MCP 通信、原始费率与逐笔清单核对、逐项复审和 .pyw。缺少依赖时可能跳过通信测试，发布检查要求零跳过。
 
 ~~~sh
 "$HOME/CodeVerify-Lab/.venv/bin/python" -B -m unittest discover -v
 ~~~
 
 [阅读设计和边界](PRINCIPLES.md) · [验收规则](skills/codeverify-lab/SKILL.md) · [目录授权](project_scope.py) · [复核测试](test_project.py)
+
+## 启用 CAD
+
+在套件内的 codeverify-stepcode 目录运行 `python3 -IB prepare.py --cad`。已准备过的环境会保留目录授权。首次准备可与 `--project` 一起使用。建议使用 macOS 上的 Python 3.13。此步骤需要下载 ezdxf 和 cadquery-ocp 等二进制依赖。DWG 还需本机独立命令行工具，可通过 Homebrew 安装 `brew install libredwg`。安装后开启新会话，分别用有已知尺寸的文件试测。缺少相应依赖时不会给出通过结论。
