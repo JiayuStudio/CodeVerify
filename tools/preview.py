@@ -10,6 +10,10 @@ import build_release as kit
 
 target = kit.ROOT / "downloads"
 
+# This immutable kit predates the expanded GitHub homepage. Only its top-level
+# README may differ. All other members still have to match the source build.
+PUBLISHED_KIT = "e522c5a89984d34cce438a60179dfcbb59ae76ba24e1ac0ce888f31388f5b909"
+
 
 def files():
     name, data = kit.build()
@@ -39,6 +43,8 @@ def compare_zip(actual, expected):
                 assert a.read(n) == b.read(n).replace(
                     hashlib.sha256(b.read(skill)).hexdigest().encode(),
                     hashlib.sha256(a.read(skill)).hexdigest().encode())
+            elif n == "README.md" and a.read(n) != b.read(n):
+                assert hashlib.sha256(actual).hexdigest() == PUBLISHED_KIT
             elif n != "SHA256.txt":
                 assert a.read(n) == b.read(n), n
 
@@ -65,7 +71,13 @@ def main():
         for n in names:
             if n != kit_name:
                 assert z.read(n) == (target/n).read_bytes()
-    assert kit_name in (kit.ROOT/"README.md").read_text(encoding="utf-8")
+    homepage = (kit.ROOT/"README.md").read_text(encoding="utf-8")
+    for name in assets:
+        assert "/downloads/" + name in homepage, name
+    for section in ("最近更新", "实测结果", "Mac", "Windows", "Step Studio", "Amoo", "首次验收"):
+        assert f"# {section}\n" in homepage, section
+    for guide in kit.GUIDES:
+        assert f"]({guide})" in homepage, guide
     print("Preview downloads match source and suite")
 
 

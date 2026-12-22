@@ -1,72 +1,143 @@
 # JIAYU CodeVerify
 
-JIAYU CodeVerify 是面向 **Step Code、Codex、Step Studio 和手机 Amoo** 的文件验收工具，用来检查 AI 交付的代码、CAD 图纸、三维模型和游戏数据是否符合原始要求。
+JIAYU CodeVerify 是一款 **AI 交付验收插件**。它按你的原始要求读取代码、CAD 图纸、三维模型和游戏数据，把实测值与目标值逐项对照，列出偏差和待复核项。
 
-桌面端通过 MCP 只读检查授权项目，Step Studio 和 Amoo 通过 Python 脚本逐件核对获准附件。各端共用检查核心，返回实测值、与要求的偏差和待复核项。移动端以所在工作区实际具备的依赖为准。
+在 [Step 5 的 72 道 CAD 验收题](#实测结果)中，正确率从 **87.50% 提至 98.61%**，误放行从 **5 次降至 0 次**。
 
-## Step 5 实测提升
+**Mac（macOS）和 Windows** 可在 Step Code、Codex 中只读检查授权项目。**Step Studio 和手机 Amoo** 可在各自的工作区检查你指定的附件。
 
-| 验收任务 | 独立首判正确率 | 加入实测值后复审 | 正确率净增 | 总 token 变化 |
+[下载四端预览套件 v0.11.0-beta.2](https://github.com/JiayuStudio/CodeVerify/raw/refs/heads/main/downloads/JIAYU-CodeVerify-0.11.0-beta.2.zip) · [SHA-256 校验值](https://github.com/JiayuStudio/CodeVerify/blob/main/downloads/SHA256.txt) · [Mac 正式版 v0.10.0](https://github.com/JiayuStudio/CodeVerify/releases/tag/v0.10.0)
+
+[最近更新](#最近更新) · [实测结果](#实测结果) · [支持范围](#支持范围) · [Mac](#mac) · [Windows](#windows) · [Step Studio](#step-studio) · [Amoo](#amoo) · [首次验收](#首次验收)
+
+## 最近更新
+
+**v0.11.0-beta.2 · 四端预览版**
+
+- **Mac** 上的 Step Code 和 Codex 共用项目授权。两端已在隔离环境试装，实测能发现游戏回放漏记的碰撞，并拒绝读取项目外的文件。
+- **Windows x64** 新增本机安装、目录权限检查和中文路径支持。DXF、STEP 已通过正反例测试。
+- **Step Studio 与 Amoo** 新增共用的单文件脚本、附件校验和依赖自检。Step Studio 已验证私有预览，Amoo 已验证跨会话调用。
+
+**[v0.10.0 · 最新正式版](https://github.com/JiayuStudio/CodeVerify/releases/tag/v0.10.0)** 新增 DXF、DWG 图块坐标与 STEP 实体、体积、间隙验收，附 72 道 CAD 题的逐题结果与复算脚本。
+
+## 实测结果
+
+### Step 5 桌面端
+
+| 验收任务 | 独立首判 | 带实测值复审 | 正确率净增 | 总 token 变化 |
 |---|---:|---:|---:|---:|
-| [CAD 图块与实体 · 72 题](benchmarks/cad/README.md) | 87.50%（63/72） | **98.61%（71/72）** | **+11.11 个百分点** | +63.83% |
-| [三维装配与游戏碰撞回放 · 96 题](benchmarks/README.md) | 64.58%（62/96） | **100%（96/96）** | **+35.42 个百分点** | +20.19% |
+| [CAD 图块与实体 · 72 题](benchmarks/cad/README.md) | 87.50%（63/72） | 98.61%（71/72） | **+11.11 个百分点** | +63.83% |
+| [三维装配与游戏碰撞 · 96 题](benchmarks/README.md) | 64.58%（62/96） | 100%（96/96） | **+35.42 个百分点** | +20.19% |
 
-**CAD 测试中，误放行从 5 次降至 0 次，误拒从 4 次降至 1 次。** 改对的 8 题中，4 题涉及 DXF 图块坐标，3 题涉及 DWG 图块坐标，1 题涉及 STEP 实体体积。
+CAD 测试中，**误放行从 5 次降至 0 次，误拒从 4 次降至 1 次**。如果都复审一次，无插件答对 60 题，带实测值答对 71 题，正确率相差 **15.28 个百分点**，两轮合计用量从 59,808 降至 58,190 token，减少 2.71%。
 
-同样复审一次，不加插件时答对 60/72（83.33%），加入实测值后多答对 11 题，正确率高 **15.28 个百分点**。两轮合计用量从 59,808 降至 58,190 token，减少 2.71%。
-
-两组测试均使用合成题，由测试脚本调用插件并把测量值交给 Step 5。表中增幅均相对首判计算。早期 96 题按答案内容计分，未设无插件复审组。结果仅适用于对应测试，未衡量模型自主调用插件的频率。
+表中变化均相对独立首判计算。两组均为合成题，测试脚本把测量值交给 Step 5。96 题按答案内容计分，未设无插件复审组。
 
 [CAD 逐题结果](benchmarks/cad/decisions.csv) · [测量记录](benchmarks/cad/measurements.json) · [原始答卷与用量](benchmarks/cad/sessions.json) · [离线计分脚本](benchmarks/cad/replay.py)
 
-## 手机端实测 · 三维装配与游戏碰撞回放
+### 手机端
 
-| 入口 | 独立首判 | 无插件复审 | 调用 CodeVerify 后 | 相对首判 | 相对普通复审 |
-|---|---:|---:|---:|---:|---:|
-| Amoo | 22/24（91.67%） | 22/24（91.67%） | 24/24（100%） | +8.33 个百分点 | +8.33 个百分点 |
-| Step Studio 插件构建器 | 24/24（100%） | 24/24（100%） | 24/24（100%） | 0 个百分点 | 0 个百分点 |
+| 入口 | 独立首判 | 无插件复审 | 调用 CodeVerify 后 | 正确率净增 |
+|---|---:|---:|---:|---:|
+| Amoo | 22/24（91.67%） | 22/24 | 24/24（100%） | **+8.33 个百分点** |
+| Step Studio 插件构建器 | 24/24 | 24/24 | 24/24 | 0 个百分点 |
+| Step Studio 私有预览 | 24/24 | 24/24 | 24/24 | 0 个百分点 |
 
-两端使用同一组 24 道合成题，按首判、无插件复审、指定调用插件的顺序测试。样本取自上面的 96 题，不重复合计。客户端未提供可核实的 token 统计。结果只代表这轮答卷。[逐题答卷、测试条件与复算方法](benchmarks/clients/README.md)
+Amoo 纠正了两处装配误判，一对分离的四面体被误拒，一对相交的四面体被放行。Step Studio 两个入口首判均为满分，复审没有增减。
 
-## 客户端与模型适配
+三个入口各测一次，使用上面 96 题中的 12 道装配题和 12 道回放题。三轮在同一对话内依次进行，最后明确要求调用脚本。结果只适用于这批题，未测自动调用率，手机端没有可核实的 token 数据。[测试方法和首批答卷](benchmarks/clients/README.md) · [私有预览逐题记录](https://github.com/JiayuStudio/CodeVerify/blob/main/benchmarks/clients/studio-preview.json)
 
-| 客户端 | 安装方式 |
+## 支持范围
+
+| 文件或任务 | 可以核对什么 |
 |---|---|
-| [Step Code](docs/clients/step-code.md) | macOS 导入内层 ZIP，Windows 导入本机生成的 ZIP |
-| [Codex](docs/clients/codex.md) | macOS 或 Windows 添加本地插件源 |
-| [Step Studio](docs/clients/step-studio.md) | 手机插件构建器附加 .py.txt，私有预览名为 JyVerify |
-| [手机 Amoo](docs/clients/amoo.md) | 发送 Python 文本附件，已验证脚本调用及跨会话复用 |
-
-[四端接入与验证](docs/clients/README.md) · [Windows 环境](WINDOWS.md) · [构建多端套件](RELEASING.md)
-
-| 模型 | 验收方式 |
-|---|---|
-| Step 5 | 首判与实测冲突时自动复验一次，支持按编号逐项复核装配和碰撞回放 |
-| GPT-6.2 Sol、GPT-6.1 Terra、GPT-6 Luna | 首判与实测的通过、失败结论冲突时自动复验一次 |
-| GPT-6.3 Astra、型号未知 | 提供补充测量数据和差异记录 |
-
-型号由调用方声明，插件无法核实实际型号。桌面 Step 5 数据与移动端测试分开统计。
-
-## 可验收的文件与项目
-
-| 类型 | 检查内容 |
-|---|---|
-| DXF、DWG | 图块变换后的坐标、图元数量、文字残留、直线与圆弧几何。DWG 经 LibreDWG 转换，转换保真度需人工复核 |
+| DXF、DWG | 图块变换后的坐标、图元数量、文字残留、直线和圆弧几何 |
 | STEP、STP | 实体有效性、外形尺寸、体积、装配间隙和干涉 |
-| STL、OBJ | 网格尺寸及几何检查，二进制 STL 可进一步检查封闭性 |
-| Python、JSON | 函数签名、数据结构与指定值 |
-| 游戏数据 | 推箱子关卡可解性、碰撞回放中的事件顺序和时间 |
-| 图片、PCM WAV、XLSX、PPTX | 图像尺寸和比例、音频采样参数与帧数、文档包结构 |
+| STL、OBJ | 网格尺寸和几何，二进制 STL 还可检查封闭性 |
+| Python、JSON | 函数签名、数据结构和指定值 |
+| 游戏数据 | 推箱子关卡可解性、碰撞回放的事件顺序和时间 |
+| 图片、PCM WAV、XLSX、PPTX | 图像尺寸与比例、音频采样参数与帧数、文档包结构 |
 
-插件按传入的条件检查。图形外观、交互体验和未指定的工程公差仍需单独验收。
+**模型适配**　Step 5、GPT-6.2 Sol、GPT-6.1 Terra 和 GPT-6 Luna 在首判与实测的通过、失败结论冲突时自动复验一次。Step 5 另支持按编号核对装配和碰撞回放。GPT-6.3 Astra 和未知型号可获取补充测量数据与差异记录。型号由调用方声明。
 
-## 安装与更新
+**验收边界**　工具只能核对收到的条件。请明确单位、公差和文件范围。外观、交互体感、装配试装等仍需单独确认。
 
-[下载四端预览套件 0.11.0-beta.2](https://github.com/JiayuStudio/CodeVerify/raw/refs/heads/main/downloads/JIAYU-CodeVerify-0.11.0-beta.2.zip) · [校验值](https://github.com/JiayuStudio/CodeVerify/blob/main/downloads/SHA256.txt)
+## 快速接入
 
-从源码运行 `python3 -IB tools/build_release.py`，解压 dist 内的完整套件，按[分端接入教程](docs/clients/README.md)操作。手机和 Studio 使用平台执行工作区，只发送获准交给平台的文件。
+桌面端先解压页面顶部的四端预览套件，在含 `codeverify-stepcode` 的根目录打开终端。以下命令新建并授权一个专用测试目录。如果目录已存在，请在命令里改用一个未占用的目录名。首次安装需要下载依赖，完成后保留解压目录。
 
-[已发布版本](https://github.com/JiayuStudio/CodeVerify/releases) · [验收规则](codeverify-stepcode/skills/codeverify-lab/SKILL.md) · [实现原理](ARCHITECTURE.md) · [反馈问题](https://github.com/JiayuStudio/CodeVerify/issues)
+### Mac
+
+适用 macOS、Python 3.11+。使用 CAD 建议选择 Python 3.13。
+
+~~~sh
+mkdir -m 700 "$HOME/Documents/CodeVerify-Demo" &&
+python3 -IB codeverify-stepcode/prepare.py --project "$HOME/Documents/CodeVerify-Demo"
+~~~
+
+- **Step Code**　在插件页导入套件内的 `codeverify-lab-0.11.0-beta.2.zip`，保留内层 ZIP 的压缩状态。
+- **Codex CLI**　在同一终端执行以下两行。
+
+~~~sh
+codex plugin marketplace add "$PWD"
+codex plugin add codeverify-lab@jiayu-studio
+~~~
+
+启用 DXF 和 STEP 可再运行 `python3 -IB codeverify-stepcode/prepare.py --cad`。DWG 另需 LibreDWG，转换后请人工核对图形保真度。[Mac 安装详解](INSTALL.md)
+
+### Windows
+
+预览版适用 Windows x64、Python 3.13 x64 和本机 NTFS 磁盘。在套件根目录打开 PowerShell，执行下方命令。
+
+~~~powershell
+$project = Join-Path $HOME 'CodeVerify-Projects\Demo'
+New-Item -ItemType Directory -Path $project -ErrorAction Stop
+py -3.13 -IB .\codeverify-stepcode\prepare.py --project "$project"
+~~~
+
+- **Step Code**　在插件页导入本机生成的 `%USERPROFILE%\CodeVerify-Lab\windows\codeverify-lab-windows.zip`。配置含本机路径，请勿转发。
+- **Codex CLI**　在同一窗口执行以下两行。
+
+~~~powershell
+codex plugin marketplace add "$HOME\CodeVerify-Lab\windows"
+codex plugin add codeverify-lab@jiayu-studio
+~~~
+
+启用 DXF 和 STEP 可再运行 `py -3.13 -IB .\codeverify-stepcode\prepare.py --cad`。Windows 暂不支持 DWG 转换。已在 Windows Server 2025 验证安装、权限和两端 MCP 通信，桌面界面未实测。[Windows 安装详解](WINDOWS.md)
+
+### Step Studio
+
+1. 下载[共用脚本 .py.txt](https://github.com/JiayuStudio/CodeVerify/raw/refs/heads/main/downloads/CodeVerify-Amoo-0.11.0-beta.2.py.txt)和[Step Studio 接入指令](https://github.com/JiayuStudio/CodeVerify/raw/refs/heads/main/downloads/Step-Studio-接入.txt)。
+2. 手机端切换到「插件构建器」，点「＋ → 文件」附加脚本，粘贴指令中的手机段落，创建私有插件。实测版本 1.0.4 不接收 ZIP。
+3. 项目名可用 **JyCodeVerify**，插件显示名用 **JyVerify**。在「预览」中核对脚本哈希、自检和实际执行记录，无需上架。[Step Studio 详细教程](docs/clients/step-studio.md)
+
+### Amoo
+
+1. 下载[共用脚本 .py.txt](https://github.com/JiayuStudio/CodeVerify/raw/refs/heads/main/downloads/CodeVerify-Amoo-0.11.0-beta.2.py.txt)和[Amoo 接入指令](https://github.com/JiayuStudio/CodeVerify/raw/refs/heads/main/downloads/Amoo-接入.txt)。
+2. 在新对话点「＋ → 文件」，把脚本和首次安装指令一起发送。核对字节数、SHA-256 和自检结果。
+3. 另开对话发送「新会话」指令，要求调用已保存的脚本。[Amoo 详细教程](docs/clients/amoo.md)
+
+手机两端需要可执行命令的 Python 3.11+ 工作区。附件可能由云端处理，只发送获准文件。实测工作区缺少 CAD 依赖，图纸和实体建议在桌面端验收。
+
+## 首次验收
+
+桌面端在已授权项目中新开会话，用 `/mcp` 查看连接，让助手调用 `verify_capabilities`，确认 `approved_scope=project`。手机端先核对脚本的 `--self-test` 和 `--capabilities`。
+
+在已授权的空白测试目录创建 `sample.json`，内容为 `{"count":37}`。手机端把文件与下列要求一起发送。
+
+> 用 CodeVerify 检查 sample.json，文件保持不变。先按 count 等于 37 验收，再按 38 验收。两次都用 json_exact，列出实际收到的条件、实测值和状态。
+
+预期先 `pass` 后 `fail`。桌面看 `verify_check` 记录，手机看脚本退出码 0 和 1。`review` 表示还需复核，`unsupported` 表示本次未覆盖。
+
+调用 CAD 验收时，请明确尺寸和公差。
+
+> 验收支架 STEP 文件。外形尺寸应为 80 × 40 × 12 mm，公差 ±0.05 mm。先保留独立判断，再用 CodeVerify 实测，逐轴列出偏差，标明未检查的项目。
+
+## 更新与停用
+
+更新前保留旧包。桌面端重新准备环境、切换插件来源并重开会话，手机端重新核对新版脚本哈希。更换项目时重新指定 `--project`。撤销桌面授权时把准备命令里的 `--project` 和路径换成 `--revoke`，然后重开会话。彻底停用时移除插件或停止引用脚本。
+
+[四端教程](docs/clients/README.md) · [Step Code](docs/clients/step-code.md) · [Codex](docs/clients/codex.md) · [验收规则](codeverify-stepcode/skills/codeverify-lab/SKILL.md) · [实现原理](ARCHITECTURE.md) · [实测记录](TESTS.md) · [从源码构建](RELEASING.md) · [版本历史](https://github.com/JiayuStudio/CodeVerify/releases) · [反馈问题](https://github.com/JiayuStudio/CodeVerify/issues)
 
 ## 来源与许可
 
