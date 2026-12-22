@@ -1,94 +1,64 @@
 # JIAYU CodeVerify
 
-**Step Code 与 Codex 的本地验收插件** · [MIT 开源](LICENSE) · macOS · Python 3.11+ · v0.10.0
+JIAYU CodeVerify 是为 **Step Code 和 Codex** 开发的本地验收插件，用来检查 AI 交付的代码、CAD 图纸、三维模型和游戏数据是否符合原始要求。
 
-JIAYU CodeVerify 在模型独立验收后，按给定条件读取授权目录内的实际文件。它能量出图块的端点偏差、检查装配干涉，也能复算账单。模型拿到测量值后再判断是否修改。
+模型通过 MCP 提交文件路径和验收条件，插件在授权目录内只读检查成品，返回实测值、与要求的偏差和待复核项。模型可以据此定位错误，修改后再用同一组条件复测。
 
-[下载双端安装套件](https://github.com/JiayuStudio/CodeVerify/releases) · [安装和授权](INSTALL.md) · [Step Code 插件源](MARKETPLACE.md)
+## Step 5 实测提升
 
-## CAD 图纸与装配验收
+| 验收任务 | 独立首判正确率 | 加入实测值后复审 | 正确率净增 | 总 token 变化 |
+|---|---:|---:|---:|---:|
+| [CAD 图块与实体 · 72 题](benchmarks/cad/README.md) | 87.50%（63/72） | **98.61%（71/72）** | **+11.11 个百分点** | +63.83% |
+| [三维装配与游戏碰撞回放 · 96 题](benchmarks/README.md) | 64.58%（62/96） | **100%（96/96）** | **+35.42 个百分点** | +20.19% |
 
-DXF 可按原图核对图块、残留文字、图元数量及直线、圆和圆弧。DWG 经 LibreDWG 转换，保留人工复核。STEP / STP 可测实体拓扑、包围盒、体积、装配间隙和干涉。先按[安装说明](INSTALL.md)启用 CAD 依赖，再按[示例](codeverify-stepcode/skills/codeverify-lab/SKILL.md#cad-图块与实体)指定条件。未给要求时只测量。
+**CAD 测试中，误放行从 5 次降至 0 次，误拒从 4 次降至 1 次。** 改对的 8 题中，4 题涉及 DXF 图块坐标，3 题涉及 DWG 图块坐标，1 题涉及 STEP 实体体积。
 
-### Step 5 复核 72 份合成 CAD 文件
+同样复审一次，不加插件时答对 60/72（83.33%），加入实测值后多答对 11 题，正确率高 **15.28 个百分点**。两轮合计用量从 59,808 降至 58,190 token，减少 2.71%。
 
-| 判断方式 | 答对 | 正确率 | 误放行 | 误拒 | 总 token |
-|---|---:|---:|---:|---:|---:|
-| 独立首判 | 63/72 | 87.50% | 5 | 4 | 35,518 |
-| 首判后无插件复审 | 60/72 | 83.33% | 3 | 9 | 59,808 |
-| 首判后带实测值复审 | 71/72 | 98.61% | 0 | 1 | 58,190 |
+两组测试均使用合成题，由测试脚本调用插件并把测量值交给 Step 5。表中增幅均相对首判计算。早期 96 题按答案内容计分，未设无插件复审组。结果仅适用于对应测试，未衡量模型自主调用插件的频率。
 
-**带实测值复审比首判提高 11.11 个百分点，比无插件复审提高 15.28 个百分点。** 相对首判多用 63.83% token。测试程序调用插件并提供测量值，模型自行作答。结果限于这轮合成题，未测试模型自主调用率。
+[CAD 逐题结果](benchmarks/cad/decisions.csv) · [测量记录](benchmarks/cad/measurements.json) · [原始答卷与用量](benchmarks/cad/sessions.json) · [离线计分脚本](benchmarks/cad/replay.py)
 
-[分项结果与方法](benchmarks/cad/README.md) · [逐题 CSV](benchmarks/cad/decisions.csv) · [18 份答卷与用量](benchmarks/cad/sessions.json) · [离线计分](benchmarks/cad/replay.py)
+## 客户端与模型适配
 
-## 账单算对了，就一定收齐了吗？
+| 客户端 | 安装方式 |
+|---|---|
+| Step Code | 导入套件内的 `codeverify-lab-0.10.0.zip`，或添加[社区插件源](MARKETPLACE.md) |
+| Codex | 添加套件根目录为本地插件源，安装 `codeverify-lab@jiayu-studio` |
 
-假设合同约定每半小时 80 元，助手误传了 40 元。按 40 元生成的账单可以通过算术检查。现在可用独立提供的 `source_rates` 对照六项计费参数，再用 `source_records` 对照每个起止时间出现的次数。检查器会回显收到的 `rules`，分别标明两项核对结果。没有原件时，金额复算通过也不能证明费率正确或订单齐全。
+| 模型 | 验收方式 |
+|---|---|
+| Step 5 | 首判与实测冲突时自动复验一次，支持按编号逐项复核装配和碰撞回放 |
+| GPT-6.2 Sol、GPT-6.1 Terra、GPT-6 Luna | 首判与实测的通过、失败结论冲突时自动复验一次 |
+| GPT-6.3 Astra、型号未知 | 提供补充测量数据和差异记录 |
 
-在套件根目录复测[六笔订单](sessions.csv)和[计费条件](examples/billing-rules.json)。
+型号由调用方声明，插件无法核实实际型号。前述正确率数据仅来自 Step 5。
 
-~~~sh
-python3 -IB codeverify-stepcode/portable.py check examples/after.json --rules "$(cat examples/billing-rules.json)" --json
-~~~
+## 可验收的文件与项目
 
-## 新版能复核哪些问题？
+| 类型 | 检查内容 |
+|---|---|
+| DXF、DWG | 图块变换后的坐标、图元数量、文字残留、直线与圆弧几何。DWG 经 LibreDWG 转换，转换保真度需人工复核 |
+| STEP、STP | 实体有效性、外形尺寸、体积、装配间隙和干涉 |
+| STL、OBJ | 网格尺寸及几何检查，二进制 STL 可进一步检查封闭性 |
+| Python、JSON | 函数签名、数据结构与指定值 |
+| 游戏数据 | 推箱子关卡可解性、碰撞回放中的事件顺序和时间 |
+| 图片、PCM WAV、XLSX、PPTX | 图像尺寸和比例、音频采样参数与帧数、文档包结构 |
 
-| 交付要求 | 实际测量 | 如何处理 |
-| --- | --- | --- |
-| 两个四面体必须分开 | 一个顶点恰好接触另一个面 | 核对投影间隙和边与实体的接触 |
-| 小球回放要逐次记录撞墙 | 2.125 秒撞到左墙，回放漏了这次 | 返回第一个不一致的事件和时间 |
-| 按约定接口交付 | 函数签名、JSON 类型或 PCM 帧数发生变化 | 指定原条件后逐项核对 |
+插件按传入的条件检查。图形外观、交互体验和未指定的工程公差仍需单独验收。
 
-逐项复核分开报告对象是否合格（`object_status`）、逐项原判是否正确（`original_accuracy`）和逐项复审是否正确（`final_accuracy`）。综合状态仍会保留独立审核的失败项。
+## 安装 v0.10.0
 
-审核型号由调用方声明，插件无法认证。Step 5 支持按固定编号交叉检查装配与碰撞。Sol、Terra、Luna 也支持冲突复验。Astra 和身份未确认的审核者保留原判，只附加证据。[查看输入格式与限制](codeverify-stepcode/skills/codeverify-lab/SKILL.md)。
+**运行环境**　macOS、Python 3.11 及以上。CAD 功能需额外安装依赖，推荐 Python 3.13。
 
-### 早期测试 · 96 道装配与碰撞回放题
+1. [下载双端安装套件](https://github.com/JiayuStudio/CodeVerify/releases/download/v0.10.0/JIAYU-CodeVerify-0.10.0.zip)，解压外层 ZIP。
+2. 按[安装与授权指南](INSTALL.md)选择项目目录，使用图纸或实体检查时先[启用 CAD](INSTALL.md#启用-cad)。
+3. 在客户端安装插件，重开会话，通过 `/mcp` 确认连接。可在工具记录中查看 `verify_check` 实际检查的文件与结果。
 
-按答案内容统计，独立判断答对 62 道（64.58%），读取测量并复审后答对 96 道（100%），**净增 35.42 个百分点**。总 token 增加 20.19%。预设的严格编号与按内容统计有差异。只涉及两个合成题型，包含额外一次复审，不代表日常项目普遍收益。
-
-[查看逐题数据、计分差异与复现办法](benchmarks/README.md) · [早期原理视频](https://github.com/JiayuStudio/CodeVerify/releases/download/v0.5.1-rc.4/Step5-CodeVerify-zh-CN.mp4)
-
-## 一份能打开的账单，为什么少了 680 元？
-
-在一次 Step 5 实测里，助手中途把每半小时 80 元写成了 40 元。生成的账单能打开，数字也能相加。把同一份文件交给 CodeVerify，传入不同的检查条件，结果就不同。
-
-| 交给插件的内容 | 实际结果 |
-| --- | --- |
-| [修正前的账单](examples/before.json)，只查 JSON 格式 | 通过。文件可以解析 |
-| 同一份账单，按原话核对单价、最低时长和夜间计费规则 | 发现差异。6 笔都算少了，合计 680 元，应为 1,360 元 |
-| 助手修正程序后[重新生成的账单](examples/after.json)，用原条件再查 | 通过。6 笔金额均相符 |
-
-[用仓库里的两份模拟数据复现](ARCHITECTURE.md#复现一次格式通过业务失败)。这次的两组最终金额都正确，插件的作用可以从中途发现的错误和复查记录里看到。
-
-## 在后台做了什么
-
-1. **提取要求。** [Skill](codeverify-stepcode/skills/codeverify-lab/SKILL.md) 提醒 Agent 从原始需求里取出尺寸、计费规则或通关目标。
-2. **读取成品。** Agent 通过 MCP 调用 [verify_check](codeverify-stepcode/portable.py)，传入文件路径和条件。本地 Python 程序在授权范围内读取文件，独立计算结果。
-3. **带着差异复查。** Agent 收到通过、失败、待复核或未覆盖的结果。修改文件后要重新检查。用户可以在工具记录里看到本次传了什么、查了什么。
-
-![从原始需求到检查结果和返工的流程图](diagrams/runtime.png)
-
-[流程图矢量原图](diagrams/runtime.svg)　·　[按源码读算法与调用过程](ARCHITECTURE.md)　·　[插件源码](codeverify-stepcode/)
-
-## 验收边界
-
-- **软件**　能按传入的计费规则核对账单金额。若漏传条件，单看格式可能漏掉计费错误。
-- **3D 模型**　可以查尺寸与部分网格问题。车身比例、造型是否像跑车、能否直接打印，需要另行验收。
-- **游戏**　可以给出部分推箱子关卡的走法。搜索达到上限会返回待复核，界面和操作仍需试玩。
-
-[三组原始提示词与实测](TESTS.md)分别记录了 Step 5 开关插件各一次的结果。是否发起检查、是否正确传入条件、是否返工取决于 Agent。插件不监听每次保存，也不自动改写项目。
-
-## 参与开发
-
-- [安装、运行测试与生成导入包](codeverify-stepcode/README.md)
-- [用两份模拟账单复现一次失败和复查](ARCHITECTURE.md#复现一次格式通过业务失败)
-- [生成完整套件与核对发行文件](RELEASING.md)
-- [报告问题或建议](https://github.com/JiayuStudio/CodeVerify/issues) 时请用脱敏的小样，附上插件版本、预期值和实际结果。
+[发布说明](https://github.com/JiayuStudio/CodeVerify/releases/tag/v0.10.0) · [验收规则](codeverify-stepcode/skills/codeverify-lab/SKILL.md) · [实现原理](ARCHITECTURE.md) · [构建与测试](RELEASING.md) · [反馈问题](https://github.com/JiayuStudio/CodeVerify/issues)
 
 ## 来源与许可
 
-本项目由 JIAYU STUDIO 独立维护，源自 [StepX Neo 研究所的 0.5.1-rc.4 版本](https://github.com/JiayuStudio/stepx-neo-lab/tree/codeverify-v0.5.1-rc.4/guides/step-code-codeverify)。后续源码、版本和问题跟踪以本仓库为准。
+本项目由 JIAYU STUDIO 独立维护，源自 [StepX Neo 研究所的 0.5.1-rc.4 版本](https://github.com/JiayuStudio/stepx-neo-lab/tree/codeverify-v0.5.1-rc.4/guides/step-code-codeverify)。
 
 JIAYU STUDIO 原创且有权授权的代码和脚本按 [MIT 许可](LICENSE) 提供，另有声明的文件除外。文档、图示、视频、声音、品牌和第三方内容保留各自权利。
