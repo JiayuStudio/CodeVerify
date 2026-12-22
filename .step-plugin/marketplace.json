@@ -1,0 +1,11 @@
+{
+  "name": "CodeVerify",
+  "description": "JIAYU STUDIO · CodeVerify 独立插件源",
+  "plugins": [
+    {
+      "name": "codeverify-lab",
+      "description": "JIAYU CodeVerify · 按原始要求只读检查本地交付文件。macOS，使用前需用 Python 3.11+ 运行 prepare.py 授权项目。",
+      "source": "./codeverify-stepcode"
+    }
+  ]
+}
