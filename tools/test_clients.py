@@ -140,6 +140,25 @@ def main():
             r=subprocess.run(cmd+["--stream"],cwd=audit_examples,input=raw+raw,capture_output=True,timeout=45)
             assert r.returncode==0,(r.stdout[:320],r.stderr[-320:])
             first,repeat=map(json.loads,r.stdout.splitlines())
+            assert first["report"]["round"]==1 and repeat["report"]["round"]==2
+            assert repeat["report"]["comparison"]=="same" and repeat["report"]["changes"]["fixed"]==0
+            view=[sys.executable,"-IB",str(entry),"--timeline" if mobile else "timeline"]
+            page=subprocess.run(view,cwd=audit_examples,input=r.stdout,capture_output=True,timeout=45)
+            assert page.returncode==0 and "60/60" in page.stdout.decode()
+            changed=work/"progress.json"
+            play=plan["files"]["game"]
+            normal=json.loads((audit_examples/play["name"]).read_bytes())
+            argv=[sys.executable,"-IB",str(entry)]+(["--file",changed.name] if mobile else ["check",changed.name,"--json"])
+            argv+=["--rules",json.dumps(play["rules"])]
+            changed.write_text(json.dumps(dict(normal,save=3)),encoding="utf8")
+            before=subprocess.run(argv,cwd=work,capture_output=True,timeout=45)
+            changed.write_text(json.dumps(normal),encoding="utf8")
+            after=subprocess.run(argv+["--previous","-","--brief"],input=before.stdout,cwd=work,capture_output=True,timeout=45)
+            card=json.loads(after.stdout)["report"]
+            assert before.returncode==1 and after.returncode==0
+            assert card["round"]==2 and card["changes"]["fixed"]==1 and "3 → 6" in card["card"]
+            changed.unlink()
+            print(entry.name,"rounds, fix, timeline OK")
             assert first["file_bits"]==repeat["file_bits"]=="1"*12
             for item in first["files"].values():
                 probes=item["audit"]["mutations"]

@@ -1,6 +1,6 @@
 # Codex 接入
 
-[下载四端预览套件 0.13.0](../../downloads/JIAYU-CodeVerify-0.13.0.zip) · [校验值](../../downloads/SHA256.txt)
+[下载四端预览套件 0.13.1](../../downloads/JIAYU-CodeVerify-0.13.1.zip) · [校验值](../../downloads/SHA256.txt)
 
 ## 安装
 
@@ -42,6 +42,10 @@ codex plugin add codeverify-lab@jiayu-studio
 
 重新准备新套件，更新本地插件源和已安装插件，重开会话后核对版本。如果旧源指向历史解压目录，保留回退副本，在插件管理中切换至新目录。将准备命令的 `--project` 和路径改为 `--revoke` 可撤销项目。执行 `codex plugin remove codeverify-lab@jiayu-studio` 可移除插件。
 
-## 0.13.0 十二领域与反例
+## 十二领域与反例
 
 已接入该插件的独立测试环境可调用 verify_capabilities(domain="game") 查看样例。按批准的设计清单提供audit.expect，用verify_check读取实际游戏回放。核对版本、证据来源、事件和读档值、mutations.cases及未确认项。样例中余额6应通过，保存副本仅把save改成5应失败。不要用示例数据替代真实交付。详见[专项示例与边界](../audit.md)。
+
+## 每轮结果卡
+
+每次验收后在对话中展示report.card。同一MCP连接中使用同一路径和同一条件，程序自动对照上一轮。独立命令复测可加 --previous - 并通过标准输入首行传入上次单行JSON回执。本轮修复、新增问题和证据待查分别列出。[操作和离线历史报告](../reports.md)

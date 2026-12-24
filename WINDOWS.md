@@ -73,3 +73,7 @@ try {
 ## 十二领域与反例
 
 用新套件重新生成本机适配包，核对audit.domains有12项，再按[端侧说明](docs/clients/step-code.md)用原始证据走一轮正反例。Windows版可用离线检查、项目清单和反例，桌面Rattle证明请在另有可信环境的支持机器执行。
+
+## 逐轮报告
+
+命令行支持 --previous - 传入上轮回执，timeline可生成离线报告。重定向请保留UTF-8，见[结果卡](docs/reports.md)。

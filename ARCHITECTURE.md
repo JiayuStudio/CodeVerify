@@ -1,5 +1,9 @@
 # 从 Step 5 的一次工具调用到一份验收结果
 
+## 0.13.1 逐轮汇报
+
+cv_checks/report.py只处理已生成的结果。按授权目录内的文件路径、版本、规则和分组对齐前后回执，未通过变为通过且文件摘要变化才列为修复。cv_checks/timeline.py只从显式输入读取回执并输出HTML。参见[逐轮报告](docs/reports.md)。
+
 ## 0.13.0 反例与交叉验证
 
 授权与单文件快照沿用原入口。audit通过[assurance.py](codeverify-stepcode/cv_checks/assurance.py)验证条件和可选基线摘要，由[artifacts.py](codeverify-stepcode/cv_checks/artifacts.py)提取观测值。领域检查器只处理内存数据。[反例引擎](codeverify-stepcode/cv_checks/audit_core.py)在原件无失败时，对副本按领域逐项注入变化，重新运行相同条件。无法验证的反例不计入拦截。来源记录和实际交付物分开标识。双来源差异进入交叉核对记录，同快照复跑仅说明结果能否复现。

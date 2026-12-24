@@ -174,7 +174,7 @@ class ScopeTests(unittest.TestCase):
                     caps = (await client.call_tool("verify_capabilities", {})).structuredContent
                     self.assertEqual(caps["approved_scope"], "project")
                     self.assertEqual(caps["max_files"], 1)
-                    self.assertEqual(caps["version"], "0.13.0")
+                    self.assertEqual(caps["version"], "0.13.1")
                     self.assertIn("time_billing", caps["condition_fields"])
                     self.assertIn("sokoban", caps["condition_fields"])
                     from test_audit import ITEMS, DEMOS
@@ -190,6 +190,18 @@ class ScopeTests(unittest.TestCase):
                         self.assertEqual(probes["caught"],probes["generated"])
                         compact=(await client.call_tool("verify_check",dict(params,brief=True))).structuredContent
                         self.assertTrue(compact["compact"])
+                        self.assertEqual(output["report"]["round"],1)
+                        self.assertEqual(compact["report"]["comparison"],"same")
+                        if key=="game":
+                            bad=json.loads(original)
+                            bad["save"]=4
+                            f.write_bytes(json.dumps(bad).encode())
+                            changed=(await client.call_tool("verify_check",params)).structuredContent
+                            self.assertEqual(changed["report"]["changes"]["new"],1)
+                            f.write_bytes(original)
+                            fixed=(await client.call_tool("verify_check",dict(params,paths=[str(f)]))).structuredContent
+                            self.assertEqual(fixed["report"]["changes"]["fixed"],1)
+                            self.assertIn("4 → 6",fixed["report"]["card"])
                         self.assertTrue(compact["items"][0]["reused"])
                         self.assertEqual(f.read_bytes(),original)
                     from test_business import samples

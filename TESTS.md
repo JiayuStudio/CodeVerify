@@ -1,4 +1,6 @@
-# 0.13.0 四端验收入口
+# 0.13.1 四端验收入口
+
+在codeverify-stepcode下执行 python3 -B -m unittest test_report -v 核对逐轮变化、冲突、缺证据和历史报告。工具测试另覆盖打包入口的实际复测。
 
 在套件根目录执行 python3 -IB tools/test_clients.py。该命令离线验证压缩包、独立重建、桌面及手机入口、十二领域示例、错误存档和逐行增量复验。实际登录的客户端、原生Windows和模型准确率需分开测量。
 

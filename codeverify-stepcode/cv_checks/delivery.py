@@ -2,6 +2,7 @@
 import json
 import re
 from pathlib import Path
+from hashlib import sha256
 
 LIMIT = 512 * 1024
 SPEC = {"max_files": 64, "max_groups": 128, "max_plan_bytes": LIMIT,
@@ -60,7 +61,15 @@ def measure(row, reviewer, inspect, recheck):
     item = inspect(row, reviewer, cache)
     bit = technical(item)
     report = dict(row, status=item["status"], summary=item["summary"], bit=bit)
-    if "audit" in row["rules"] or "requirements" in row["rules"]:
+    if item["details"].get("technical_pass"):
+        report["technical_pass"]=True
+    if "size_mm" in item["details"]:
+        report["dimensions"]=item["details"]["size_mm"]
+    if "width" in item["details"] and "height" in item["details"]:
+        report["dimensions"]=[item["details"]["width"],item["details"]["height"]]
+    if cache:
+        report["artifact_sha256"] = sha256(cache[0].data).hexdigest()
+    if "audit" in row["rules"] or "requirements" in row["rules"] or "indexed_review" in row["rules"]:
         report["audit"]=item["details"]
     if item["issues"]:
         report["issues"] = item["issues"]

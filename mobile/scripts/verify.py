@@ -76,6 +76,7 @@ def conditions(raw):
 def main():
     cli = argparse.ArgumentParser()
     action = cli.add_mutually_exclusive_group(required=True)
+    action.add_argument("--timeline", action="store_true")
     action.add_argument("--self-test", action="store_true")
     action.add_argument("--capabilities", action="store_true")
     action.add_argument("--file")
@@ -87,16 +88,23 @@ def main():
     cli.add_argument("--independent", choices=("pass", "fail", "review"))
     cli.add_argument("--reviewer", choices=sorted(cv.enhance.REVIEWERS))
     cli.add_argument("--independent-scope", choices=("office_structure",))
+    cli.add_argument("--previous", choices=("-",), help="Read the prior JSON receipt from stdin before the plan")
     args = cli.parse_args()
+    if args.previous and not (args.file or args.project):
+        cli.error("Use --previous - with an actual file or project check")
+    previous=cv.report.read_previous(sys.stdin.buffer) if args.previous else None
     if not args.file and (args.rules != "{}" or args.independent or args.reviewer or args.independent_scope):
         cli.error("Only --file accepts review options")
     try:
         if args.stream and not args.project:
             cli.error("--stream requires --project -")
+        if args.timeline:
+            from cv_checks import timeline
+            return timeline.main()
         if args.project and args.stream:
-            return cv.project_stream(sys.stdin.buffer,args.brief,mobile=True)
+            return cv.project_stream(sys.stdin.buffer,args.brief,mobile=True,previous=previous)
         if args.project:
-            result = cv.project(sys.stdin.buffer, mobile=True)
+            result = cv.project(sys.stdin.buffer, mobile=True,previous=previous)
         elif args.example:
             result=cv.samples.example(args.example)
         elif args.self_test:
@@ -105,18 +113,20 @@ def main():
             deps = {n: importlib.util.find_spec(n) is not None for n in ("PIL", "ezdxf", "OCP")}
             deps["dwg2dxf"] = any(os.access(p, os.X_OK) for p in cv.cad.CONVERTERS)
             result = dict(status="pass", scope="dependency-probe", detected=deps,
-                          business=cv.BUSINESS, audit=cv.assurance.SPEC, project_cli=cv.delivery.SPEC, max_bytes=cv.MAX_BYTES, max_rule_chars=cv.MAX_RULE_CHARS)
+                          reporting=cv.report.SPEC, business=cv.BUSINESS, audit=cv.assurance.SPEC, project_cli=cv.delivery.SPEC, max_bytes=cv.MAX_BYTES, max_rule_chars=cv.MAX_RULE_CHARS)
         else:
             result = inspect(Path.cwd(), args.file, conditions(args.rules),
                              independent=args.independent, reviewer=args.reviewer,
-                             independent_scope=args.independent_scope)
+                             independent_scope=args.independent_scope,previous=previous)
             result["scope"] = "one-attachment"
     except (ValueError, OSError, RecursionError):
         result = {"status": "unsupported", "summary": "文件不可用或条件无效"}
+    if (args.file or args.project) and "report" not in result:
+        result=cv.report.attach(result)
     if args.brief and (args.file or args.project):
         result=cv.assurance.brief(result)
     result["version"] = cv.VERSION
-    print(json.dumps(result, ensure_ascii=True, allow_nan=False, separators=(",", ":")))
+    print(json.dumps(result, ensure_ascii=False, allow_nan=False, separators=(",", ":")))
     return cv.EXITS[result["status"]]
 
 

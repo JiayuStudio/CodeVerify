@@ -1,8 +1,8 @@
 {
   "id": "codeverify-lab",
   "name": "JIAYU CodeVerify · 验收实验室",
-  "version": "0.13.0",
-  "description": "按原始要求复核交付物，自动生成反例，交叉核对独立记录。支持业务文档、CAD、界面、数据和发布包等专项。一次只读一个已授权目录。 需 Python 3.11+ 运行 prepare.py。",
+  "version": "0.13.1",
+  "description": "每轮展示改进和待查项。按原始要求复核交付物，自动生成反例，交叉核对独立记录。支持业务文档、CAD、界面、数据和发布包等专项。一次只读一个已授权目录。 需 Python 3.11+ 运行 prepare.py。",
   "skills": [
     "skills"
   ],

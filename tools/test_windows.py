@@ -109,7 +109,7 @@ def main():
         run(py, "-I", str(Path(__file__).resolve()), "probe")
         run(py, "-m", "unittest", "-v", "test_billing", "test_puzzle", "test_special",
             "test_review", "test_lab", "test_enhance", "test_cad",
-            "test_contract_plus", "test_image_plus", "test_delivery", "test_audit",
+            "test_contract_plus", "test_image_plus", "test_delivery", "test_audit", "test_report",
             "test_business", "test_requirements", "test_writing", "test_db_audit")
         for script in ("benchmarks/replay.py", "benchmarks/cad/replay.py"):
             run(py, "-I", str(ROOT / script))

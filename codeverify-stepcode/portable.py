@@ -28,7 +28,7 @@ import project_scope as access
 import billing_check
 import puzzle_check
 import enhance
-from cv_checks import cad, delivery, writing, db_audit, requirements, assurance, samples
+from cv_checks import cad, delivery, writing, db_audit, requirements, assurance, samples, report
 from types import SimpleNamespace
 
 
@@ -587,11 +587,11 @@ class Sample:
         return io.BytesIO(self.data)
 
 
-VERSION = "0.13.0"
+VERSION = "0.13.1"
 
 
 def capabilities():
-    return dict(version=VERSION, edition="portable", project_cli=delivery.SPEC, business=BUSINESS, audit=assurance.SPEC,
+    return dict(version=VERSION, edition="portable", reporting=report.SPEC, project_cli=delivery.SPEC, business=BUSINESS, audit=assurance.SPEC,
                 reviewer_source="self_reported", max_rule_chars=MAX_RULE_CHARS,
                 reviewers=sorted(enhance.REVIEWERS), contracts=enhance.contracts.FIELDS,
                 indexed_review=enhance.indexed.SPEC, solid="二进制 STL 专项",
@@ -855,7 +855,14 @@ def inspect(raw, rules, scope, reviewer=None, snapshot_cache=None):
         return problem("fail", "文件解析失败 · " + type(error).__name__)
 
 
-def run(paths, rules=None, scope=None, independent=None, reviewer=None, independent_scope=None):
+def run(paths, rules=None, scope=None, independent=None, reviewer=None, independent_scope=None, *,
+        history=None, previous=None):
+    result = _check(paths, rules, scope, independent, reviewer, independent_scope)
+    return report.attach(result, paths=paths, root=scope[0] if scope else None,
+                         history=history, previous=previous)
+
+
+def _check(paths, rules, scope, independent, reviewer, independent_scope):
     rules = {} if rules is None else rules
     try:
         valid = (isinstance(paths, list) and 1 <= len(paths) <= 8
@@ -922,6 +929,7 @@ def run(paths, rules=None, scope=None, independent=None, reviewer=None, independ
 
 
 def display(result):
+    print(result["report"]["card"])
     if result.get("rules"):
         print("收到条件", json.dumps(result["rules"], ensure_ascii=True))
     if result.get("independent"):
@@ -989,6 +997,7 @@ def serve(root, anchor, current):
     # Do not pick up a .env from the launching client's working directory.
     Settings.model_config["env_file"] = None
     server = FastMCP("CodeVerify", log_level="ERROR")
+    history = report.History()
     hints = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=False)
 
     @server.tool(annotations=hints)
@@ -1002,16 +1011,22 @@ def serve(root, anchor, current):
     @server.tool(annotations=hints)
     async def verify_check(paths: list[str], rules: dict | None = None, independent: str | None = None,
                            reviewer: str | None = None, independent_scope: str | None = None, brief: bool = False) -> dict[str, Any]:
-        """verify_capabilities(domain)可查对应样例。十二域使用rules.audit，默认返回逐项证据和反例，brief可精简。制作完成后、交付前，按用户原始要求只读验收已授权目录内的一份真实成品。直接传文件绝对路径或授权根内相对路径。DXF、DWG、STEP、STP 用 rules.cad，字段查 verify_capabilities 的 cad。无条件仅测量，DWG 需复核转换。图片用 width、height、aspect_ratio，模型用 unit、size_mm、tolerance_mm。推箱子关卡 JSON 自动逐关求解，或用 rules.kind=sokoban，可传 level_count。计费结果单 JSON 必须传 rules.kind=time_billing 以及原始 block_minutes、block_price、minimum_minutes、night_start、night_end、night_multiplier。可附 source_records 起止清单和 source_rates 六项原始费率。收到的规则原样返回，勿填秘密。普通 JSON 仅验格式。独立验收后传 independent，reviewer 由调用方声明，无法验证，未知填 unknown。Step 5 的装配及回放传 indexed_review。"""
+        """每次检查后在对话中展示report.card，保留原判和待查项。verify_capabilities(domain)可查对应样例。十二域使用rules.audit，默认返回逐项证据和反例，brief可精简。制作完成后、交付前，按用户原始要求只读验收已授权目录内的一份真实成品。直接传文件绝对路径或授权根内相对路径。DXF、DWG、STEP、STP 用 rules.cad，字段查 verify_capabilities 的 cad。无条件仅测量，DWG 需复核转换。图片用 width、height、aspect_ratio，模型用 unit、size_mm、tolerance_mm。推箱子关卡 JSON 自动逐关求解，或用 rules.kind=sokoban，可传 level_count。计费结果单 JSON 必须传 rules.kind=time_billing 以及原始 block_minutes、block_price、minimum_minutes、night_start、night_end、night_multiplier。可附 source_records 起止清单和 source_rates 六项原始费率。收到的规则原样返回，勿填秘密。普通 JSON 仅验格式。独立验收后传 independent，reviewer 由调用方声明，无法验证，未知填 unknown。Step 5 的装配及回放传 indexed_review。"""
         result = authorized_run(paths, rules, root, anchor, current, independent=independent,
-                                reviewer=reviewer, independent_scope=independent_scope)
+                                reviewer=reviewer, independent_scope=independent_scope, history=history)
+        if "report" not in result:
+            result=report.attach(result)
         return assurance.brief(result) if brief else result
 
     server.run(transport="stdio")
     return 0
 
 
-def project(stream, mobile=False):
+def project(stream, mobile=False, *, history=None, previous=None):
+    return report.attach(_project(stream, mobile), history=history, previous=previous)
+
+
+def _project(stream, mobile=False):
     """A separate, explicit CLI action. Existing single-file MCP scope stays unchanged."""
     from contextlib import ExitStack
     try:
@@ -1033,17 +1048,19 @@ def project(stream, mobile=False):
         return dict(status="unsupported", summary=message, version=VERSION)
 
 
-def project_stream(stream,brief=False,mobile=False):
+def project_stream(stream,brief=False,mobile=False,previous=None):
+    history=report.History()
     worst=0
     processed=0
     for _ in range(512):
         raw=stream.readline(delivery.LIMIT+1)
         if not raw:
             return worst if processed else 2
-        result=project(io.BytesIO(raw),mobile=mobile)
+        result=project(io.BytesIO(raw),mobile=mobile,history=history,previous=previous)
+        previous=None
         if brief:
             result=assurance.brief(result)
-        print(json.dumps(result,ensure_ascii=True,allow_nan=False),flush=True)
+        print(json.dumps(result,ensure_ascii=False,allow_nan=False),flush=True)
         processed+=1
         if len(raw)>delivery.LIMIT:
             return 2
@@ -1071,21 +1088,28 @@ def main():
     project_cmd.add_argument("--brief",action="store_true")
     project_cmd.add_argument("--stream",action="store_true",help="逐行读取JSON清单，进程内按内容增量复核")
     sub.add_parser("example",help="输出一个领域的合成样例，未执行任何检查").add_argument("domain",choices=assurance.SPEC["domains"])
+    sub.add_parser("timeline",help="按时间顺序从标准输入读取逐行JSON回执，输出离线HTML")
     sub.add_parser("demo", help="用临时文件运行离线演示")
     sub.add_parser("capabilities", help="查看支持范围")
     sub.add_parser("mcp", help="只读准备阶段已授权的一个根目录")
+    for entry in (checker,project_cmd):
+        entry.add_argument("--previous",choices=("-",),help="标准输入首行传入上一轮JSON回执，项目清单另起一行")
     args = cli.parse_args()
+    previous=report.read_previous(sys.stdin.buffer) if getattr(args,"previous",None) else None
     if args.action == "project":
         if args.stream:
-            return project_stream(sys.stdin.buffer,args.brief)
-        result = project(sys.stdin.buffer)
+            return project_stream(sys.stdin.buffer,args.brief,previous=previous)
+        result = project(sys.stdin.buffer,previous=previous)
         if args.brief:
             result=assurance.brief(result)
-        print(json.dumps(result, ensure_ascii=True, allow_nan=False))
+        print(json.dumps(result, ensure_ascii=False, allow_nan=False))
         return EXITS[result["status"]]
     if args.action == "example":
         print(json.dumps(dict(samples.example(args.domain),version=VERSION),ensure_ascii=False))
         return 0
+    if args.action == "timeline":
+        from cv_checks import timeline
+        return timeline.main()
     if args.action == "demo":
         return demo()
     if args.action == "mcp":
@@ -1098,7 +1122,7 @@ def main():
     if args.action == "capabilities":
         print(json.dumps(capabilities(), ensure_ascii=False))
         return 0
-    result = run(args.paths, args.rules, independent=args.independent, reviewer=args.reviewer, independent_scope=args.independent_scope)
+    result = run(args.paths, args.rules, independent=args.independent, reviewer=args.reviewer, independent_scope=args.independent_scope, previous=previous)
     if args.brief:
         result=assurance.brief(result)
     if args.json or args.brief:
