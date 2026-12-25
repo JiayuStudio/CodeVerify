@@ -2,6 +2,7 @@
 import json
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 from cv_checks import requirements as req
 
@@ -23,6 +24,125 @@ class RequirementsTests(unittest.TestCase):
             self.assertEqual(result["status"], "review")
             actual = one(raw, statement="数量必须为6", path="/ORDER/" + column, op="eq", value=6)
             self.assertEqual(actual["status"], "fail")
+
+    def test_unbound_plan_does_not_guess_from_values(self):
+        for plan, result in [
+            ("approved", "actual"), ("planned", "observed"), ("expected", "result"),
+            ("预计", "实际"), ("应交", "实收"), ("计划", "实交"), ("plannedQty", "actualQty"),
+            ("requested_qty", "delivered_qty"), ("计划数量", "实交数量"), ("计划金额", "实收金额"),
+            ("qtyPlanned", "qtyActual"), ("QTY_PLANNED", "qty_delivered"),
+            ("order.plannedQty", "order.actual_qty"), ("收入计划", "收入实际"),
+        ]:
+            for before, delivered in [(2, 1), (1, 2), (2, "2"), (2, None), (2, 2)]:
+                with self.subTest(plan=plan, result=result, before=before, delivered=delivered):
+                    raw = json.dumps({plan: before, result: delivered})
+                    out = one(raw, statement="数量必须为2", path="/" + plan, op="eq", value=2)
+                    self.assertEqual(out["status"], "review")
+                    row = out["details"]["records"]["F"]
+                    self.assertTrue(row["source_checked"])
+                    self.assertFalse(row["path_checked"])
+                    self.assertIn("bindings", row["actual"])
+                    self.assertEqual(out["details"]["mutations"]["generated"], 0)
+                    verdict = one(raw, path="/" + result, op="eq", value=2)
+                    self.assertEqual(verdict["status"], "pass" if delivered == 2 else "fail")
+
+    def test_bindings_choose_the_approved_field_even_when_it_is_the_plan(self):
+        raw = b'{"plannedQty":2,"actualQty":1}'
+        for requested, approved, expected in [
+            ("/plannedQty", "/plannedQty", "pass"), ("/actualQty", "/actualQty", "fail"),
+            ("/plannedQty", "/actualQty", "review"), ("/actualQty", "/plannedQty", "review"),
+        ]:
+            with self.subTest(requested=requested, approved=approved):
+                rules = dict(source={"A": "数量必须为2"},
+                             checks={"A": dict(path=requested, op="eq", value=2)},
+                             bindings={"A": {"path": approved}})
+                out = req.check(SimpleNamespace(data=raw, suffix=".json"), rules)
+                self.assertEqual(out["status"], expected)
+                self.assertEqual(out["details"]["records"]["A"]["path_checked"], requested == approved)
+
+    def test_unrelated_fields_are_not_candidates(self):
+        for key, other in [
+            ("planet", "actualet"), ("plannedQty", "actualCost"), ("expected", "resultCount"),
+            ("plannedQty", "unrelatedActualQty"), ("plannedQty", "actualQtyNote"),
+            ("plannedQty", "qtyActual"), ("preplannedQty", "actualQty"),
+            ("plannedQty", "actualityQty"), ("order.planned.qty", "return.actual.qty"),
+            ("计划金额", "实交数量"), ("项目计划", "实际项目"), ("plannedQty", "planQty"),
+            ("plan", "planets"), ("approved", "approvedBy"),
+        ]:
+            with self.subTest(key=key, other=other):
+                data = json.dumps({key: 2, other: 1})
+                self.assertEqual(one(data, path="/" + key, op="eq", value=2)["status"], "pass")
+                self.assertEqual(one(data, path="/" + key, op="eq", value=1)["status"], "fail")
+        self.assertEqual(one('{"approved":2}', path="/approved", op="eq", value=2)["status"], "pass")
+
+    def test_peer_must_have_the_corresponding_subpath(self):
+        for other in ({"note": 2}, {"items": [{"cost": 1}]}, {"items": {"0": {"qty": 1}}},
+                      {"items": None}, None, "pending"):
+            with self.subTest(other=other):
+                raw = json.dumps({"planned": {"items": [{"qty": 2}]}, "actual": other})
+                r = one(raw, path="/planned/items/0/qty", op="eq", value=2)
+                self.assertEqual(r["status"], "pass")
+        for other in ({}, {"items": []}, {"items": [{}]}, {"items": [{"qty": None}]}):
+            with self.subTest(other=other):
+                raw = json.dumps({"planned": {"items": [{"qty": 2}]}, "actual": other})
+                self.assertEqual(one(raw, path="/planned/items/0/qty", op="eq", value=2)["status"], "review")
+        raw = '{"planned":[{"qty":2},{"qty":2}],"actual":[{"qty":1}]}'
+        self.assertEqual(one(raw, path="/planned/1/qty", op="eq", value=2)["status"], "pass")
+        self.assertEqual(one(raw, path="/planned/01/qty", op="absent")["status"], "fail")
+        self.assertEqual(one(raw, path="/planned/0/missing/leaf", op="absent")["status"], "fail")
+
+    def test_pointer_escape_and_multiple_peers_are_private(self):
+        for first, last in (("actual", "observed"), ("observed", "actual")):
+            data = {"a/b": [{"approved": {"~qty": "private-plan"}, first: {"notes": "private-note"},
+                             last: {"~qty": "private-delivery"}}]}
+            out = one(json.dumps(data), path="/a~1b/0/approved/~0qty", op="exists")
+            self.assertEqual(out["status"], "review")
+            self.assertNotIn("private-", json.dumps(out))
+            self.assertEqual(out["details"]["pending"], ["F"])
+
+    def test_paired_results_only_reads_names(self):
+        class Forbidden:
+            def __iter__(self):
+                raise AssertionError("ordinary columns must not scan their siblings")
+
+        for key in ("qty", "actual", "planet", "planned_actual", "plannedByActual"):
+            self.assertFalse(req.is_plan_name(key))
+            self.assertEqual(list(req.paired_results(key, Forbidden())), [])
+        self.assertTrue(req.is_plan_name("plannedCents"))
+        keys = ("plannedCents", "actualCents", "paidCents", "actualQty", "actual")
+        self.assertEqual(list(req.paired_results(keys[0], iter(keys))), ["actualCents", "paidCents"])
+        self.assertEqual(list(req.paired_results("planned", {"paid": None})), ["paid"])
+
+    def test_index_is_local_to_each_parent_and_document(self):
+        raw = {
+            "first": {"plannedQty": 2, "actualQty": 1, "plannedCost": 2},
+            "second": {"plannedQty": 2, "plannedCost": 2, "actualCost": 1},
+        }
+        checks = {"A": {"op": "eq", "value": 2, "path": "/first/plannedQty"},
+                  "B": {"op": "eq", "value": 2, "path": "/first/plannedCost"},
+                  "C": {"op": "eq", "value": 2, "path": "/second/plannedQty"},
+                  "D": {"op": "eq", "value": 2, "path": "/second/plannedCost"}}
+        source = dict.fromkeys(checks, "数量为2")
+        with patch.object(req, "_result_names", wraps=req._result_names) as scan:
+            result = run_case(json.dumps(raw), source, checks)
+            self.assertEqual(scan.call_count, 2)
+        self.assertEqual(result["details"]["pending"], ["A", "D"])
+        del raw["first"]["actualQty"], raw["second"]["actualCost"]
+        self.assertEqual(run_case(json.dumps(raw), source, checks)["status"], "pass")
+        raw["first"].update(actualCost=0, actualQty=None)
+        bindings = {k: {"path": spec["path"]} for k, spec in checks.items()}
+        with patch.object(req, "_result_names", side_effect=AssertionError("approved paths are explicit")):
+            out = req.check(SimpleNamespace(data=json.dumps(raw).encode(), suffix=".json"),
+                            dict(source=source, checks=checks, bindings=bindings))
+        self.assertEqual(out["status"], "pass")
+
+    def test_unrelated_missing_leaf_and_source_conflict(self):
+        raw = '{"planned":{"notes":1},"actual":{}}'
+        self.assertEqual(one(raw, path="/planned/extra", op="absent")["status"], "pass")
+        raw = '{"planned":{"qty":3},"actual":{"qty":2}}'
+        out = one(raw, path="/planned/qty", op="eq", value=3, statement="数量为2")
+        self.assertEqual(out["status"], "fail")
+        self.assertIn("原句", out["issues"][0]["actual"])
 
     def test_source(self):
         checks = {"Q1": dict(path="/quantity", op="eq", value=3)}

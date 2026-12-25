@@ -1,0 +1,4 @@
+{
+  "keys": {"order": "ticket", "line": "seq"},
+  "fields": {"amount": "net", "refund": "returned"}
+}

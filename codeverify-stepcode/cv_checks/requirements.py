@@ -96,27 +96,137 @@ def derive(sentence):
     return None
 
 
+# Roles are evidence of a possible path mix-up, never a substitute for approval.
+_PLAN = {"requested", "planned", "expected", "plan", "approved", "计划", "应交", "预计", "预期", "应收", "应付"}
+_RESULT = {"delivered", "actual", "output", "observed", "result", "paid", "实交", "实收", "实际", "实付", "实测"}
+_ROLES = _PLAN | _RESULT
+_ROLE_HINT = re.compile("|".join(sorted(_ROLES)))
+_WORD_BREAK = re.compile(r"[_. -]+|(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
+
+
+def _role(key):
+    """Return the role and both sides of its field name, never field data."""
+    if not isinstance(key, str) or not key:
+        return None
+    lower = key.lower()
+    if lower in _ROLES:
+        return lower, (), ()
+    if not _ROLE_HINT.search(lower) or not key[0].isalnum() or not key[-1].isalnum():
+        return None
+    parts = []
+    for part in _WORD_BREAK.split(key):
+        word = part.lower()
+        # The Chinese role words are two characters, often joined to the metric.
+        if len(word) > 2 and word[:2] in _ROLES:
+            parts.extend((word[:2], word[2:]))
+        elif len(word) > 2 and word[-2:] in _ROLES:
+            parts.extend((word[:-2], word[-2:]))
+        else:
+            parts.append(word)
+    positions = [i for i, part in enumerate(parts) if part in _ROLES]
+    if len(positions) == 1:
+        i = positions[0]
+        return parts[i], tuple(parts[:i]), tuple(parts[i + 1:])
+    return None
+
+
+def is_plan_name(key):
+    """Quick prefilter for callers indexing the columns of a record set."""
+    role = _role(key)
+    return role is not None and role[0] in _PLAN
+
+
+def _result_names(siblings):
+    for name in siblings:
+        role = _role(name)
+        if role is not None and role[0] in _RESULT:
+            yield name, role[1:]
+
+
+def paired_results(key, siblings):
+    """Yield original result names matching a plan field in the same mapping or key iterable."""
+    plan = _role(key)
+    if plan is None or plan[0] not in _PLAN:
+        return
+    for name, signature in _result_names(siblings):
+        if signature == plan[1:]:
+            yield name
+
+
+def _tokens(path):
+    return [s.replace("~1", "/").replace("~0", "~") for s in path.split("/")[1:]]
+
+
+def _plan_lookup(checks):
+    """Index a parent only once per document, retaining only requested metrics."""
+    if len(checks) == 1:
+        return paired_results
+    names = {token for spec in checks.values() for token in _tokens(spec.get("path", ""))}
+    plans = {k: r[1:] for k in names if (r := _role(k)) is not None and r[0] in _PLAN}
+    if not plans:
+        return None
+    wanted = set(plans.values())
+    indexes = {}
+
+    def candidates(key, siblings):
+        if key not in plans:
+            return ()
+        # The root holds all parents alive throughout this one check.
+        parent_id = id(siblings)
+        if parent_id not in indexes:
+            index = {}
+            for name, signature in _result_names(siblings):
+                if signature in wanted:
+                    index.setdefault(signature, []).append(name)
+            indexes[parent_id] = index
+        return indexes[parent_id].get(plans[key], ())
+
+    return candidates
+
+
 class UnboundPlan(Exception):
     """An explicit plan path is ambiguous when sibling results are also present."""
 
 
+def _child(parent, key):
+    if type(parent) is dict:
+        return parent.get(key, MISSING)
+    if type(parent) is list and re.fullmatch(r"0|[1-9][0-9]*", key):
+        i = int(key)
+        return parent[i] if i < len(parent) else MISSING
+    raise LookupError
+
+
+def _parallel(plan, result, tail):
+    """The selected path is already valid. Check its peer without comparing values."""
+    for key in tail:
+        if type(result) is not type(plan):
+            return False
+        # An empty matching container is an unfilled delivery, not a different schema.
+        if not result:
+            return _child(plan, key) is not MISSING
+        plan = _child(plan, key)
+        result = _child(result, key)
+        if result is MISSING:
+            return False
+    return True
+
+
 def locate(value, path, *, check_plan=False):
     """A missing leaf is distinct from null. A bad parent never proves absence."""
-    if not path:
-        return value
-    for token in path[1:].split("/"):
-        key = token.replace("~1", "/").replace("~0", "~")
-        if type(value) is dict:
-            if (check_plan and key in value
-                    and key.lower() in ("requested", "planned", "expected", "plan", "计划", "应交")
-                    and any(k.lower() in ("delivered", "actual", "output", "实交") for k in value)):
+    return _resolve(value, _tokens(path), paired_results if check_plan else None)
+
+
+def _resolve(value, tokens, peers):
+    parents = []
+    for pos, key in enumerate(tokens):
+        if peers and type(value) is dict and key in value:
+            parents.append((value, key, pos + 1))
+        value = _child(value, key)
+    for parent, key, start in parents:
+        for peer in peers(key, parent):
+            if _parallel(parent[key], parent[peer], tokens[start:]):
                 raise UnboundPlan
-            value = value.get(key, MISSING)
-        elif type(value) is list and re.fullmatch(r"0|[1-9][0-9]*", key):
-            i = int(key)
-            value = value[i] if i < len(value) else MISSING
-        else:
-            raise LookupError
     return value
 
 
@@ -195,6 +305,7 @@ def check(sample, rules):
         )
 
     records, issues, probes = {}, [], []
+    peers = None if "bindings" in rules else _plan_lookup(checks)
     for key in dict.fromkeys([*source, *checks]):
         spec = checks.get(key)
         derived = derive(source[key]) if key in source else None
@@ -214,9 +325,9 @@ def check(sample, rules):
         else:
             linked = bool(derived)
             try:
-                value = locate(root, spec.get("path", ""), check_plan=not binding)
+                value = _resolve(root, _tokens(spec.get("path", "")), peers)
             except UnboundPlan:
-                status, actual = "review", "同时存在计划与实绩，当前条件指向计划，未获批准的路径无法判定实交。请补充原始路径后复验"
+                status, actual = "review", "当前路径指向计划或批准值，同层有对应的实交字段或空占位。请核对原始要求并在bindings中确认验收路径"
             except LookupError:
                 status, actual = "fail", "父路径缺失、类型错误或数组下标无效"
             else:

@@ -47,7 +47,7 @@ def measure(core, z, batch, legacy):
             raise RuntimeError(proc.stderr.decode(errors="replace")[-600:])
         result = json.loads(proc.stdout)
         assert all((cwd / k).read_bytes() == v for k, v in originals.items())
-        assert result["version"] == ("0.13.1" if legacy else "0.14.0")
+        assert result["version"] == ("0.13.1" if legacy else "0.14.1")
         got = {k: LABELS[r["status"]] for k, r in result["files"].items()}
         got.update({k: {"1": "P", "0": "F", "?": "R"}[r["bit"]] for k, r in result["groups"].items()})
         assert set(got) == set(key)

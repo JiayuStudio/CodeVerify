@@ -1,4 +1,4 @@
-# 0.14.0 七端验收入口
+# 0.14.1 七端验收入口
 
 [三个 Mac 客户端的验证范围和逐项数据](benchmarks/desktop/README.md)。用已安装依赖的 Python 执行 `python3 -IB tools/test_macos_mcp.py`，在临时目录验证三份启动命令、逐轮结果和授权撤销。
 

@@ -30,7 +30,7 @@ def execute(path, cwd, expected, *args):
                        stdin=subprocess.DEVNULL, capture_output=True, timeout=50)
     assert r.returncode == expected, (path.name, r.returncode, r.stderr[-500:], r.stdout[:400])
     result = json.loads(r.stdout)
-    assert result["version"] == cv.VERSION and result["status"] == {0:"pass",1:"fail",2:"unsupported"}[expected]
+    assert result["version"] == cv.VERSION and result["status"] == {0:"pass",1:"fail",2:"unsupported",4:"review"}[expected]
     return result
 
 
@@ -139,21 +139,32 @@ def main():
             rules = json.loads((examples / "rules.json").read_bytes())
             assert rules["reconcile"]["expect"] == json.loads((examples / "approved.json").read_bytes())
             cfg = json.dumps(rules)
-            def probe(name, code):
+            def probe(name, code, *, prior=True):
                 source = (examples / name).read_bytes()
                 target = ["--file", name] if mobile else ["check", name, "--json"]
-                r = execute(entry, examples, code, *target, "--rules", cfg,
-                            "--independent", "pass", "--reviewer", "step-5", "--brief")
+                args = ["--independent", "pass", "--reviewer", "step-5"] if prior else []
+                r = execute(entry, examples, code, *target, "--rules", cfg, *args, "--brief")
                 assert (examples / name).read_bytes() == source
                 return r
             good = probe("posted.json", 0)["items"][0]
-            assert good["mutations"]["caught"] == good["mutations"]["generated"] == 4
+            assert good["mutations"]["caught"] == good["mutations"]["generated"] == 5
+            assert good["mutations"]["survived"] == good["mutations"]["unverified"] == 0
             bad = probe("wrong.json", 1)
             assert bad["secondary"]["method"] == "sorted_projection"
             assert bad["secondary"]["status"] == "fail" and bad["independent"] == "pass"
             assert bad["items"][0]["differences"]["changed"] == 2
             assert {loc["target_row"] for loc in bad["items"][0]["locations"]} == {2, 3}
-            print(entry.name, "reconcile, locations, sorted confirmation OK")
+            approved = subprocess.check_output(
+                [sys.executable, "-IB", str(bundle / "tools/capture.py"), "mapping", "mapping.json"],
+                cwd=examples, stderr=subprocess.PIPE, timeout=15)
+            rules["reconcile"].update(json.loads(approved))
+            cfg = json.dumps(rules)
+            assert probe("posted.json", 0)["items"][0]["mapping_checked"]
+            rules["reconcile"]["fields"]["amount"] = "planned"
+            cfg = json.dumps(rules)
+            mismatch = probe("posted.json", 4, prior=False)
+            assert "映射" in mismatch["items"][0]["summary"]
+            print(entry.name, "reconcile, locations, mapping approval and sorted confirmation OK")
 
         def probe_domains(entry,mobile):
             probe_reconcile(entry, mobile)

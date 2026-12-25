@@ -162,7 +162,7 @@ def brief(result):
             {
                 k: d[k]
                 for k in ("levels", "reused", "scope", "artifact_sha256", "rules_sha256",
-                          "differences", "locations", "location_limit")
+                          "differences", "locations", "location_limit", "mapping_checked", "pending_columns")
                 if k in d
             }
         )

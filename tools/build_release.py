@@ -29,7 +29,7 @@ DOCS = GUIDES + AUDIT_FILES + (
     "benchmarks/desktop/README.md", "benchmarks/desktop/results.json", "benchmarks/clients/studio-preview.json",
     "docs/reports.md","docs/audit.md","tools/prove.py","tools/observe.mjs","tools/capture.py","tools/scenarios.py",
     "docs/reconcile.md", "examples/reconcile/approved.json", "examples/reconcile/posted.json",
-    "examples/reconcile/wrong.json", "examples/reconcile/rules.json",
+    "examples/reconcile/mapping.json", "examples/reconcile/wrong.json", "examples/reconcile/rules.json",
     "docs/writing.md", "docs/database.md", "docs/requirements.md",
     "tools/build_mobile.py", "tools/test_clients.py", "mobile/amoo.py", "mobile/SKILL.md",
     "mobile/references/rules.md", "mobile/scripts/verify.py", "mobile/__main__.py",

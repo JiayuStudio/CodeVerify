@@ -165,6 +165,7 @@ def main():
         "video": ["movie"],
         "screenshot": ["reference", "actual"],
         "baseline": ["expected"],
+        "mapping": ["approved"],
     }.items():
         cmdparser = sub.add_parser(cmd)
         for n in names:
@@ -180,6 +181,13 @@ def main():
         result = video(a.movie)
     elif a.kind == "screenshot":
         result = screenshot(a.reference, a.actual)
+    elif a.kind == "mapping":
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "codeverify-stepcode"))
+        from cv_checks.audit_core import read, shape
+        from cv_checks.reconcile import mapping_digest
+
+        approved = shape(read(regular(a.approved).read_bytes()), "keys fields")
+        result = {"mapping_sha256": mapping_digest(approved)}
     else:
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "codeverify-stepcode"))
         from cv_checks.audit_core import canon, read, sha

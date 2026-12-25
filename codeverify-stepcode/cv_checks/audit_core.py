@@ -52,12 +52,12 @@ def reject(_):
     raise ValueError("小数请先转换为明确的整数单位")
 
 
-def read(data):
+def read(data, *, parse_float=reject):
     need(len(data) <= 2 * 1024**2, "JSON 超过2 MiB")
     return json.loads(
         data.decode("utf-8-sig"),
         object_pairs_hook=unique,
-        parse_float=reject,
+        parse_float=parse_float,
         parse_constant=reject,
     )
 
@@ -86,7 +86,7 @@ def same(a, b):
     # Python considers 1 and True equal. Preserve JSON types even in nested values.
     if type(a) in (str, int, bool, type(None)):
         return type(a) is type(b) and a == b
-    if type(a) in (list, dict) and type(a) is type(b) and len(a) != len(b):
+    if type(a) in (list, dict) and type(a) is type(b) and a != b:
         return False
     return canon(a) == canon(b)
 
@@ -171,7 +171,7 @@ class Report:
         states = {r["status"] for r in self.records}
         return "fail" if "fail" in states else "review" if "review" in states else "pass"
 
-    def challenge(self, data, evaluate):
+    def challenge(self, data, evaluate, *, include_values=True):
         trials = []
         if self.status == "fail":
             return dict(state="blocked", reason="先修复原始失败项", cases=[])
@@ -187,7 +187,9 @@ class Report:
             if same(old, replacement):
                 continue
             node[path[-1]] = replacement
-            row = dict(fault=label, path=path, before=short(old), after=short(replacement))
+            row = dict(fault=label, path=path)
+            if include_values:
+                row.update(before=short(old), after=short(replacement))
             try:
                 again = Report(False, changed=tuple(path), prepared=self.prepared)
                 evaluate(again, alternate)

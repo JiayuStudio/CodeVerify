@@ -12,15 +12,19 @@ JIAYU CodeVerify 是一款 **AI 交付验收插件**。它按原始要求检查�
 
 [七端接入教程](docs/clients/README.md) · [各端实测范围与安装后补测](benchmarks/quality/clients.md) · [v0.14.0 发布与下载](https://github.com/JiayuStudio/CodeVerify/releases/tag/v0.14.0)
 
-本轮在Mac上验证了Step Code及三个本机MCP入口，各通过12个样例，拦截37个预设错误。Amoo脚本和Step Studio技能包在Mac上离线复算各93/93，未重测线上会话。Codex核对了插件清单和MCP入口，未做交互验收。Windows x64保留预览标记，见[自动测试](https://github.com/JiayuStudio/CodeVerify/actions/workflows/windows.yml)。
+v0.14.0在Mac上验证了Step Code及三个本机MCP入口，各通过12个样例，拦截37个预设错误。Amoo脚本和Step Studio技能包在Mac上离线复算各93/93，未重测线上会话。Codex核对了插件清单和MCP入口，未做交互验收。Windows x64保留预览标记，见[自动测试](https://github.com/JiayuStudio/CodeVerify/actions/workflows/windows.yml)。
 
 桌面端只读检查已授权目录。手机端检查你指定的附件，发送前请确认资料适合交给相应平台处理。
 
-[下载七端预览套件 v0.14.0](./downloads/JIAYU-CodeVerify-0.14.0.zip) · [SHA-256 校验值](./downloads/SHA256.txt) · [Mac 正式版 v0.10.0](https://github.com/JiayuStudio/CodeVerify/releases/tag/v0.10.0)
+[下载七端预览套件 v0.14.1](./downloads/JIAYU-CodeVerify-0.14.1.zip) · [SHA-256 校验值](./downloads/SHA256.txt) · [Mac 正式版 v0.10.0](https://github.com/JiayuStudio/CodeVerify/releases/tag/v0.10.0)
 
 [最近更新](#最近更新) · [实测结果](#实测结果) · [支持范围](#支持范围) · [Mac](#mac) · [Windows](#windows) · [Step Studio](#step-studio) · [Amoo](#amoo) · [首次验收](#首次验收)
 
 ## 最近更新
+
+**v0.14.1 · 开发验证中**
+
+新增[列映射核对](docs/reconcile.md)和合计不变的两行错额反例。计划与实交字段并存时，辨别中英文命名，提示核准路径。以下模型数据仍为v0.14.0对照结果。
 
 **v0.14.0 · 逐笔对账、图纸复核与大项目报告**
 
@@ -158,7 +162,7 @@ mkdir -m 700 "$HOME/Documents/CodeVerify-Demo" &&
 python3 -IB codeverify-stepcode/prepare.py --project "$HOME/Documents/CodeVerify-Demo"
 ~~~
 
-- **Step Code**　在插件页导入套件内的 `codeverify-lab-0.14.0.zip`，保留内层 ZIP 的压缩状态。
+- **Step Code**　在插件页导入套件内的 `codeverify-lab-0.14.1.zip`，保留内层 ZIP 的压缩状态。
 - **Codex CLI**　在同一终端执行以下两行。
 
 ~~~sh
@@ -192,13 +196,13 @@ codex plugin add codeverify-lab@jiayu-studio
 
 ### Step Studio
 
-1. 下载[共用脚本 .py.txt](./downloads/CodeVerify-Amoo-0.14.0.py.txt)和[Step Studio 接入指令](./downloads/Step-Studio-接入.txt)。
+1. 下载[共用脚本 .py.txt](./downloads/CodeVerify-Amoo-0.14.1.py.txt)和[Step Studio 接入指令](./downloads/Step-Studio-接入.txt)。
 2. 手机端切换到「插件构建器」，点「＋ → 文件」附加脚本，粘贴指令中的手机段落，创建私有插件。实测版本 1.0.4 不接收 ZIP。
 3. 项目名可用 **JyCodeVerify**，插件显示名用 **JyVerify**。在「预览」中核对脚本哈希、自检和实际执行记录，无需上架。[Step Studio 详细教程](docs/clients/step-studio.md)
 
 ### Amoo
 
-1. 下载[共用脚本 .py.txt](./downloads/CodeVerify-Amoo-0.14.0.py.txt)和[Amoo 接入指令](./downloads/Amoo-接入.txt)。
+1. 下载[共用脚本 .py.txt](./downloads/CodeVerify-Amoo-0.14.1.py.txt)和[Amoo 接入指令](./downloads/Amoo-接入.txt)。
 2. 在新对话点「＋ → 文件」，把脚本和首次安装指令一起发送。核对字节数、SHA-256 和自检结果。
 3. 另开对话发送「新会话」指令，要求调用已保存的脚本。[Amoo 详细教程](docs/clients/amoo.md)
 
@@ -206,7 +210,7 @@ codex plugin add codeverify-lab@jiayu-studio
 
 ## 首次验收
 
-桌面端按[对应教程](docs/clients/README.md)检查连接并新开会话，让助手调用 `verify_capabilities`。核对版本为 `0.14.0`。用 `--project` 指定项目时应显示 `approved_scope=project`，只授权独立收件箱时应显示 `approved_scope=inbox`。手机端先核对脚本的 `--self-test` 和 `--capabilities`。
+桌面端按[对应教程](docs/clients/README.md)检查连接并新开会话，让助手调用 `verify_capabilities`。核对版本为 `0.14.1`。用 `--project` 指定项目时应显示 `approved_scope=project`，只授权独立收件箱时应显示 `approved_scope=inbox`。手机端先核对脚本的 `--self-test` 和 `--capabilities`。
 
 在已授权的测试目录或收件箱中创建 `sample.json`，内容为 `{"count":37}`。手机端把文件与下列要求一起发送。
 

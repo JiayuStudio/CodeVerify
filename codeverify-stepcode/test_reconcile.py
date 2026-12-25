@@ -46,10 +46,118 @@ class Reconcile(unittest.TestCase):
         self.rows[0]["comment"] = "not compared"
         r = self.check(self.rows, "pass")
         d = r["items"][0]["details"]
-        self.assertEqual((d["mutations"]["generated"], d["mutations"]["caught"]), (4, 4))
+        self.assertEqual((d["mutations"]["generated"], d["mutations"]["caught"]), (5, 5))
         self.assertEqual(d["target_rows"], 3)
         self.assertNotIn("not compared", json.dumps(r))
         self.assertIn("明细对账", r["report"]["card"])
+
+    def test_balanced_mutant_preserves_keys_and_sum(self):
+        for fields in ({"refunded": "refund", "cents": "net"}, {"cents": "net", "refunded": "refund"}):
+            self.rule["fields"] = fields
+            rows = deepcopy(self.rows)
+            altered, field, lines = reconcile.balanced_edit(rows, fields)
+            self.assertEqual(field, "net")
+            self.assertEqual(lines, [1, 2])
+            self.assertEqual(sum(x[field] for x in rows), sum(x[field] for x in altered))
+            self.assertEqual(rows, self.rows)
+            self.assertEqual([(x["order"], x["seq"]) for x in rows], [(x["order"], x["seq"]) for x in altered])
+            cases = self.check(rows, "pass")["items"][0]["details"]["mutations"]["cases"]
+            pair, = [x for x in cases if x.get("target_rows")]
+            self.assertEqual((pair["field"], pair["detected_by"]), ("net", ["逐列差异"]))
+            self.assertTrue(all("before" not in x and "after" not in x for x in cases))
+        self.assertIsNone(reconcile.balanced_edit(self.rows, {"refunded": "refund"}))
+        self.assertIsNone(reconcile.balanced_edit(self.rows[:1], fields))
+
+    def test_each_probe_matches_a_full_fresh_evaluation(self):
+        from unittest.mock import patch
+        original = reconcile.Report.challenge
+        edits = []
+
+        def intercept(report, data, evaluate, **options):
+            def evaluate_and_capture(trial, packet):
+                edits.append(deepcopy(packet["rows"]))
+                return evaluate(trial, packet)
+            return original(report, data, evaluate_and_capture, **options)
+
+        del self.rule["expect"]
+        for n in (1, 2, 31, 257):
+            base = [dict(sale="A", line=i, cents=i - 13, refunded=i % 3 == 0) for i in range(n)]
+            self.rule["expect_sha256"] = sha(canon(base).encode())
+            rows = [dict(order="A", seq=i, net=i - 13, refund=i % 3 == 0) for i in reversed(range(n))]
+            edits.clear()
+            with patch.object(reconcile.Report, "challenge", intercept):
+                result = self.check(dict(baseline=base, observed=rows), "pass")
+            cases = result["items"][0]["details"]["mutations"]["cases"]
+            self.assertEqual(len(edits), 3 if n == 1 else 5)
+            self.assertEqual(len(edits), len(cases))
+            for mutated, probe in zip(edits, cases):
+                fresh = self.check(dict(baseline=base, observed=mutated), "fail")["items"][0]["details"]
+                self.assertEqual(probe["detected_by"], [r["check"] for r in fresh["records"] if r["status"] == "fail"])
+            self.check(dict(baseline=base, observed=rows), "pass")
+
+    def test_mapping_approval_is_independent_of_the_baseline(self):
+        base = self.rule.pop("expect")
+        self.rule["expect_sha256"] = sha(canon(base).encode())
+        for row in self.rows:
+            row["plannedCents"] = row["actualCents"] = row.pop("net")
+        self.rows[1]["actualCents"] += 1
+        self.rows[2]["actualCents"] -= 1
+        self.rule["fields"]["cents"] = "actualCents"
+        packet = {"baseline": base, "observed": self.rows}
+        approved = reconcile.mapping_digest(self.rule)
+        self.check(packet, "fail")
+        self.rule["fields"]["cents"] = "plannedCents"
+        r = self.check(packet, "review")
+        self.assertEqual(r["items"][0]["details"]["pending_columns"], [{"field":"plannedCents","target_row":1}])
+        short = cv.assurance.brief(r)["items"][0]
+        self.assertEqual(short["pending_columns"], [{"field":"plannedCents","target_row":1}])
+        self.assertFalse(short["mapping_checked"])
+        self.assertIn("plannedCents", short["issues"][0]["next"])
+        self.rule["mapping_sha256"] = approved
+        self.check(packet, "review")
+        self.rule["mapping_sha256"] = reconcile.mapping_digest(self.rule)
+        self.assertTrue(self.check(packet, "pass")["items"][0]["details"]["mapping_checked"])
+        self.rule["mapping_sha256"] = approved
+        self.rule["fields"]["cents"] = "actualCents"
+        self.rule["fields"] = dict(reversed(self.rule["fields"].items()))
+        self.check(packet, "fail")
+        self.rule["keys"]["sale"] = "other"
+        self.check(packet, "review")
+        self.rule["mapping_sha256"] = "bad"
+        self.check(packet, "unsupported")
+
+    def test_pending_plan_cannot_hide_a_known_mismatch(self):
+        self.rule["fields"]["cents"] = "计划金额"
+        for r in self.rows:
+            r["计划金额"] = r["实收金额"] = r.pop("net")
+        self.rows[-1]["计划金额"] += 1
+        self.check(self.rows, "review")
+        self.rows[1]["refund"] = not self.rows[1]["refund"]
+        out = self.check(self.rows, "fail", independent="pass", reviewer="step-5")
+        self.assertEqual(out["secondary"]["status"], "fail")
+        self.assertEqual(out["items"][0]["details"]["differences"]["changed"], 1)
+        self.rows[1]["refund"] = not self.rows[1]["refund"]
+        self.check(self.rows[:-1], "fail")
+        for row in self.rows:
+            row["实收件数"] = row.pop("实收金额")
+        self.check(self.rows, "fail")
+
+    def test_decimal_metadata_does_not_mask_a_wrong_amount(self):
+        self.rows[0]["comment"] = {"rate": 0.75, "private": "omitted"}
+        passed = self.check(self.rows, "pass")
+        self.assertNotIn("omitted", json.dumps(passed))
+        self.rows[1]["net"] += 1
+        self.rows[2]["net"] -= 1
+        self.check(self.rows, "fail")
+        base = self.rule.pop("expect")
+        self.rule["expect_sha256"] = sha(canon(base).encode())
+        packet = dict(baseline=base, observed=self.rows)
+        self.check(packet, "fail")
+        self.rows[1]["net"] = 0.5
+        self.check(packet, "unsupported")
+        self.rows[1]["net"] = 0
+        base[0]["note"] = 0.5
+        self.check(packet, "unsupported")
 
     def test_changed_total_unchanged(self):
         self.rows[1]["net"] -= 1

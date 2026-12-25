@@ -83,7 +83,7 @@ async def probe(home, project, args, version, authorize):
         path.write_bytes((pairs / "posted.json").read_bytes())
         repaired = await call("verify_check", **ticket)
         assert repaired["status"] == "pass" and repaired["report"]["changes"]["fixed"] == 1
-        assert repaired["items"][0]["details"]["mutations"]["caught"] == 4
+        assert repaired["items"][0]["details"]["mutations"]["caught"] == 5
         repeated = await call("verify_check", brief=True, **ticket)
         assert repeated["report"]["comparison"] == "same" and not repeated["report"]["changes"]["fixed"]
         assert path.read_bytes() == (pairs / "posted.json").read_bytes()
