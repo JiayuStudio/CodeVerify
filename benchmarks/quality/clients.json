@@ -1,0 +1,458 @@
+{
+  "version": "0.14.0",
+  "primary_score_includes_followups": false,
+  "desktop_macos": {
+    "scope": "local MCP, same synthetic inputs per endpoint",
+    "valid_cases_per_endpoint": 12,
+    "valid_cases_passed_per_endpoint": 12,
+    "injected_per_endpoint": 37,
+    "detected_per_endpoint": 37,
+    "reconcile": [
+      {
+        "client": "Step Code",
+        "version": "0.14.0",
+        "bad": "fail",
+        "secondary": "sorted_projection",
+        "wrong_cells": 2,
+        "fixed": 1,
+        "probes": 4,
+        "repeated": 0
+      },
+      {
+        "client": "Grok Bot",
+        "version": "0.14.0",
+        "bad": "fail",
+        "secondary": "sorted_projection",
+        "wrong_cells": 2,
+        "fixed": 1,
+        "probes": 4,
+        "repeated": 0
+      },
+      {
+        "client": "MiniMax Code",
+        "version": "0.14.0",
+        "bad": "fail",
+        "secondary": "sorted_projection",
+        "wrong_cells": 2,
+        "fixed": 1,
+        "probes": 4,
+        "repeated": 0
+      },
+      {
+        "client": "DeepSeek Harness",
+        "version": "0.14.0",
+        "bad": "fail",
+        "secondary": "sorted_projection",
+        "wrong_cells": 2,
+        "fixed": 1,
+        "probes": 4,
+        "repeated": 0
+      }
+    ]
+  },
+  "mobile_artifacts_offline_macos": {
+    "CodeVerify-Amoo-0.14.0.py.txt": {
+      "B": {
+        "exit": 1,
+        "answers": {
+          "B01": "R",
+          "B02": "P",
+          "B03": "F",
+          "B04": "F",
+          "B05": "F",
+          "B06": "P",
+          "B07": "P",
+          "B08": "P",
+          "B09": "F",
+          "B10": "F",
+          "B11": "P",
+          "B12": "F",
+          "B13": "P",
+          "B14": "P",
+          "B15": "F",
+          "B16": "P",
+          "B17": "F",
+          "B18": "P",
+          "B19": "F",
+          "B20": "F",
+          "B21": "F",
+          "B22": "P",
+          "B23": "F",
+          "B24": "P",
+          "B25": "F",
+          "B26": "R",
+          "B27": "F",
+          "B28": "F"
+        },
+        "errors": [],
+        "group_bits": ""
+      },
+      "C": {
+        "exit": 1,
+        "answers": {
+          "C01": "F",
+          "C02": "P",
+          "C03": "P",
+          "C04": "F",
+          "C05": "F",
+          "C06": "P",
+          "C07": "R",
+          "C08": "F",
+          "C09": "P",
+          "C10": "P",
+          "C11": "F",
+          "C12": "F",
+          "C13": "P",
+          "C14": "P",
+          "C15": "P",
+          "C16": "R",
+          "C17": "P",
+          "C18": "F",
+          "C19": "F",
+          "C20": "P",
+          "C21": "F",
+          "C22": "F",
+          "C23": "F",
+          "C24": "P",
+          "C25": "P",
+          "C26": "F",
+          "C27": "F",
+          "C28": "R",
+          "C29": "P",
+          "C30": "P",
+          "C31": "F",
+          "C32": "R",
+          "C33": "R",
+          "C34": "F",
+          "C35": "R",
+          "C36": "F",
+          "C37": "F",
+          "C38": "P",
+          "C39": "F",
+          "C40": "P"
+        },
+        "errors": [],
+        "group_bits": "1?0?0001"
+      },
+      "D": {
+        "exit": 1,
+        "answers": {
+          "D01": "F",
+          "D02": "F",
+          "D03": "F",
+          "D04": "F",
+          "D05": "P",
+          "D06": "P",
+          "D07": "F",
+          "D08": "F",
+          "D09": "R",
+          "D10": "F",
+          "D11": "F",
+          "D12": "F",
+          "D13": "F",
+          "D14": "P",
+          "D15": "P",
+          "D16": "F",
+          "D17": "P",
+          "D18": "F",
+          "D19": "P",
+          "D20": "P",
+          "D21": "F",
+          "D22": "F",
+          "D23": "P",
+          "D24": "F",
+          "D25": "P"
+        },
+        "errors": [],
+        "group_bits": ""
+      }
+    },
+    "CodeVerify-Skill-0.14.0.zip": {
+      "B": {
+        "exit": 1,
+        "answers": {
+          "B01": "R",
+          "B02": "P",
+          "B03": "F",
+          "B04": "F",
+          "B05": "F",
+          "B06": "P",
+          "B07": "P",
+          "B08": "P",
+          "B09": "F",
+          "B10": "F",
+          "B11": "P",
+          "B12": "F",
+          "B13": "P",
+          "B14": "P",
+          "B15": "F",
+          "B16": "P",
+          "B17": "F",
+          "B18": "P",
+          "B19": "F",
+          "B20": "F",
+          "B21": "F",
+          "B22": "P",
+          "B23": "F",
+          "B24": "P",
+          "B25": "F",
+          "B26": "R",
+          "B27": "F",
+          "B28": "F"
+        },
+        "errors": [],
+        "group_bits": ""
+      },
+      "C": {
+        "exit": 1,
+        "answers": {
+          "C01": "F",
+          "C02": "P",
+          "C03": "P",
+          "C04": "F",
+          "C05": "F",
+          "C06": "P",
+          "C07": "R",
+          "C08": "F",
+          "C09": "P",
+          "C10": "P",
+          "C11": "F",
+          "C12": "F",
+          "C13": "P",
+          "C14": "P",
+          "C15": "P",
+          "C16": "R",
+          "C17": "P",
+          "C18": "F",
+          "C19": "F",
+          "C20": "P",
+          "C21": "F",
+          "C22": "F",
+          "C23": "F",
+          "C24": "P",
+          "C25": "P",
+          "C26": "F",
+          "C27": "F",
+          "C28": "R",
+          "C29": "P",
+          "C30": "P",
+          "C31": "F",
+          "C32": "R",
+          "C33": "R",
+          "C34": "F",
+          "C35": "R",
+          "C36": "F",
+          "C37": "F",
+          "C38": "P",
+          "C39": "F",
+          "C40": "P"
+        },
+        "errors": [],
+        "group_bits": "1?0?0001"
+      },
+      "D": {
+        "exit": 1,
+        "answers": {
+          "D01": "F",
+          "D02": "F",
+          "D03": "F",
+          "D04": "F",
+          "D05": "P",
+          "D06": "P",
+          "D07": "F",
+          "D08": "F",
+          "D09": "R",
+          "D10": "F",
+          "D11": "F",
+          "D12": "F",
+          "D13": "F",
+          "D14": "P",
+          "D15": "P",
+          "D16": "F",
+          "D17": "P",
+          "D18": "F",
+          "D19": "P",
+          "D20": "P",
+          "D21": "F",
+          "D22": "F",
+          "D23": "P",
+          "D24": "F",
+          "D25": "P"
+        },
+        "errors": [],
+        "group_bits": ""
+      }
+    }
+  },
+  "codex": {
+    "scope": "manifest and MCP packaging",
+    "interactive_session": false
+  },
+  "step5_explicit_mcp_followups": [
+    {
+      "topic": "连续三轮票务对账",
+      "model": "step-5",
+      "tokens": 4525,
+      "seconds": 17.4,
+      "evidence": {
+        "version": "0.14.0",
+        "stages": [
+          {
+            "round": 1,
+            "status": "fail",
+            "card": "CV 第1轮 · 明细对账 · revenue.json · 未通过\n■■■□□□  3/6 项通过\n× 未通过  实交重单  1，要求 0\n× 未通过  实交漏单  1，要求 0\n? 待核  逐列差异\n原判通过，专项未通过",
+            "differences": {
+              "invalid": 0,
+              "duplicate": 1,
+              "missing": 1,
+              "extra": 0,
+              "changed": 0
+            },
+            "changed": {
+              "fixed": 0,
+              "confirmed": 0,
+              "new": 0,
+              "failed": 2,
+              "pending": 1
+            },
+            "compare": "first",
+            "confirmation": "sorted_projection"
+          },
+          {
+            "round": 2,
+            "status": "pass",
+            "card": "CV 第2轮 · 明细对账 · revenue.json · 通过\n■■■■■■  3/6 → 6/6 项通过\n✓ 已修复  实交重单  1 → 0\n✓ 已修复  实交漏单  1 → 0\n✓ 已核实  逐列差异  0",
+            "differences": {
+              "invalid": 0,
+              "duplicate": 0,
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "changed": {
+              "fixed": 2,
+              "confirmed": 1,
+              "new": 0,
+              "failed": 0,
+              "pending": 0
+            },
+            "compare": "compared",
+            "confirmation": null
+          },
+          {
+            "round": 3,
+            "status": "pass",
+            "card": "CV 第3轮 · 明细对账 · revenue.json · 通过\n■■■■■■  6/6 → 6/6 项通过\n专项结果未变",
+            "differences": {
+              "invalid": 0,
+              "duplicate": 0,
+              "missing": 0,
+              "extra": 0,
+              "changed": 0
+            },
+            "changed": {
+              "fixed": 0,
+              "confirmed": 0,
+              "new": 0,
+              "failed": 0,
+              "pending": 0
+            },
+            "compare": "same",
+            "confirmation": null
+          }
+        ]
+      }
+    },
+    {
+      "topic": "E7审批路径补测",
+      "model": "step-5",
+      "tokens": 4214,
+      "seconds": 20.2,
+      "evidence": {
+        "version": "0.14.0",
+        "stages": [
+          {
+            "approved": null,
+            "status": "review",
+            "rule": {
+              "source": {
+                "E7": "数量必须为17"
+              },
+              "checks": {
+                "E7": {
+                  "path": "/job/requested",
+                  "op": "eq",
+                  "value": 17
+                }
+              }
+            },
+            "summary": "原始需求 1 项，失败 0 项，待确认 1 项",
+            "issues": [
+              {
+                "expected": "满足原始需求 E7",
+                "actual": "同时存在计划与实绩，当前条件指向计划，未获批准的路径无法判定实交。请补充原始路径后复验",
+                "next": "先对照原文、条件与目标路径，再复核成品"
+              }
+            ],
+            "compare": "first"
+          },
+          {
+            "approved": "output",
+            "status": "pass",
+            "rule": {
+              "source": {
+                "E7": "数量必须为17"
+              },
+              "checks": {
+                "E7": {
+                  "path": "/job/output",
+                  "op": "eq",
+                  "value": 17
+                }
+              },
+              "bindings": {
+                "E7": {
+                  "path": "/job/output"
+                }
+              }
+            },
+            "summary": "原始需求 1 项，失败 0 项，待确认 0 项",
+            "issues": [],
+            "compare": "changed"
+          },
+          {
+            "approved": "requested",
+            "status": "fail",
+            "rule": {
+              "source": {
+                "E7": "数量必须为17"
+              },
+              "checks": {
+                "E7": {
+                  "path": "/job/requested",
+                  "op": "eq",
+                  "value": 17
+                }
+              },
+              "bindings": {
+                "E7": {
+                  "path": "/job/requested"
+                }
+              }
+            },
+            "summary": "原始需求 1 项，失败 1 项，待确认 0 项",
+            "issues": [
+              {
+                "expected": "满足原始需求 E7",
+                "actual": "integer 与指定值或类型不符",
+                "next": "先对照原文、条件与目标路径，再复核成品"
+              }
+            ],
+            "compare": "changed"
+          }
+        ]
+      }
+    }
+  ],
+  "interpretation": "第二例的三项判定正确。模型额外断言两种批准条件无法同时满足，缺乏依据。两个不同字段可以同时为17，审批范围的变化也不算文件已修复。"
+}

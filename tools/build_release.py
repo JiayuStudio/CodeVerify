@@ -22,6 +22,7 @@ AUDIT_FILES = tuple("examples/audit/"+name+".json" for name in
 DOCS = GUIDES + AUDIT_FILES + (
     "integrations/macos/minimax-mcp.json", "integrations/macos/deepseek-desktop.yml",
     "integrations/macos/jiayu-codeverify/SKILL.md", "tools/test_macos_mcp.py",
+    "benchmarks/quality/clients.md", "benchmarks/quality/clients.json",
     "benchmarks/quality/README.md", "benchmarks/quality/cases.zip", "benchmarks/quality/replay.py",
     "benchmarks/quality/results.json", "benchmarks/quality/decisions.csv", "benchmarks/quality/speed.json",
     "benchmarks/quality/holdout.py", "benchmarks/quality/extra_domains.py", "benchmarks/quality/paired_speed.py",

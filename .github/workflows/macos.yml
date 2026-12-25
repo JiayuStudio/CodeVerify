@@ -32,6 +32,7 @@ jobs:
       - run: python -IB tools/test_macos_mcp.py
       - run: python -IB benchmarks/replay.py
       - run: python -IB benchmarks/cad/replay.py
+      - run: python -IB benchmarks/quality/replay.py
       - name: Build and check the kit
         run: |
           python -IB tools/build_release.py

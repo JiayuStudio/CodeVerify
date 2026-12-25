@@ -2,13 +2,17 @@
 
 JIAYU CodeVerify 是一款 **AI 交付验收插件**。它按原始要求检查合同正文、宣传文案、数据库变更和逐条需求，也能核对代码、CAD 图纸、三维模型和游戏数据，把实测值与目标值逐项对照，列出偏差和待复核项。
 
-**Step 5实测**　在[143件交付物对比](benchmarks/quality/README.md)中，独立复审与新版辅助复审的正确率从 **97.90% 提至 99.30%**，误放从 **2次降至0次**。新版多识别了一处壁厚矛盾和一段双声道满幅音频。四批里有两批独立复审已经全部判对。
+**Step 5 实测**　在[143件合成交付物](benchmarks/quality/README.md)中，独立复审判对140件，使用v0.14.0复审判对142件。正确率 **97.90% → 99.30%**，净增 **1.40个百分点**，误放 **2件 → 0件**。新版发现零件沿Z轴的实体段比总高多了1微米。另一件是双声道音频满幅样本超限，两版工具都查到了，Step 5只在新版辅助的这轮采纳了提示。
 
 | 使用环境 | 接入方式 |
 |---|---|
 | Mac 和 Windows x64 预览 | [Step Code](docs/clients/step-code.md) · [Codex](docs/clients/codex.md) |
 | Mac 本机 MCP | [Grok Bot](docs/clients/grok-bot.md) · [MiniMax Code](docs/clients/minimax-code.md) · [DeepSeek Harness](docs/clients/deepseek-harness.md) |
 | 手机和技能工作区 | [Step Studio](docs/clients/step-studio.md) · [Amoo](docs/clients/amoo.md) |
+
+[七端接入教程](docs/clients/README.md) · [各端实测范围与安装后补测](benchmarks/quality/clients.md) · [v0.14.0 发布与下载](https://github.com/JiayuStudio/CodeVerify/releases/tag/v0.14.0)
+
+本轮在Mac上验证了Step Code及三个本机MCP入口，各通过12个样例，拦截37个预设错误。Amoo脚本和Step Studio技能包在Mac上离线复算各93/93，未重测线上会话。Codex核对了插件清单和MCP入口，未做交互验收。Windows x64保留预览标记，见[自动测试](https://github.com/JiayuStudio/CodeVerify/actions/workflows/windows.yml)。
 
 桌面端只读检查已授权目录。手机端检查你指定的附件，发送前请确认资料适合交给相应平台处理。
 
@@ -139,11 +143,11 @@ Amoo 纠正了两处装配误判，一对分离的四面体被误拒，一对相
 
 **模型适配**　Step 5、GPT-6.2 Sol、GPT-6.1 Terra 和 GPT-6 Luna 在首判与实测的通过、失败结论冲突时自动复验一次。Step 5 另支持按编号核对装配和碰撞回放。GPT-6.3 Astra 和未知型号可获取补充测量数据与差异记录。型号由调用方声明。
 
-**验收边界**　工具只能核对收到的条件。请明确单位、公差和文件范围。外观、交互体感、装配试装等仍需单独确认。
+**验收边界**　工具只能核对收到的条件。同时存在计划与实交时，请明确[批准的字段路径](docs/requirements.md)，并核对列映射。若把计划列当成实交列，检查可能误放。请明确单位、公差和文件范围。外观、交互体感、装配试装等仍需单独确认。
 
 ## 快速接入
 
-桌面端先解压页面顶部的七端预览套件，在含 `codeverify-stepcode` 的根目录打开终端。以下命令新建并授权一个专用测试目录。如果目录已存在，请在命令里改用一个未占用的目录名。首次安装需要下载依赖，完成后保留解压目录。
+首次接入Step Code或Codex时，先解压页面顶部的七端预览套件，在含 `codeverify-stepcode` 的根目录打开终端。以下命令新建并授权一个专用测试目录。如果目录已存在，请在命令里改用一个未占用的目录名。首次安装需要下载依赖，完成后保留解压目录。
 
 ### Mac
 
@@ -202,9 +206,9 @@ codex plugin add codeverify-lab@jiayu-studio
 
 ## 首次验收
 
-桌面端在已授权项目中新开会话，用 `/mcp` 查看连接，让助手调用 `verify_capabilities`，确认 `approved_scope=project`。手机端先核对脚本的 `--self-test` 和 `--capabilities`。
+桌面端按[对应教程](docs/clients/README.md)检查连接并新开会话，让助手调用 `verify_capabilities`。核对版本为 `0.14.0`。用 `--project` 指定项目时应显示 `approved_scope=project`，只授权独立收件箱时应显示 `approved_scope=inbox`。手机端先核对脚本的 `--self-test` 和 `--capabilities`。
 
-在已授权的空白测试目录创建 `sample.json`，内容为 `{"count":37}`。手机端把文件与下列要求一起发送。
+在已授权的测试目录或收件箱中创建 `sample.json`，内容为 `{"count":37}`。手机端把文件与下列要求一起发送。
 
 > 用 CodeVerify 检查 sample.json，文件保持不变。先按 count 等于 37 验收，再按 38 验收。两次都用 json_exact，列出实际收到的条件、实测值和状态。
 

@@ -2,6 +2,8 @@
 
 [下载七端预览套件 0.14.0](../../downloads/JIAYU-CodeVerify-0.14.0.zip) · [校验值](../../downloads/SHA256.txt)
 
+[七端验证范围](../../benchmarks/quality/clients.md) · [Step 5对照实测](../../benchmarks/quality/README.md) · [试用逐笔对账](../reconcile.md)
+
 | 入口 | 交付物 | 在哪里执行 |
 |---|---|---|
 | [Step Code](step-code.md) | macOS 插件 ZIP 或 Windows 本机生成的 ZIP | 桌面授权目录 |
@@ -23,13 +25,13 @@ Grok Bot、MiniMax Code 和 DeepSeek Harness 均可通过同一份本地脚本�
 - **已有 Step Code 插件**　已安装本版插件并准备好环境时，先确认 `$HOME/.stepcode/plugins/codeverify-lab/start.sh` 存在。三份模板默认使用这个位置。若使用其他安装位置，请改用实际的可信脚本路径。
 - **独立套件**　不需要安装 Step Code。把完整套件解压到 `$HOME/Applications/CodeVerify`，目录中应直接包含 `codeverify-stepcode`。如果目录已存在，保留旧版，使用自己的空目录。在各端配置和命令里将 `$HOME/.stepcode/plugins/codeverify-lab/start.sh` 换成 `$HOME/Applications/CodeVerify/codeverify-stepcode/start.sh` 或对应实际位置。
 
-首次安装在套件根目录执行 `python3 -IB codeverify-stepcode/prepare.py`，需要 Python 3.11 或更高版本。初始授权仅限 `~/CodeVerify-Lab/inbox`。已有环境会沿用当前授权，请在增加新客户端前确认范围。要改用独立项目或增加 CAD 支持，参阅[准备环境与授权](../../INSTALL.md)。
+首次安装在套件根目录执行 `python3 -IB codeverify-stepcode/prepare.py`，需要 Python 3.11 或更高版本。初始授权仅限 `~/CodeVerify-Lab/inbox`。已有环境接入新客户端时，直接复用已准备的环境并核对当前授权。重复运行无参数的 `prepare.py` 会把项目授权重置为收件箱，影响所有共用客户端。已准备环境单独追加 `--cad` 时会保留现有授权。要改用独立项目或增加 CAD 支持，参阅[准备环境与授权](../../INSTALL.md)。
 
 同一用户下的本地客户端共用一份目录授权。各次连接独立保存复查状态。文件在本机读取，工具回执可包含文件名、规则和实测值，使用前确认可交由客户端处理。未列入支持名单的型号用 `reviewer=unknown` 保留原判。没有原判时同时省略 `independent` 和 `reviewer`。
 
 更新前保留旧版本，核对新套件校验值和依赖，再替换固定位置的整份插件或套件。避免将新旧文件混用。重新连接后调用 `verify_capabilities` 核对实际版本，必要时在空闲时重开应用。切换版本后从首轮重新记录。撤销所有共用客户端的项目授权时，在套件根目录执行 `python3 -IB codeverify-stepcode/prepare.py --revoke`，之后新连接仅能读独立收件箱。只需停用某一端时，移除对应条目即可。
 
-[三端实测和可复查的数据](../../benchmarks/desktop/README.md) · [每轮结果卡](../reports.md)
+[0.14.0七端验证记录](../../benchmarks/quality/clients.md) · [0.13.1三端历史数据](../../benchmarks/desktop/README.md) · [每轮结果卡](../reports.md)
 
 ## 只下载手机所需文件
 

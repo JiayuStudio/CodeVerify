@@ -2,7 +2,7 @@
 
 2026-12-26，在Step Code中指定`step / step-5`，推理等级high。用同一批143件合成文件对照。**Step 5单独复审140件正确，配合0.14.0复审142件正确，净增1.40个百分点。** 本次误放从2件降至0件。工具单独执行的成绩另列。
 
-[逐件结论](decisions.csv) · [用量与错题](results.json) · [原始合成样本](cases.zip) · [复算脚本](replay.py) · [本地耗时](speed.json)
+[七端实测与安装后补测](clients.md) · [逐件结论](decisions.csv) · [用量与错题](results.json) · [原始合成样本](cases.zip) · [复算脚本](replay.py) · [本地耗时](speed.json)
 
 ## Step 5最后采纳了哪些意见
 
