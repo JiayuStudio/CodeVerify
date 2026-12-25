@@ -1,6 +1,8 @@
 # macOS 桌面端安装
 
-使用其他平台时，先看[四端接入指南](docs/clients/README.md)。
+使用其他平台时，先看[七端接入指南](docs/clients/README.md)。
+
+使用 Grok Bot、MiniMax Code 或 DeepSeek Harness 时，请按[本机 MCP 共用入口](docs/clients/README.md#mac-共用入口)准备。以下操作针对 Step Code 和 Codex。
 
 准备好 macOS、支持插件的 Step Code 或 Codex，以及 Python 3.11 或以上版本。两种安装方式都要先在本机准备环境并授权。使用[独立插件源](MARKETPLACE.md)或导入内层 ZIP，任选其一。
 

@@ -12,7 +12,7 @@ sys.path.insert(0, str(PLUGIN))
 import pack
 
 SOURCES = {"SKILL.md": "mobile/SKILL.md", "__main__.py": "mobile/__main__.py",
-           "references/rules.md": "mobile/rules.md", "scripts/verify.py": "mobile/scripts/verify.py",
+           "references/rules.md": "mobile/references/rules.md", "scripts/verify.py": "mobile/scripts/verify.py",
            "LICENSE": "LICENSE"}
 SOURCES.update({"scripts/core/" + name: "codeverify-stepcode/" + name
                 for name in pack.MEMBERS if name.endswith(".py")})

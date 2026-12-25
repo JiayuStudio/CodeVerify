@@ -1,0 +1,13 @@
+- insert:
+    - id: jiayu-codeverify
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: jiayu-codeverify
+        transport: stdio
+        command: /bin/sh
+        args:
+          - '-c'
+          - 'exec /bin/sh "$HOME/.stepcode/plugins/codeverify-lab/start.sh"'
+        toolLoading: eager
+        toolCallTimeoutMs: 180000
+        failOnStartupError: false

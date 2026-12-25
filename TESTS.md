@@ -1,4 +1,6 @@
-# 0.13.1 四端验收入口
+# 0.13.1 七端验收入口
+
+[三个 Mac 客户端的验证范围和逐项数据](benchmarks/desktop/README.md)。用已安装依赖的 Python 执行 `python3 -IB tools/test_macos_mcp.py`，在临时目录验证三份启动命令、逐轮结果和授权撤销。
 
 在codeverify-stepcode下执行 python3 -B -m unittest test_report -v 核对逐轮变化、冲突、缺证据和历史报告。工具测试另覆盖打包入口的实际复测。
 
@@ -14,7 +16,7 @@
 
 ## 项目清单回归
 
-运行 [四端打包测试](tools/test_clients.py) 检查各端入口与教程，再按[分端指南](docs/clients/README.md)验证项目清单。Windows x64 本机复测入口为 [test_windows.py](tools/test_windows.py)。请分别记录本机算法回归、已打包脚本调用、实际客户端对话和不支持的范围。下方历史记录沿用当时的版本、样本与统计口径。
+运行 [七端打包测试](tools/test_clients.py) 检查各端入口与教程，再按[分端指南](docs/clients/README.md)验证项目清单。Windows x64 本机复测入口为 [test_windows.py](tools/test_windows.py)。请分别记录本机算法回归、已打包脚本调用、实际客户端对话和不支持的范围。下方历史记录沿用当时的版本、样本与统计口径。
 
 # 四端适配记录 · 0.11.0-beta.2
 

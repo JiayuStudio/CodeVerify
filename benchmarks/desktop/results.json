@@ -1,0 +1,99 @@
+{
+  "version": "0.13.1",
+  "scope": "synthetic_desktop_integration",
+  "clients": [
+    {
+      "name": "Grok Bot",
+      "test_layer": "Mac local MCP bridge",
+      "samples_passed": 12,
+      "samples_total": 12,
+      "mutations_caught": 37,
+      "mutations_generated": 37,
+      "caught_by_domain": {
+        "ui": 2,
+        "flow": 3,
+        "database": 4,
+        "ledger": 4,
+        "api": 3,
+        "automation": 3,
+        "backup": 3,
+        "game": 3,
+        "manufacture": 2,
+        "media": 6,
+        "knowledge": 2,
+        "release": 2
+      },
+      "outside_scope": "unsupported",
+      "conflict": {
+        "independent": "fail",
+        "supplemental": "pass",
+        "policy": "advisory",
+        "host_retest": "pass"
+      }
+    },
+    {
+      "name": "MiniMax Code",
+      "test_layer": "MCP connection pool",
+      "samples_passed": 12,
+      "samples_total": 12,
+      "mutations_caught": 37,
+      "mutations_generated": 37,
+      "caught_by_domain": {
+        "ui": 2,
+        "flow": 3,
+        "database": 4,
+        "ledger": 4,
+        "api": 3,
+        "automation": 3,
+        "backup": 3,
+        "game": 3,
+        "manufacture": 2,
+        "media": 6,
+        "knowledge": 2,
+        "release": 2
+      },
+      "outside_scope": "unsupported",
+      "conflict": {
+        "independent": "fail",
+        "supplemental": "pass",
+        "policy": "advisory",
+        "host_retest": "pass"
+      }
+    },
+    {
+      "name": "DeepSeek Harness",
+      "test_layer": "Cordis MCP client",
+      "samples_passed": 12,
+      "samples_total": 12,
+      "mutations_caught": 37,
+      "mutations_generated": 37,
+      "caught_by_domain": {
+        "ui": 2,
+        "flow": 3,
+        "database": 4,
+        "ledger": 4,
+        "api": 3,
+        "automation": 3,
+        "backup": 3,
+        "game": 3,
+        "manufacture": 2,
+        "media": 6,
+        "knowledge": 2,
+        "release": 2
+      },
+      "outside_scope": "unsupported",
+      "conflict": {
+        "independent": "fail",
+        "supplemental": "pass",
+        "policy": "advisory",
+        "host_retest": "pass"
+      }
+    }
+  ],
+  "cards": [
+    "CV 第1轮 · 游戏回放 · 游戏存档.json · 通过\n■■■■■■■■  8/8 项通过",
+    "CV 第2轮 · 游戏回放 · 游戏存档.json · 未通过\n■■■■■■■□  8/8 → 7/8 项通过\n! 新增问题  读档结果  6 → 3，要求 6\n原判通过，专项未通过",
+    "CV 第3轮 · 游戏回放 · 游戏存档.json · 通过\n■■■■■■■■  7/8 → 8/8 项通过\n✓ 已修复  读档结果  3 → 6",
+    "CV 第4轮 · 游戏回放 · 游戏存档.json · 通过\n■■■■■■■■  8/8 → 8/8 项通过\n专项结果未变"
+  ]
+}

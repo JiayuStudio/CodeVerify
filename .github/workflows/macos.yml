@@ -26,9 +26,10 @@ jobs:
           import unittest
           suite = unittest.defaultTestLoader.discover(".")
           result = unittest.TextTestRunner(verbosity=2).run(suite)
-          if result.skipped or not result.wasSuccessful() or result.testsRun < 101:
+          if result.skipped or not result.wasSuccessful() or result.testsRun < 123:
               raise SystemExit(1)
           PY
+      - run: python -IB tools/test_macos_mcp.py
       - run: python -IB benchmarks/replay.py
       - run: python -IB benchmarks/cad/replay.py
       - name: Build and check the kit

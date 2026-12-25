@@ -4,17 +4,35 @@ JIAYU CodeVerify 是一款 **AI 交付验收插件**。它按原始要求检查�
 
 在 [Step 5 的 72 道 CAD 验收题](#实测结果)中，正确率从 **87.50% 提至 98.61%**，误放行从 **5 次降至 0 次**。
 
-**Mac（macOS）和 Windows** 可在 Step Code、Codex 中只读检查授权项目。**Step Studio 和手机 Amoo** 可在各自的工作区检查你指定的附件。
+| 使用环境 | 接入方式 |
+|---|---|
+| Mac 和 Windows x64 预览 | [Step Code](docs/clients/step-code.md) · [Codex](docs/clients/codex.md) |
+| Mac 本机 MCP | [Grok Bot](docs/clients/grok-bot.md) · [MiniMax Code](docs/clients/minimax-code.md) · [DeepSeek Harness](docs/clients/deepseek-harness.md) |
+| 手机和技能工作区 | [Step Studio](docs/clients/step-studio.md) · [Amoo](docs/clients/amoo.md) |
 
-[下载四端预览套件 v0.13.1](./downloads/JIAYU-CodeVerify-0.13.1.zip) · [SHA-256 校验值](./downloads/SHA256.txt) · [Mac 正式版 v0.10.0](https://github.com/JiayuStudio/CodeVerify/releases/tag/v0.10.0)
+桌面端只读检查已授权目录。手机端检查你指定的附件，发送前请确认资料适合交给相应平台处理。
+
+[下载七端预览套件 v0.13.1](./downloads/JIAYU-CodeVerify-0.13.1.zip) · [SHA-256 校验值](./downloads/SHA256.txt) · [Mac 正式版 v0.10.0](https://github.com/JiayuStudio/CodeVerify/releases/tag/v0.10.0)
 
 [最近更新](#最近更新) · [实测结果](#实测结果) · [支持范围](#支持范围) · [Mac](#mac) · [Windows](#windows) · [Step Studio](#step-studio) · [Amoo](#amoo) · [首次验收](#首次验收)
 
 ## 最近更新
 
-**v0.13.1 · 每轮验收后显示改进**
+**v0.13.1 · 新增三个 Mac 入口，每轮显示改进**
+
+Grok Bot、MiniMax Code 和 DeepSeek Harness 可共用一份本机验收服务。套件提供[配置与操作步骤](docs/clients/README.md#mac-共用入口)。更新服务文件后，三个入口在下次重连时加载新版本。
+
+在[同一组本机回归测试](benchmarks/desktop/README.md)中，三个入口各通过 **12/12 个领域样例**，各拦截 **37/37 个预设错误**。这组数字衡量工具对指定错误的识别能力，模型正确率单独列在下方。
 
 每次检查返回一张简短的[结果卡](docs/reports.md)。同一份交付物复测时，列出具体修复、实测值变化、新增问题和待核项。也可将多轮回执生成可展开的离线报告。
+
+一份游戏存档要求余额为 6。修复前，文件中保存的是 3。同一份文件改正后再次验收，得到下面的结果卡。
+
+~~~text
+CV 第3轮 · 游戏回放 · 游戏存档.json · 通过
+■■■■■■■■  7/8 → 8/8 项通过
+✓ 已修复  读档结果  3 → 6
+~~~
 
 **v0.13.0 · 自动反例与十二领域验收**
 
@@ -53,7 +71,7 @@ JIAYU CodeVerify 是一款 **AI 交付验收插件**。它按原始要求检查�
 - **Windows x64** 新增本机安装、目录权限检查和中文路径支持。DXF、STEP 已通过正反例测试。
 - **Step Studio 与 Amoo** 新增共用的单文件脚本、附件校验和依赖自检。Step Studio 已验证私有预览，Amoo 已验证跨会话调用。
 
-**[v0.10.0 · 最新正式版](https://github.com/JiayuStudio/CodeVerify/releases/tag/v0.10.0)** 新增 DXF、DWG 图块坐标与 STEP 实体、体积、间隙验收，附 72 道 CAD 题的逐题结果与复算脚本。
+**[v0.10.0 · Mac 正式版](https://github.com/JiayuStudio/CodeVerify/releases/tag/v0.10.0)** 新增 DXF、DWG 图块坐标与 STEP 实体、体积、间隙验收，附 72 道 CAD 题的逐题结果与复算脚本。
 
 ## 实测结果
 
@@ -82,7 +100,7 @@ CAD 测试中，**误放行从 5 次降至 0 次，误拒从 4 次降至 1 次**
 
 Amoo 纠正了两处装配误判，一对分离的四面体被误拒，一对相交的四面体被放行。Step Studio 两个入口首判均为满分，复审没有增减。
 
-三个入口各测一次，使用上面 96 题中的 12 道装配题和 12 道回放题。三轮在同一对话内依次进行，最后明确要求调用脚本。结果只适用于这批题，未测自动调用率，手机端没有可核实的 token 数据。[测试方法和首批答卷](benchmarks/clients/README.md) · [私有预览逐题记录](https://github.com/JiayuStudio/CodeVerify/blob/main/benchmarks/clients/studio-preview.json)
+三个入口各测一次，使用上面 96 题中的 12 道装配题和 12 道回放题。三轮在同一对话内依次进行，最后明确要求调用脚本。结果只适用于这批题，未测自动调用率，手机端没有可核实的 token 数据。[测试方法和首批答卷](benchmarks/clients/README.md) · [私有预览逐题记录](benchmarks/clients/studio-preview.json)
 
 ## 支持范围
 
@@ -101,7 +119,7 @@ Amoo 纠正了两处装配误判，一对分离的四面体被误拒，一对相
 
 ## 快速接入
 
-桌面端先解压页面顶部的四端预览套件，在含 `codeverify-stepcode` 的根目录打开终端。以下命令新建并授权一个专用测试目录。如果目录已存在，请在命令里改用一个未占用的目录名。首次安装需要下载依赖，完成后保留解压目录。
+桌面端先解压页面顶部的七端预览套件，在含 `codeverify-stepcode` 的根目录打开终端。以下命令新建并授权一个专用测试目录。如果目录已存在，请在命令里改用一个未占用的目录名。首次安装需要下载依赖，完成后保留解压目录。
 
 ### Mac
 
@@ -121,6 +139,8 @@ codex plugin add codeverify-lab@jiayu-studio
 ~~~
 
 启用 DXF 和 STEP 可再运行 `python3 -IB codeverify-stepcode/prepare.py --cad`。DWG 另需 LibreDWG，转换后请人工核对图形保真度。[Mac 安装详解](INSTALL.md)
+
+**其他 Mac 客户端**　[Grok Bot](docs/clients/grok-bot.md) 选择「这台电脑」，[MiniMax Code](docs/clients/minimax-code.md) 合并 MCP 配置，[DeepSeek Harness](docs/clients/deepseek-harness.md) 加载桌面配置后可输入 `/jiayu-codeverify`。三者均可独立使用解压后的套件。
 
 ### Windows
 
@@ -174,7 +194,7 @@ codex plugin add codeverify-lab@jiayu-studio
 
 更新前保留旧包。桌面端重新准备环境、切换插件来源并重开会话，手机端重新核对新版脚本哈希。更换项目时重新指定 `--project`。撤销桌面授权时把准备命令里的 `--project` 和路径换成 `--revoke`，然后重开会话。彻底停用时移除插件或停止引用脚本。
 
-[四端教程](docs/clients/README.md) · [Step Code](docs/clients/step-code.md) · [Codex](docs/clients/codex.md) · [验收规则](codeverify-stepcode/skills/codeverify-lab/SKILL.md) · [实现原理](ARCHITECTURE.md) · [实测记录](TESTS.md) · [从源码构建](RELEASING.md) · [版本历史](https://github.com/JiayuStudio/CodeVerify/releases) · [反馈问题](https://github.com/JiayuStudio/CodeVerify/issues)
+[七端教程](docs/clients/README.md) · [Step Code](docs/clients/step-code.md) · [Codex](docs/clients/codex.md) · [验收规则](codeverify-stepcode/skills/codeverify-lab/SKILL.md) · [实现原理](ARCHITECTURE.md) · [实测记录](TESTS.md) · [从源码构建](RELEASING.md) · [版本历史](https://github.com/JiayuStudio/CodeVerify/releases) · [反馈问题](https://github.com/JiayuStudio/CodeVerify/issues)
 
 ## 来源与许可
 

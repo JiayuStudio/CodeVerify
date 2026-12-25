@@ -15,14 +15,18 @@ sys.path.insert(0, str(ROOT / "tools"))
 import build_mobile
 
 GUIDES = ("docs/clients/README.md", "docs/clients/step-code.md", "docs/clients/codex.md",
-          "docs/clients/step-studio.md", "docs/clients/amoo.md")
+          "docs/clients/step-studio.md", "docs/clients/amoo.md",
+          "docs/clients/grok-bot.md", "docs/clients/minimax-code.md", "docs/clients/deepseek-harness.md")
 AUDIT_FILES = tuple("examples/audit/"+name+".json" for name in
                     "plan ui flow database ledger api automation backup game manufacture media knowledge release".split())
 DOCS = GUIDES + AUDIT_FILES + (
+    "integrations/macos/minimax-mcp.json", "integrations/macos/deepseek-desktop.yml",
+    "integrations/macos/jiayu-codeverify/SKILL.md", "tools/test_macos_mcp.py",
+    "benchmarks/desktop/README.md", "benchmarks/desktop/results.json", "benchmarks/clients/studio-preview.json",
     "docs/reports.md","docs/audit.md","tools/prove.py","tools/observe.mjs","tools/capture.py","tools/scenarios.py",
     "docs/writing.md", "docs/database.md", "docs/requirements.md",
     "tools/build_mobile.py", "tools/test_clients.py", "mobile/amoo.py", "mobile/SKILL.md",
-    "mobile/rules.md", "mobile/scripts/verify.py", "mobile/__main__.py",
+    "mobile/references/rules.md", "mobile/scripts/verify.py", "mobile/__main__.py",
     ".agents/plugins/marketplace.json", "benchmarks/cases.json", "benchmarks/results.json",
     "benchmarks/cad/README.md", "benchmarks/cad/decisions.csv", "benchmarks/cad/cases.json",
     "benchmarks/cad/measurements.json", "benchmarks/cad/replay.py",
@@ -69,7 +73,7 @@ def build():
     for page in ("README.md", *GUIDES):
         prefix = "./" if page == "README.md" else "../../"
         text = items[page].decode()
-        label = "四端预览套件 " + ("v" if page == "README.md" else "") + version
+        label = "七端预览套件 " + ("v" if page == "README.md" else "") + version
         text = text.replace(f"[下载{label}]({prefix}downloads/JIAYU-CodeVerify-{version}.zip)", label)
         items[page] = text.replace(prefix + "downloads/", prefix).encode()
     for name in pack.MEMBERS + DEVELOPMENT:

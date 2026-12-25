@@ -1,6 +1,6 @@
 # CodeVerify 分端接入
 
-[下载四端预览套件 0.13.1](../../downloads/JIAYU-CodeVerify-0.13.1.zip) · [校验值](../../downloads/SHA256.txt)
+[下载七端预览套件 0.13.1](../../downloads/JIAYU-CodeVerify-0.13.1.zip) · [校验值](../../downloads/SHA256.txt)
 
 | 入口 | 交付物 | 在哪里执行 |
 |---|---|---|
@@ -8,10 +8,28 @@
 | [Codex](codex.md) | 本地插件源与 MCP | 桌面授权目录 |
 | [Step Studio](step-studio.md) | 手机使用 .py.txt 和构建指令，支持 ZIP 的入口可用源码包 | 支持执行脚本的技能工作区 |
 | [手机 Amoo](amoo.md) | 可审阅的 Python 文本和校验指令 | Amoo 执行工作区 |
+| [Grok Bot](grok-bot.md) | 本机命令连接器 | macOS 桌面授权目录 |
+| [MiniMax Code](minimax-code.md) | MCP 配置和技能 | macOS 桌面授权目录 |
+| [DeepSeek Harness](deepseek-harness.md) | Cordis 桌面配置和技能 | macOS 桌面授权目录 |
 
-桌面支持 macOS 与 [Windows x64 预览](../../WINDOWS.md)。手机与 Studio 不继承桌面目录授权，也不需要连接桌面 MCP。只有经同意的文件才能交给平台处理。
+Step Code 和 Codex 支持 macOS 与 [Windows x64 预览](../../WINDOWS.md)。其余三个本机入口在 Mac 验证。手机与 Studio 不继承桌面目录授权，也不需要连接桌面 MCP。只有经同意的文件才能交给平台处理。
 
 已经解压套件的用户可直接使用根目录中的脚本和接入指令，下载链接供仓库浏览时使用。
+
+## Mac 共用入口
+
+Grok Bot、MiniMax Code 和 DeepSeek Harness 均可通过同一份本地脚本启动只读 MCP。二选一。
+
+- **已有 Step Code 插件**　已安装本版插件并准备好环境时，先确认 `$HOME/.stepcode/plugins/codeverify-lab/start.sh` 存在。三份模板默认使用这个位置。若使用其他安装位置，请改用实际的可信脚本路径。
+- **独立套件**　不需要安装 Step Code。把完整套件解压到 `$HOME/Applications/CodeVerify`，目录中应直接包含 `codeverify-stepcode`。如果目录已存在，保留旧版，使用自己的空目录。在各端配置和命令里将 `$HOME/.stepcode/plugins/codeverify-lab/start.sh` 换成 `$HOME/Applications/CodeVerify/codeverify-stepcode/start.sh` 或对应实际位置。
+
+首次安装在套件根目录执行 `python3 -IB codeverify-stepcode/prepare.py`，需要 Python 3.11 或更高版本。初始授权仅限 `~/CodeVerify-Lab/inbox`。已有环境会沿用当前授权，请在增加新客户端前确认范围。要改用独立项目或增加 CAD 支持，参阅[准备环境与授权](../../INSTALL.md)。
+
+同一用户下的本地客户端共用一份目录授权。各次连接独立保存复查状态。文件在本机读取，工具回执可包含文件名、规则和实测值，使用前确认可交由客户端处理。未列入支持名单的型号用 `reviewer=unknown` 保留原判。没有原判时同时省略 `independent` 和 `reviewer`。
+
+更新前保留旧版本，核对新套件校验值和依赖，再替换固定位置的整份插件或套件。避免将新旧文件混用。重新连接后调用 `verify_capabilities` 核对实际版本，必要时在空闲时重开应用。切换版本后从首轮重新记录。撤销所有共用客户端的项目授权时，在套件根目录执行 `python3 -IB codeverify-stepcode/prepare.py --revoke`，之后新连接仅能读独立收件箱。只需停用某一端时，移除对应条目即可。
+
+[三端实测和可复查的数据](../../benchmarks/desktop/README.md) · [每轮结果卡](../reports.md)
 
 ## 只下载手机所需文件
 
@@ -30,7 +48,7 @@
 
 ## 业务验收
 
-四端均使用同一份规则对象。先按照原始委托独立审阅，再让助手调用已核实为 0.13.1 的入口，核对实际检查项和待审项。手机只传获准由平台处理的脱敏资料，真实客户资料优先在本地处理。
+各端使用同一份规则对象。先按照原始委托独立审阅，再让助手调用已核实为 0.13.1 的入口，核对实际检查项和待审项。手机只传获准由平台处理的脱敏资料，真实客户资料优先在本地处理。
 
 | 要验的内容 | 传给单件 rules 的对象 | 支持文件 |
 |---|---|---|

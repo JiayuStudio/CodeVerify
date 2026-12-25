@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "jiayu-codeverify": {
+      "type": "stdio",
+      "command": "/bin/sh",
+      "args": ["-c", "exec /bin/sh \"$HOME/.stepcode/plugins/codeverify-lab/start.sh\""],
+      "enabled": true,
+      "configured": true,
+      "builtin": false,
+      "description": "按原始要求只读验收交付物，每轮显示 report.card。"
+    }
+  }
+}

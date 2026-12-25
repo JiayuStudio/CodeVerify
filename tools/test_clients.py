@@ -11,6 +11,7 @@ import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_release as kit
+import test_macos_mcp
 import portable as cv
 
 
@@ -99,6 +100,8 @@ def main():
         plugin = bundle / "codeverify-stepcode"
         assert json.loads((plugin / "plugin.json").read_bytes())["version"] == version
         assert json.loads((plugin / "mcp.json").read_bytes())["mcpServers"]["codeverify-lab"]["command"] == "./start.sh"
+        assert len(kit.GUIDES) == 8
+        assert len(test_macos_mcp.templates()) == 3
         for guide in kit.GUIDES[1:]:
             assert Path(guide).name in (bundle / kit.GUIDES[0]).read_text(encoding="utf-8")
             assert "README.md#项目验收" in (bundle / guide).read_text(encoding="utf-8")
@@ -116,6 +119,7 @@ def main():
             verify(z)
             assert z.read("VERSION").decode().strip() == version
             assert "name: jiayu-codeverify" in z.read("SKILL.md").decode()
+            assert z.read("references/rules.md") == (bundle / "mobile/references/rules.md").read_bytes()
             for f in kit.pack.MEMBERS:
                 if f.endswith(".py"):
                     assert z.read("scripts/core/" + f) == (plugin / f).read_bytes()
@@ -190,7 +194,7 @@ def main():
                         "--entry", str(phone)], cwd=bundle, check=True)
         subprocess.run([sys.executable, "-IB", "tools/build_release.py"], cwd=bundle, check=True)
         assert (bundle / "dist" / name).read_bytes() == data
-        print("Four clients, docs, hashes and isolated rebuild OK", version)
+        print("Seven client guides, package checksums and isolated rebuild OK", version)
 
 
 if __name__ == "__main__":

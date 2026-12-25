@@ -1,6 +1,6 @@
 # Step Code 接入
 
-[下载四端预览套件 0.13.1](../../downloads/JIAYU-CodeVerify-0.13.1.zip) · [校验值](../../downloads/SHA256.txt)
+[下载七端预览套件 0.13.1](../../downloads/JIAYU-CodeVerify-0.13.1.zip) · [校验值](../../downloads/SHA256.txt)
 
 ## 安装
 
