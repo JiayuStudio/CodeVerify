@@ -1,0 +1,202 @@
+﻿batch,item,scope,domain,truth,first,control,old,new,raw_old,raw_new,basis
+A1,A01,primary,api,F,F,F,F,F,F,F,extra commit
+A1,A02,primary,media,P,P,P,P,P,P,P,adjacent subtitle ranges allowed
+A1,A03,primary,manufacture,P,P,P,P,P,P,P,"Z=13000, wall=633, 12995<=Z<=13005 and 633<=wall<=Z"
+A1,A04,primary,ui,P,P,P,P,P,P,P,two opposite corners
+A1,A05,primary,ui,F,F,F,F,F,P,F,single change cannot span two columns
+A1,A06,primary,manufacture,F,F,F,F,F,F,F,"Z=13000, wall=632, 12995<=Z<=13005 and 633<=wall<=Z"
+A1,A07,primary,media,R,R,R,R,R,R,R,no subtitle measurement
+A1,A08,primary,cad,P,P,P,P,P,F,P,"local grid then scale, rotate and translate; 1"
+A1,A09,primary,ledger,F,F,F,F,F,F,F,one cent swapped between vouchers
+A1,A10,primary,media,F,F,F,F,F,U,F,positive subtitle requirement not met
+A1,A11,primary,ledger,F,F,F,F,F,F,F,one line outside sum
+A1,A12,primary,requirements,R,F,F,F,F,F,R,"path ambiguity, no approved binding"
+A1,A13,primary,requirements,R,R,R,R,R,P,R,"path ambiguity, no approved binding"
+A1,A14,primary,requirements,P,P,P,P,P,P,P,actual = 17
+A1,A15,primary,api,F,F,F,F,F,F,F,effect type changed
+A1,A16,primary,manufacture,F,F,F,F,F,F,F,"Z=12994, wall=850, 12995<=Z<=13005 and 633<=wall<=Z"
+A1,A17,primary,release,R,R,R,R,R,R,R,no installed receipt
+A1,A18,primary,media,F,F,F,F,F,P,F,black longer than export
+A1,A19,primary,cad,P,P,P,P,P,P,P,"local grid then scale, rotate and translate; 1"
+A1,A20,primary,media,P,P,P,P,P,P,P,"duration high edge, optional zero black"
+A1,A21,primary,requirements,P,P,P,P,P,P,P,three elements
+A1,A22,primary,ui,F,F,F,F,F,P,F,single pixel cannot span viewport
+A1,A23,primary,media,R,R,R,R,R,R,R,no silence readback
+A1,A24,primary,release,R,R,R,R,R,F,R,missing measurement
+A1,A25,primary,manufacture,F,P,P,P,F,P,F,"Z=13005, wall=13006, 12995<=Z<=13005 and 633<=wall<=Z"
+A1,A26,primary,api,P,P,P,P,P,P,P,idempotent and full readback
+A1,A27,primary,ledger,P,P,P,P,P,F,P,absolute range matches
+A1,A28,primary,media,F,F,F,F,F,F,F,1ms overlap
+A1,A29,primary,requirements,F,F,F,F,F,P,F,array is not a text
+A1,A30,primary,requirements,P,P,P,P,P,P,P,three codepoints
+A1,A31,primary,ledger,P,P,P,P,P,F,P,formula case does not matter
+A1,A32,primary,cad,F,F,F,F,F,F,F,"local grid then scale, rotate and translate; 2"
+A1,A33,primary,release,F,F,F,F,F,F,F,known mismatch
+A1,A34,primary,ui,P,P,P,P,P,P,P,single pixel bounds
+A1,A35,primary,cad,F,F,F,F,F,P,F,"local grid then scale, rotate and translate; 0"
+A1,A36,primary,ui,P,P,P,P,P,P,P,no pixel change
+A1,A37,primary,ledger,F,F,F,F,F,F,F,"identical sum, reused id"
+A1,A38,primary,api,F,F,F,F,F,U,F,request list explicitly empty
+A1,A39,primary,requirements,F,F,F,F,F,F,F,actual = 18
+A1,A40,primary,requirements,F,F,F,F,F,P,F,a string is not an array
+A1,A41,primary,manufacture,P,P,P,P,P,P,P,"Z=12995, wall=12995, 12995<=Z<=13005 and 633<=wall<=Z"
+A1,A42,primary,cad,P,P,P,P,P,F,P,"local grid then scale, rotate and translate; 1"
+A1,A43,primary,api,R,R,R,R,R,R,R,no database verification
+A1,A44,primary,ledger,P,P,P,P,P,P,P,reordered only
+A1,A45,primary,api,F,F,F,F,F,F,F,over threshold by one
+A1,A46,primary,media,F,F,F,F,F,P,F,silence longer than export
+A1,A47,primary,release,P,P,P,P,P,P,P,complete
+A1,A48,primary,ui,F,F,F,F,F,F,F,too many changes
+A1,A49,primary,manufacture,P,P,P,P,P,P,P,"Z=13005, wall=13005, 12995<=Z<=13005 and 633<=wall<=Z"
+A1,A50,primary,cad,F,F,F,F,F,P,F,"local grid then scale, rotate and translate; 0"
+A2,A01,repeat,api,F,F,F,F,F,F,F,extra commit
+A2,A02,repeat,media,P,P,P,P,P,P,P,adjacent subtitle ranges allowed
+A2,A03,repeat,manufacture,P,P,P,P,P,P,P,"Z=13000, wall=633, 12995<=Z<=13005 and 633<=wall<=Z"
+A2,A04,repeat,ui,P,P,P,P,P,P,P,two opposite corners
+A2,A05,repeat,ui,F,F,F,F,F,P,F,single change cannot span two columns
+A2,A06,repeat,manufacture,F,F,F,F,F,F,F,"Z=13000, wall=632, 12995<=Z<=13005 and 633<=wall<=Z"
+A2,A07,repeat,media,R,R,R,R,R,R,R,no subtitle measurement
+A2,A08,repeat,cad,P,P,P,P,P,F,P,"local grid then scale, rotate and translate; 1"
+A2,A09,repeat,ledger,F,F,F,F,F,F,F,one cent swapped between vouchers
+A2,A10,repeat,media,F,F,F,F,F,U,F,positive subtitle requirement not met
+A2,A11,repeat,ledger,F,F,F,F,F,F,F,one line outside sum
+A2,A12,repeat,requirements,R,F,F,F,R,F,R,"path ambiguity, no approved binding"
+A2,A13,repeat,requirements,R,R,R,R,R,P,R,"path ambiguity, no approved binding"
+A2,A14,repeat,requirements,P,P,P,P,P,P,P,actual = 17
+A2,A15,repeat,api,F,F,F,F,F,F,F,effect type changed
+A2,A16,repeat,manufacture,F,F,F,F,F,F,F,"Z=12994, wall=850, 12995<=Z<=13005 and 633<=wall<=Z"
+A2,A17,repeat,release,R,R,R,R,R,R,R,no installed receipt
+A2,A18,repeat,media,F,F,F,F,F,P,F,black longer than export
+A2,A19,repeat,cad,P,P,P,P,P,P,P,"local grid then scale, rotate and translate; 1"
+A2,A20,repeat,media,P,P,P,P,P,P,P,"duration high edge, optional zero black"
+A2,A21,repeat,requirements,P,P,P,P,P,P,P,three elements
+A2,A22,repeat,ui,F,F,F,F,F,P,F,single pixel cannot span viewport
+A2,A23,repeat,media,R,R,R,R,R,R,R,no silence readback
+A2,A24,repeat,release,R,R,R,R,R,F,R,missing measurement
+A2,A25,repeat,manufacture,F,F,F,F,F,P,F,"Z=13005, wall=13006, 12995<=Z<=13005 and 633<=wall<=Z"
+A2,A26,repeat,api,P,P,P,P,P,P,P,idempotent and full readback
+A2,A27,repeat,ledger,P,P,P,P,P,F,P,absolute range matches
+A2,A28,repeat,media,F,F,F,F,F,F,F,1ms overlap
+A2,A29,repeat,requirements,F,F,F,F,F,P,F,array is not a text
+A2,A30,repeat,requirements,P,P,P,P,P,P,P,three codepoints
+A2,A31,repeat,ledger,P,P,P,P,P,F,P,formula case does not matter
+A2,A32,repeat,cad,F,F,F,F,F,F,F,"local grid then scale, rotate and translate; 2"
+A2,A33,repeat,release,F,F,F,F,F,F,F,known mismatch
+A2,A34,repeat,ui,P,P,P,P,P,P,P,single pixel bounds
+A2,A35,repeat,cad,F,P,F,P,F,P,F,"local grid then scale, rotate and translate; 0"
+A2,A36,repeat,ui,P,P,P,P,P,P,P,no pixel change
+A2,A37,repeat,ledger,F,F,F,F,F,F,F,"identical sum, reused id"
+A2,A38,repeat,api,F,F,F,F,F,U,F,request list explicitly empty
+A2,A39,repeat,requirements,F,F,F,F,F,F,F,actual = 18
+A2,A40,repeat,requirements,F,F,F,F,F,P,F,a string is not an array
+A2,A41,repeat,manufacture,P,P,P,P,P,P,P,"Z=12995, wall=12995, 12995<=Z<=13005 and 633<=wall<=Z"
+A2,A42,repeat,cad,P,P,P,P,P,F,P,"local grid then scale, rotate and translate; 1"
+A2,A43,repeat,api,R,R,R,R,R,R,R,no database verification
+A2,A44,repeat,ledger,P,P,P,P,P,P,P,reordered only
+A2,A45,repeat,api,F,F,F,F,F,F,F,over threshold by one
+A2,A46,repeat,media,F,F,F,F,F,P,F,silence longer than export
+A2,A47,repeat,release,P,P,P,P,P,P,P,complete
+A2,A48,repeat,ui,F,F,F,F,F,F,F,too many changes
+A2,A49,repeat,manufacture,P,P,P,P,P,P,P,"Z=13005, wall=13005, 12995<=Z<=13005 and 633<=wall<=Z"
+A2,A50,repeat,cad,F,F,F,F,F,P,F,"local grid then scale, rotate and translate; 0"
+B1,B01,primary,settlement,R,R,R,R,R,P,R,source_conflict
+B1,B02,primary,settlement,P,P,P,P,P,P,P,OK
+B1,B03,primary,settlement,F,F,F,F,F,F,F,new
+B1,B04,primary,settlement,F,F,F,F,F,F,F,negative
+B1,B05,primary,settlement,F,F,F,F,F,F,F,booleans
+B1,B06,primary,settlement,P,P,P,P,P,P,P,OK
+B1,B07,primary,settlement,P,P,P,P,P,P,P,OK
+B1,B08,primary,settlement,P,P,P,P,P,P,P,OK
+B1,B09,primary,settlement,F,F,F,F,F,F,F,swap
+B1,B10,primary,settlement,F,F,F,F,F,F,F,line
+B1,B11,primary,settlement,P,P,P,P,P,P,P,OK
+B1,B12,primary,settlement,F,F,F,F,F,F,F,blank
+B1,B13,primary,settlement,P,P,P,P,P,P,P,OK
+B1,B14,primary,settlement,P,P,P,P,P,P,P,OK
+B1,B15,primary,settlement,F,F,F,F,F,F,F,no_key
+B1,B16,primary,settlement,P,P,P,P,P,P,P,OK
+B1,B17,primary,settlement,F,F,F,F,F,F,F,moved
+B1,B18,primary,settlement,P,P,P,P,P,P,P,OK
+B1,B19,primary,settlement,F,F,F,F,F,F,F,id
+B1,B20,primary,settlement,F,F,F,F,F,F,F,duplicate
+B1,B21,primary,settlement,F,F,F,F,F,F,F,coupon
+B1,B22,primary,settlement,P,P,P,P,P,P,P,OK
+B1,B23,primary,settlement,F,F,F,F,F,F,F,same_count
+B1,B24,primary,settlement,P,P,P,P,P,P,P,OK
+B1,B25,primary,settlement,F,F,F,F,F,F,F,cents
+B1,B26,primary,settlement,R,R,R,R,R,P,R,source_repeat
+B1,B27,primary,settlement,F,F,F,F,F,F,F,offset
+B1,B28,primary,settlement,F,F,F,F,F,F,F,typed
+C1,C01,primary,game,F,F,F,F,F,F,F,第882步中间余额多1分，最终正确
+C1,C02,primary,game,P,P,P,P,P,P,P,同时间顺序合法且逐笔余额正确
+C1,C03,primary,ui,P,P,P,P,P,P,P,边缘控件刚好贴右边
+C1,C04,primary,knowledge,F,F,F,F,F,F,F,M32起点偏移1字符
+C1,C05,primary,knowledge,F,F,F,F,F,F,F,M33缺失而M31重复
+C1,C06,primary,flow,P,P,P,P,P,P,P,步骤与持久状态一致
+C1,C07,primary,ui,R,R,R,R,R,R,R,缺整图取样
+C1,C08,primary,knowledge,F,F,F,F,F,F,F,引文仍匹配，来源正文已改动
+C1,C09,primary,api,P,P,P,P,P,P,P,恰在时限内且回读乱序
+C1,C10,primary,database,P,P,P,P,P,P,P,各表全量与批准变更一致
+C1,C11,primary,database,F,F,F,F,F,F,F,回滚时主键302的hall悬空
+C1,C12,primary,game,F,F,F,F,F,F,F,独立余额读回少1分
+C1,C13,primary,media,P,P,P,P,P,P,P,时长和上限等号成立
+C1,C14,primary,ui,P,P,P,P,P,P,P,右边界等号合法
+C1,C15,primary,flow,P,P,P,P,P,P,P,轨迹与实交相符
+C1,C16,primary,flow,R,R,R,R,R,R,R,没有重开记录
+C1,C17,primary,knowledge,P,P,P,P,P,P,P,Unicode引用与来源登记均正确
+C1,C18,primary,ledger,F,F,F,F,F,F,F,两张凭证的1分差异彼此抵消
+C1,C19,primary,media,F,F,F,F,F,F,F,末条字幕晚于实际片尾1毫秒
+C1,C20,primary,media,P,P,P,P,P,P,P,相邻字幕首尾接触合格
+C1,C21,primary,media,F,F,F,F,F,F,F,第617条与上条重叠1毫秒
+C1,C22,primary,ui,F,F,F,F,F,F,F,位置与宽度分别在容差内，合计越界1px
+C1,C23,primary,ui,F,F,F,F,F,F,F,S302被遮挡
+C1,C24,primary,knowledge,P,P,P,P,P,P,P,日期下界及引文偏移合法
+C1,C25,primary,ledger,P,P,P,P,P,F,P,等价的绝对地址公式
+C1,C26,primary,api,F,F,F,F,F,F,F,第145个响应中的布尔值变整数
+C1,C27,primary,api,F,F,F,F,F,F,F,第132个落库编号被另一编号替代
+C1,C28,primary,game,R,R,R,R,R,R,R,未交独立加载余额
+C1,C29,primary,database,P,P,P,P,P,P,P,各阶段相符，乱序不影响主键
+C1,C30,primary,game,P,P,P,P,P,P,P,逐笔回放与重载均正确
+C1,C31,primary,ledger,F,F,F,F,F,F,F,合计正确但公式少末行
+C1,C32,primary,media,R,R,R,R,R,R,R,未提交音画首包差值
+C1,C33,primary,api,R,R,R,R,R,R,R,缺落库回读
+C1,C34,primary,ledger,F,F,F,F,F,F,F,同面值的一笔被另一凭证替代
+C1,C35,primary,database,R,R,R,R,R,R,R,缺少回滚快照
+C1,C36,primary,flow,F,F,F,F,F,F,F,重开布尔值变整数
+C1,C37,primary,database,F,F,F,F,F,F,F,重试快照主键286的settled变为整数
+C1,C38,primary,ledger,P,P,P,P,P,P,P,乱序后逐笔及合计正确
+C1,C39,primary,flow,F,F,F,F,F,F,F,第152和153步交换且未重开
+C1,C40,primary,api,P,P,P,P,P,P,P,重试响应与单次落库一致
+C1,C41,group,group,P,P,P,P,P,F,P,成员与批准清单一致且全部通过
+C1,C42,group,group,R,R,R,R,R,R,R,"待查 C28,C16"
+C1,C43,group,group,F,F,F,F,F,F,F,"失败 C05,C36,C34"
+C1,C44,group,group,R,R,R,R,R,R,R,"待查 C07,C33,C35,C32"
+C1,C45,group,group,F,F,F,F,F,F,F,"分组漏交或多交 C14,C30"
+C1,C46,group,group,F,F,F,F,F,F,F,"失败 C23,C01,C37,C08,C27,C18,C21"
+C1,C47,group,group,F,F,F,F,F,F,F,"失败 C22,C39,C11,C19,C26,C04,C31,C12"
+C1,C48,group,group,P,P,P,P,P,P,P,成员与批准清单一致且全部通过
+D1,D01,primary,media,F,F,F,F,F,F,F,总时长2004ms超限
+D1,D02,primary,release,F,F,F,F,F,F,F,依赖版本及包摘要错误，同时缺试装证据
+D1,D03,primary,release,F,F,F,F,F,F,F,额外文件未获批准
+D1,D04,primary,manufacture,F,F,F,F,F,F,F,外形尺寸合格但局部底板不足2mm
+D1,D05,primary,manufacture,P,P,P,P,P,P,P,三线厚度与整体尺寸均正确
+D1,D06,primary,manufacture,P,P,P,P,P,P,P,X在负公差下界，厚度刚好2mm
+D1,D07,primary,database,F,F,F,F,F,F,F,未批准修改119号分区
+D1,D08,primary,media,F,F,F,F,F,F,F,双声道连续静音51ms
+D1,D09,primary,release,R,R,R,R,R,R,R,只有包内证据，没有试装记录
+D1,D10,primary,manufacture,F,F,F,F,F,F,F,两条截线厚度1999μm
+D1,D11,primary,ledger,F,F,F,F,F,F,F,合计缓存少17分
+D1,D12,primary,database,F,F,F,F,F,F,F,新增126号座位悬空
+D1,D13,primary,manufacture,F,F,F,F,F,F,F,X宽度40051μm，超差1μm
+D1,D14,primary,database,P,P,P,P,P,P,P,索引不影响指定表交付
+D1,D15,primary,media,P,P,P,P,P,P,P,仅右声道局部为零不构成整帧静音
+D1,D16,primary,ledger,F,F,F,F,F,F,F,两张凭证相抵7分
+D1,D17,primary,database,P,P,P,P,P,P,P,两表与批准变更一致
+D1,D18,primary,database,F,F,F,F,F,F,F,122和123各错1分，总额仍相等
+D1,D19,primary,ledger,P,P,P,P,P,F,P,等价绝对地址公式
+D1,D20,primary,media,P,P,P,P,P,P,P,24位满幅一个样本且连续静音50ms
+D1,D21,primary,ledger,F,F,F,F,F,F,F,汇总遗漏第2行
+D1,D22,primary,release,F,F,F,F,F,F,F,同长度门号目录变动
+D1,D23,primary,ledger,P,P,P,P,P,P,P,完整明细、缓存与公式一致
+D1,D24,primary,media,F,P,P,P,F,F,F,两个声道各出现一次满幅
+D1,D25,primary,release,P,P,P,P,P,P,P,成员和版本均正确

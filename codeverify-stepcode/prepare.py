@@ -64,7 +64,7 @@ def setup(project, revoke, cad=False):
         installer = (["uv", "pip", "install", "--python", str(py)] if shutil.which("uv")
                      else [str(py), "-IB", "-m", "pip", "install"])
         subprocess.run(installer + ["--only-binary", ":all:", "-r", str(ROOT/"requirements-cad.txt")],check=True)
-        subprocess.run([str(py), "-IB", "-c", "import ezdxf; from OCP.STEPControl import STEPControl_Reader"],check=True)
+        subprocess.run([str(py), "-I", "-c", "import ezdxf; from OCP.STEPControl import STEPControl_Reader"],check=True)
         print("DXF 与 STEP 依赖已验证。DWG 另需 LibreDWG。")
         if existing and project is None:
             print("保留原有目录授权。")

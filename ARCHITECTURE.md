@@ -1,5 +1,13 @@
 # 从 Step 5 的一次工具调用到一份验收结果
 
+## 0.14.0 逐行核对与冲突复验
+
+[明细核对](codeverify-stepcode/cv_checks/reconcile.py)先确认独立批准清单。按一列或多列建立唯一索引，逐行比对每个声明字段及类型，再回查遗漏项。输入无歧义时，常规检查的预期时间与明细数和列数的乘积成正比。冲突时可在同一快照上重新按类型保留的列投影排序，避免复用第一次索引结论。两个方法共享源文件与要求，无法证明来源真实。
+
+[反例检查](codeverify-stepcode/cv_checks/audit_core.py)在限定数量内分散选择变化位置，复制受影响的分支。可确定依赖的检查仅重算相关部分，数据库的批准计划限本轮使用。真正复核时重新核对同一份完整快照。图纸专项见[CAD实现](codeverify-stepcode/cv_checks/cad.py)，DXF用公差内的一一配对，STEP跳过已确认分离的交集运算。几何无法可靠判断时保留复核。
+
+[项目精简输出](codeverify-stepcode/cv_checks/assurance.py)保留源意见independent、evidence、实测位bit和复核结果。evidence_source单独记录来自附件还是提交的记录。大项目汇总仍计算全量数量，超过2048项时不记录跨轮快照。
+
 ## 0.13.1 逐轮汇报
 
 cv_checks/report.py只处理已生成的结果。按授权目录内的文件路径、版本、规则和分组对齐前后回执，未通过变为通过且文件摘要变化才列为修复。cv_checks/timeline.py只从显式输入读取回执并输出HTML。参见[逐轮报告](docs/reports.md)。

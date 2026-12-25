@@ -67,10 +67,22 @@ def ledger(data, e, xml, target_name):
         rel = [r for r in page("xl/_rels/workbook.xml.rels") if r.get("Id") == ids[0]]
         need(len(rel) == 1 and rel[0].get("Type", "").endswith("/worksheet"))
         tab = page(target_name(rel[0], "xl", counts))
+        def visible(node):
+            # Phonetic annotations contain extra text which is not part of an ID.
+            direct = node.findall("{*}t")
+            runs = node.findall("./{*}r/{*}t")
+            need(not (direct and runs) and len(direct) <= 1, "单元格文本含混")
+            return "".join(n.text or "" for n in direct or runs)
+
+        def identifier(value, kind):
+            if kind == "n":
+                return bool(re.fullmatch(r"-?[0-9]+(?:[.][0-9]+)?(?:[eE][+-]?[0-9]+)?", value))
+            return kind in ("s", "inlineStr", "str") and bool(value.strip())
+
         shared = []
         if "xl/sharedStrings.xml" in counts:
             shared = [
-                "".join(n.text or "" for n in i.findall(".//{*}t"))
+                visible(i)
                 for i in page("xl/sharedStrings.xml").findall("{*}si")
             ]
         cells = {}
@@ -80,18 +92,27 @@ def ledger(data, e, xml, target_name):
                 need(not list(c), "只支持A、B两列的独立明细表")
                 continue
             need(ref not in cells and len(cells) <= 4100)
+            need(all(len(c.findall("{*}" + tag)) <= 1 for tag in ("v", "is", "f")), "单元格内容重复")
             v = c.findtext("{*}v", "")
             if c.get("t") == "s":
                 v = shared[integer(int(v), 0, len(shared) - 1)]
             if c.get("t") == "inlineStr":
-                v = "".join(n.text or "" for n in c.findall(".//{*}t"))
+                text = c.find("{*}is")
+                need(text is not None and not v, "内联字符串缺失或与缓存冲突")
+                v = visible(text)
             cells[ref] = (v, c.findtext("{*}f"), c.get("t", "n"))
-        need("A1" in cells and "B1" in cells, "首行需要表头")
+        for ref in ("A1", "B1"):
+            title, expr, kind = cells.get(ref, ("", None, None))
+            if not identifier(title, kind):
+                raise Defect("首行需要两个非空表头")
+            need(expr is None, "表头需为常量")
         last = max(int(k[1:]) for k in cells)
         need(3 <= last <= 2050 and "B" + str(last) in cells)
         rows = []
         for i in range(2, last):
-            a, f, _ = cells.get("A" + str(i), ("", None, None))
+            a, f, id_kind = cells.get("A" + str(i), ("", None, None))
+            if not identifier(a, id_kind):
+                raise Defect(f"第{i}行凭证编号须为非空文本或数字")
             b, g, kind = cells.get("B" + str(i), ("", None, None))
             need(
                 a and f is None and g is None and kind == "n" and re.fullmatch(r"-?\d+", b),
@@ -104,16 +125,17 @@ def ledger(data, e, xml, target_name):
 
 
 def sqlite(data, e):
-    tables = {}
+    tables, plans = {}, {}
     need(len(mapping(e["tables"])) <= 16)
     for key, rule in e["tables"].items():
         db_audit.table_name({"table": key})
-        col, before, after, _ = db_audit.plan(rule, False)
-        result = db_audit.snapshot(data, dict(table=key), col, before, after, capture=tables)
-        if result is not None:
-            if result["status"] == "fail":
-                raise Defect(result["summary"])
-            raise ValueError(result["summary"])
+        _, before, after, _ = db_audit.plan(rule, False)
+        plans[key] = before, after
+    error = db_audit.read_tables(data, plans, tables)
+    if error:
+        if error["status"] == "fail":
+            raise Defect(error["summary"])
+        raise ValueError(error["summary"])
     return dict(tables=tables)
 
 

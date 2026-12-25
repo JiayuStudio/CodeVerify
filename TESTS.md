@@ -1,6 +1,8 @@
-# 0.13.1 七端验收入口
+# 0.14.0 七端验收入口
 
 [三个 Mac 客户端的验证范围和逐项数据](benchmarks/desktop/README.md)。用已安装依赖的 Python 执行 `python3 -IB tools/test_macos_mcp.py`，在临时目录验证三份启动命令、逐轮结果和授权撤销。
+
+本版在codeverify-stepcode目录执行 `python3 -B -m unittest discover -v`。完整依赖环境应运行至少181项。重点见test_reconcile、test_domain_quality、test_cad_quality、test_records_quality。套件测试还会让每个脚本验收同一组[明细](docs/reconcile.md)，检查错误行号、冲突重算和正例反例。Mac MCP另验在同一连接内的修复与重复复查。
 
 在codeverify-stepcode下执行 python3 -B -m unittest test_report -v 核对逐轮变化、冲突、缺证据和历史报告。工具测试另覆盖打包入口的实际复测。
 

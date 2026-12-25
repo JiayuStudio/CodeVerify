@@ -72,6 +72,21 @@ async def probe(home, project, args, version, authorize):
                 same = await call("verify_check", **kwargs)
                 assert same["report"]["comparison"] == "same" and same["report"]["changes"]["fixed"] == 0
                 assert f.read_bytes() == source
+        pairs = ROOT / "examples/reconcile"
+        path = project / "ticket.json"
+        rules = json.loads((pairs / "rules.json").read_bytes())
+        ticket = dict(paths=[path.name], rules=rules, independent="pass", reviewer="step-5")
+        path.write_bytes((pairs / "wrong.json").read_bytes())
+        failed = await call("verify_check", **ticket)
+        assert failed["status"] == "fail" and failed["secondary"]["method"] == "sorted_projection"
+        assert failed["items"][0]["details"]["differences"]["changed"] == 2
+        path.write_bytes((pairs / "posted.json").read_bytes())
+        repaired = await call("verify_check", **ticket)
+        assert repaired["status"] == "pass" and repaired["report"]["changes"]["fixed"] == 1
+        assert repaired["items"][0]["details"]["mutations"]["caught"] == 4
+        repeated = await call("verify_check", brief=True, **ticket)
+        assert repeated["report"]["comparison"] == "same" and not repeated["report"]["changes"]["fixed"]
+        assert path.read_bytes() == (pairs / "posted.json").read_bytes()
         baseline = json.loads((ROOT / "benchmarks/desktop/results.json").read_bytes())
         if version == baseline["version"]:
             assert len(baseline["clients"]) == 3

@@ -2,7 +2,7 @@
 
 JIAYU CodeVerify 是一款 **AI 交付验收插件**。它按原始要求检查合同正文、宣传文案、数据库变更和逐条需求，也能核对代码、CAD 图纸、三维模型和游戏数据，把实测值与目标值逐项对照，列出偏差和待复核项。
 
-在 [Step 5 的 72 道 CAD 验收题](#实测结果)中，正确率从 **87.50% 提至 98.61%**，误放行从 **5 次降至 0 次**。
+**Step 5实测**　在[143件交付物对比](benchmarks/quality/README.md)中，独立复审与新版辅助复审的正确率从 **97.90% 提至 99.30%**，误放从 **2次降至0次**。新版多识别了一处壁厚矛盾和一段双声道满幅音频。四批里有两批独立复审已经全部判对。
 
 | 使用环境 | 接入方式 |
 |---|---|
@@ -12,11 +12,17 @@ JIAYU CodeVerify 是一款 **AI 交付验收插件**。它按原始要求检查�
 
 桌面端只读检查已授权目录。手机端检查你指定的附件，发送前请确认资料适合交给相应平台处理。
 
-[下载七端预览套件 v0.13.1](./downloads/JIAYU-CodeVerify-0.13.1.zip) · [SHA-256 校验值](./downloads/SHA256.txt) · [Mac 正式版 v0.10.0](https://github.com/JiayuStudio/CodeVerify/releases/tag/v0.10.0)
+[下载七端预览套件 v0.14.0](./downloads/JIAYU-CodeVerify-0.14.0.zip) · [SHA-256 校验值](./downloads/SHA256.txt) · [Mac 正式版 v0.10.0](https://github.com/JiayuStudio/CodeVerify/releases/tag/v0.10.0)
 
 [最近更新](#最近更新) · [实测结果](#实测结果) · [支持范围](#支持范围) · [Mac](#mac) · [Windows](#windows) · [Step Studio](#step-studio) · [Amoo](#amoo) · [首次验收](#首次验收)
 
 ## 最近更新
+
+**v0.14.0 · 逐笔对账、图纸复核与大项目报告**
+
+- [明细对账](docs/reconcile.md)支持不同列名和多列组合编号，列出漏单、重单和改错的单元格。保留原判，出现明确冲突时可对同一份数据改用排序法复查。
+- DXF按图块局部坐标展开阵列，公差内逐个配对。STEP检测包含、相交和间隙。Excel同时核对凭证类型、合计范围和缓存值。
+- [结果卡](docs/reports.md)区分修复和补证。超过2048项仍统计全量异常，标出末尾问题。项目漏用文件时直接显示分组和编号。
 
 **v0.13.1 · 新增三个 Mac 入口，每轮显示改进**
 
@@ -75,6 +81,20 @@ CV 第3轮 · 游戏回放 · 游戏存档.json · 通过
 
 ## 实测结果
 
+### v0.14.0 实际文件和项目复审
+
+| 样本 | Step 5独立复审 | 旧版辅助 | 新版辅助 |
+|---|---:|---:|---:|
+| 50件跨域边界样本 | 48 | 48 | 49 |
+| 28批票务结算 | 28 | 28 | 28 |
+| 40件巡演交付物 | 40 | 40 | 40 |
+| 25件数据库、表格、音频、发布包和模型实物 | 24 | 24 | 25 |
+
+共143件合成样本，净增1.40个百分点。审核工具本身的专项判定从121件正确增至143件正确。检查器和模型分别计分。复审阶段的token合计少9.79%，其中两个小批次增加，四个批次的在线复审耗时均上升。[逐件答案、用量、耗时和复算](benchmarks/quality/README.md)
+
+### 历史对照
+
+
 下面保留各版基准结果。每组分数仅反映对应版本、输入与测试流程。
 
 ### Step 5 桌面端
@@ -106,6 +126,10 @@ Amoo 纠正了两处装配误判，一对分离的四面体被误拒，一对相
 
 | 文件或任务 | 可以核对什么 |
 |---|---|
+| 明细与账表 | [复合键和列映射](docs/reconcile.md)、凭证、单元格差异、重复、遗漏、Excel汇总范围和合计缓存 |
+| 数据库与需求 | [原表及写后回读](docs/database.md)、重试、回滚、[逐条需求及批准路径](docs/requirements.md) |
+| 合同与文案 | [指定条款、名称、日期、金额和禁用内容](docs/writing.md)，需另核实语义和签署稿 |
+| UI与业务流程 | [控件位置、遮挡、基准截图差异、刷新后状态、接口重试及写入](docs/audit.md) |
 | DXF、DWG | 图块变换后的坐标、图元数量、文字残留、直线和圆弧几何 |
 | STEP、STP | 实体有效性、外形尺寸、体积、装配间隙和干涉 |
 | STL、OBJ | 网格尺寸和几何，二进制 STL 还可检查封闭性 |
@@ -130,7 +154,7 @@ mkdir -m 700 "$HOME/Documents/CodeVerify-Demo" &&
 python3 -IB codeverify-stepcode/prepare.py --project "$HOME/Documents/CodeVerify-Demo"
 ~~~
 
-- **Step Code**　在插件页导入套件内的 `codeverify-lab-0.13.1.zip`，保留内层 ZIP 的压缩状态。
+- **Step Code**　在插件页导入套件内的 `codeverify-lab-0.14.0.zip`，保留内层 ZIP 的压缩状态。
 - **Codex CLI**　在同一终端执行以下两行。
 
 ~~~sh
@@ -164,13 +188,13 @@ codex plugin add codeverify-lab@jiayu-studio
 
 ### Step Studio
 
-1. 下载[共用脚本 .py.txt](./downloads/CodeVerify-Amoo-0.13.1.py.txt)和[Step Studio 接入指令](./downloads/Step-Studio-接入.txt)。
+1. 下载[共用脚本 .py.txt](./downloads/CodeVerify-Amoo-0.14.0.py.txt)和[Step Studio 接入指令](./downloads/Step-Studio-接入.txt)。
 2. 手机端切换到「插件构建器」，点「＋ → 文件」附加脚本，粘贴指令中的手机段落，创建私有插件。实测版本 1.0.4 不接收 ZIP。
 3. 项目名可用 **JyCodeVerify**，插件显示名用 **JyVerify**。在「预览」中核对脚本哈希、自检和实际执行记录，无需上架。[Step Studio 详细教程](docs/clients/step-studio.md)
 
 ### Amoo
 
-1. 下载[共用脚本 .py.txt](./downloads/CodeVerify-Amoo-0.13.1.py.txt)和[Amoo 接入指令](./downloads/Amoo-接入.txt)。
+1. 下载[共用脚本 .py.txt](./downloads/CodeVerify-Amoo-0.14.0.py.txt)和[Amoo 接入指令](./downloads/Amoo-接入.txt)。
 2. 在新对话点「＋ → 文件」，把脚本和首次安装指令一起发送。核对字节数、SHA-256 和自检结果。
 3. 另开对话发送「新会话」指令，要求调用已保存的脚本。[Amoo 详细教程](docs/clients/amoo.md)
 

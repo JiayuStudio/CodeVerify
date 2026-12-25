@@ -1,4 +1,4 @@
-"""Read-only comparisons against an independently approved, single-table write plan."""
+"""Read-only write-plan comparisons and extraction of approved tables from a single snapshot."""
 from contextlib import closing
 import json
 import re
@@ -89,7 +89,7 @@ def unique(pairs):
 def evidence(data, rules, key, before, after, count):
     require(len(data) <= 2 * 1024**2, "JSON 证据超过 2 MiB")
     try:
-        packet = json.loads(data.decode("utf-8"), object_pairs_hook=unique)
+        packet = json.loads(data.decode("utf-8-sig"), object_pairs_hook=unique)
         require(type(packet) is dict and not packet.keys() - {"before", "after", "affected", "retry", "rollback"},
                 "证据包格式不符，不接受自报授权")
         targets = {"before": before, "after": after}
@@ -120,7 +120,8 @@ def table_name(rules):
     return name
 
 
-def snapshot(data, rules, key, before, after, *, capture=None):
+def read_tables(data, plans, capture):
+    """Read approved tables through one private connection. Never return partial captures."""
     try:
         import sqlite3
     except ImportError:
@@ -131,43 +132,55 @@ def snapshot(data, rules, key, before, after, *, capture=None):
         return result("fail", "快照缺少有效 SQLite 文件头")
     if data[18:20] != b"\x01\x01":
         return result("unsupported", "须提供完整封闭、脱离 WAL 的独立快照")
-    table = rules["table"]
+    found = {}
     try:
         with closing(sqlite3.connect(":memory:")) as conn:
             conn.deserialize(data)
             conn.execute("PRAGMA trusted_schema=OFF")
             conn.execute("PRAGMA query_only=ON")
             conn.execute("PRAGMA temp_store=MEMORY")
-            # Refuse views, virtual and shadow tables and hidden/generated columns.
-            entry = next((row for row in conn.execute("PRAGMA main.table_list")
-                          if row[:2] == ("main", table)), None)
-            if entry is None:
-                return result("fail", "快照未找到指定表，请核对表名及大小写")
-            if entry[2] != "table" or entry[3] > 256:
-                return result("unsupported", "只读取至多 256 列的普通表")
-            if any(column[6] for column in conn.execute(f'PRAGMA main.table_xinfo("{table}")')):
-                return result("unsupported", "含隐藏列或生成列，须单独核验")
+            entries = {row[1]: row for row in conn.execute("PRAGMA main.table_list")
+                       if row[0] == "main" and row[1] in plans}
+            for table, (before, after) in plans.items():
+                entry = entries.get(table)
+                if entry is None:
+                    return result("fail", f"快照未找到表 {table}，请核对表名及大小写")
+                if entry[2] != "table" or entry[3] > 256:
+                    return result("unsupported", "只读取至多 256 列的普通表")
+                if any(column[6] for column in conn.execute(f'PRAGMA main.table_xinfo("{table}")')):
+                    return result("unsupported", f"{table} 含隐藏列或生成列，须单独核验")
 
-            def read_only(action, name, column, schema, source):
-                if action == sqlite3.SQLITE_SELECT or (action == sqlite3.SQLITE_READ and
-                        schema == "main" and name == table and source is None):
-                    return sqlite3.SQLITE_OK
-                return sqlite3.SQLITE_DENY
+                def read_only(action, name, column, schema, source, approved=table):
+                    if action == sqlite3.SQLITE_SELECT or (action == sqlite3.SQLITE_READ and
+                            schema == "main" and name == approved and source is None):
+                        return sqlite3.SQLITE_OK
+                    return sqlite3.SQLITE_DENY
 
-            conn.set_authorizer(read_only)
-            query = conn.execute(f'SELECT * FROM main."{table}" NOT INDEXED LIMIT ?', (len(after) + 1,))
-            columns = [col[0] for col in query.description]
-            spec = next(iter(before.values())) if before else next(iter(after.values()))
-            if len(columns) != len(spec) or set(columns) != spec.keys():
-                return result("fail", "快照列与批准列集不一致")
-            records = [dict(zip(columns, row)) for row in query]
+                conn.set_authorizer(read_only)
+                query = conn.execute(f'SELECT * FROM main."{table}" NOT INDEXED LIMIT ?', (len(after) + 1,))
+                columns = [col[0] for col in query.description]
+                spec = next(iter(before.values())) if before else next(iter(after.values()))
+                if len(columns) != len(spec) or set(columns) != spec.keys():
+                    return result("fail", f"{table} 快照列与批准列集不一致")
+                records = [dict(zip(columns, row)) for row in query]
+                conn.set_authorizer(None)
+                if len(records) > len(after):
+                    return result("fail", f"{table} 的记录数超过批准的 {len(after)} 条")
+                if any(type(v) in (bytes, float) for row in records for v in row.values()):
+                    return result("unsupported", f"{table} 快照包含 BLOB 或浮点值")
+                found[table] = records
     except (sqlite3.Error, UnicodeError, OverflowError):
         return result("unsupported", "无法安全读取 SQLite 独立快照")
-    if any(type(v) in (bytes, float) for row in records for v in row.values()):
-        return result("unsupported", "快照包含 BLOB 或浮点值")
-    if capture is not None:
-        capture[table] = records
-        return None
+    capture.update(found)
+
+
+def snapshot(data, rules, key, before, after):
+    table = rules["table"]
+    tables = {}
+    error = read_tables(data, {table: (before, after)}, tables)
+    if error:
+        return error
+    records = tables[table]
     try:
         problem = diff(index(records, key, "快照"), after, "快照")
     except ValueError as exc:
@@ -181,6 +194,54 @@ def snapshot(data, rules, key, before, after, *, capture=None):
 # Tokenize a small SQL subset. Quoted names, dialect extensions and ambiguous input stay unverified.
 _TOKEN = re.compile(r"--[^\r\n]*|/\*.*?\*/|'(?:''|[^'])*'|[A-Za-z_][A-Za-z_0-9]*|[0-9]+|\s+|.",
                     re.DOTALL)
+
+
+def unconditional(tokens):
+    """Recognize a constant true OR arm without dropping surrounding AND/NOT."""
+    def literal(words):
+        negate = words[:1] == ["not"]
+        if negate:
+            words = words[1:]
+        if words in (["true"], ["1"]):
+            value = True
+        elif words in (["false"], ["0"]):
+            value = False
+        elif (len(words) == 3 and words[1] == "="
+              and all(re.fullmatch(r"[0-9]{1,15}", s) for s in (words[0], words[2]))):
+            value = int(words[0]) == int(words[2])
+        else:
+            return None
+        return not value if negate else value
+
+    def group(words):
+        if any(word in ("case", "select") for word in words):
+            return None
+        if not ("and" in words or "or" in words):
+            return literal(words)
+        start = 0
+        proven = True
+        for end, word in enumerate([*words, "or"]):
+            if word not in ("and", "or"):
+                continue
+            proven = proven and literal(words[start:end]) is True
+            if word == "or":
+                if proven:
+                    return True
+                proven = True
+            start = end + 1
+        # An unproved compound must not turn into a true condition under NOT.
+        return None
+
+    stack = [[]]
+    for word in tokens:
+        if word == "(":
+            stack.append([])
+        elif word == ")":
+            nested = group(stack.pop())
+            stack[-1].append({True: "true", False: "false", None: "?"}[nested])
+        else:
+            stack[-1].append(word)
+    return group(stack[0]) is True
 
 
 def sql(data, rules):
@@ -205,7 +266,7 @@ def sql(data, rules):
             depth -= 1
         if depth < 0:
             return result("fail", "SQL 括号不匹配")
-        if in_predicate and t not in ("(", ")", ";"):
+        if in_predicate and t != ";":
             predicate.append(t.lower())
         if depth == 0 and t != ")":
             tokens.append(t.lower())
@@ -224,8 +285,7 @@ def sql(data, rules):
     if op != "insert":
         if "where" not in tokens:
             return result("fail", "缺少顶层 WHERE，存在整表改写风险")
-        tautology = predicate in (["true"], ["1"], ["1", "=", "1"])
-        if not predicate or tautology or tokens[-4:] == ["or", "1", "=", "1"]:
+        if not any(t not in ("(", ")") for t in predicate) or unconditional(predicate):
             return result("fail", "WHERE 缺少有效限制")
     return result("review", "已核简单 SQL 动作、目标与基本范围，仍须复核谓词和实际写入，未执行脚本")
 

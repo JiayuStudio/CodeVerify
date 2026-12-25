@@ -69,9 +69,8 @@ def inspect(sample, rules, archive, xml, target):
         packet = read(sample.data)
         shape(
             packet,
-            "observed"
-            + ("" if inline else " baseline")
-            + (" witness" if "verify_paths" in rules else ""),
+            "observed" + ("" if inline else " baseline"),
+            "witness" if "verify_paths" in rules else "",
         )
         x = packet["observed"]
         if not inline:
@@ -95,6 +94,7 @@ def inspect(sample, rules, archive, xml, target):
                 )
 
     def evaluate(t, row):
+        t.suffix = sample.suffix
         domains.CHECKS[domain](t, e, row)
         if "verify_paths" not in rules:
             return
@@ -104,7 +104,7 @@ def inspect(sample, rules, archive, xml, target):
             need(src.startswith("/") and name(dst).startswith("/"))
             try:
                 left = requirements.locate(row, src)
-                right = requirements.locate(packet["witness"], dst)
+                right = requirements.locate(packet.get("witness", {}), dst)
             except LookupError:
                 left = right = requirements.MISSING
             if left is requirements.MISSING or right is requirements.MISSING:
@@ -140,8 +140,8 @@ def inspect(sample, rules, archive, xml, target):
 def evidence(item, sample):
     d = item["details"]
     d.setdefault("levels", [1] if d.get("technical_pass") else [])
-    if sample is not None:
-        d.setdefault("artifact_sha256", sha(sample.data))
+    if sample is not None and "artifact_sha256" not in d:
+        d["artifact_sha256"] = sha(sample.data)
     return item
 
 
@@ -153,16 +153,24 @@ def brief(result):
         d = row.get("details", row.get("audit", {}))
         p = d.get("mutations", {})
         rec = dict(summary=row["summary"], status=row["status"])
-        for k in ("name", "issues", "needs_review", "conflict", "secondary"):
+        for k in ("name", "issues", "needs_review", "conflict", "secondary", "measurements",
+                  "independent", "evidence", "bit", "dimensions", "artifact_sha256", "technical_pass",
+                  "object_status", "original_accuracy", "final_accuracy", "open_conflicts", "unanswered"):
             if k in row:
                 rec[k] = row[k]
         rec.update(
             {
                 k: d[k]
-                for k in ("levels", "reused", "scope", "artifact_sha256", "rules_sha256", "evidence")
+                for k in ("levels", "reused", "scope", "artifact_sha256", "rules_sha256",
+                          "differences", "locations", "location_limit")
                 if k in d
             }
         )
+        if "evidence" in d:
+            # File opinions belong to the caller. Keep artifact provenance separate.
+            rec["evidence_source"] = d["evidence"]
+            if "bit" not in row and "evidence" not in row:
+                rec["evidence"] = d["evidence"]
         if p:
             rec["mutations"] = {k: v for k, v in p.items() if k != "cases"}
             rec["mutations"]["unresolved"] = [r for r in p.get("cases", []) if r["outcome"] != "caught"]

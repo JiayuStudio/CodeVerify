@@ -40,3 +40,13 @@
 - **逐项需求** 用 requirements 的 source 与 checks 对照编号和成品。如 {"requirements":{"source":{"Q1":"数量必须为2"},"checks":{"Q1":{"path":"/quantity","op":"eq","value":2}}}}。原话只按有限句式核对操作和值。核对路径与未覆盖原文，待审项单列。
 
 使用 --project - 的手机脚本或桌面 project 命令时，逐件看 file_bits、issues 和 needs_review，再核对分组。已核过来源和版本的执行脚本直接按入口调用，避免将整段源码或完整项目回执重复送入模型上下文。保存完整回执，优先提取版本、计数、冲突、失败项与待查内容。
+
+## 明细对账
+
+原始要求是订单编号与行号合成唯一键，按整数分核对实付。已批准来源为两行，实交文件只包含目标数组。
+
+~~~json
+{"reconcile":{"keys":{"id":"order","line":"seq"},"fields":{"cents":"net"},"expect":[{"id":"A","line":1,"cents":780},{"id":"A","line":2,"cents":220}]}}
+~~~
+
+实交数组可换序。提交 `[{"order":"A","seq":2,"net":221},{"order":"A","seq":1,"net":779}]` 时总额相同，两行均有差异。locations按1开始的行号定位，最多展示前12处，differences列全量计数。原始记录自身重键时先补证，实交重键判错。只核对声明列。规则超过4096字符时改用已独立登记的expect_sha256，实交包传baseline与observed两个数组。核对摘要时使用原表按键排序、无额外空格、保留Unicode的UTF-8 JSON。

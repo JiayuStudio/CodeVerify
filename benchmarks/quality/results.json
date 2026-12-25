@@ -1,0 +1,1456 @@
+{
+  "model": "step/step-5",
+  "thinking": "high",
+  "versions": {
+    "old": "0.13.1",
+    "new": "0.14.0"
+  },
+  "runs": {
+    "A1": {
+      "first": {
+        "tokens": 21104,
+        "seconds": 88.6,
+        "usage": {
+          "input": 11242,
+          "output": 9862,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "reasoning": 9526,
+          "totalTokens": 21104
+        },
+        "calls": {},
+        "returned": {},
+        "tool_errors": 0,
+        "request_errors": 0
+      },
+      "control": {
+        "tokens": 16598,
+        "seconds": 118.3,
+        "usage": {
+          "input": 11632,
+          "output": 4966,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "reasoning": 4558,
+          "totalTokens": 16598
+        },
+        "calls": {},
+        "returned": {},
+        "tool_errors": 0,
+        "request_errors": 0
+      },
+      "old": {
+        "tokens": 32724,
+        "seconds": 191.0,
+        "usage": {
+          "input": 15428,
+          "output": 5520,
+          "cacheRead": 11776,
+          "cacheWrite": 0,
+          "reasoning": 5153,
+          "totalTokens": 32724
+        },
+        "calls": {
+          "cv_evidence": 1
+        },
+        "returned": {
+          "cv_evidence": 1
+        },
+        "tool_errors": 0,
+        "request_errors": 0
+      },
+      "new": {
+        "tokens": 31417,
+        "seconds": 138.0,
+        "usage": {
+          "input": 15005,
+          "output": 4636,
+          "cacheRead": 11776,
+          "cacheWrite": 0,
+          "reasoning": 4257,
+          "totalTokens": 31417
+        },
+        "calls": {
+          "cv_evidence": 1
+        },
+        "returned": {
+          "cv_evidence": 1
+        },
+        "tool_errors": 0,
+        "request_errors": 1
+      }
+    },
+    "A2": {
+      "first": {
+        "tokens": 19372,
+        "seconds": 96.2,
+        "usage": {
+          "input": 11246,
+          "output": 8126,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "reasoning": 7781,
+          "totalTokens": 19372
+        },
+        "calls": {},
+        "returned": {},
+        "tool_errors": 0,
+        "request_errors": 0
+      },
+      "control": {
+        "tokens": 19313,
+        "seconds": 94.4,
+        "usage": {
+          "input": 11628,
+          "output": 7685,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "reasoning": 7342,
+          "totalTokens": 19313
+        },
+        "calls": {},
+        "returned": {},
+        "tool_errors": 0,
+        "request_errors": 0
+      },
+      "old": {
+        "tokens": 34935,
+        "seconds": 168.8,
+        "usage": {
+          "input": 15432,
+          "output": 7727,
+          "cacheRead": 11776,
+          "cacheWrite": 0,
+          "reasoning": 7241,
+          "totalTokens": 34935
+        },
+        "calls": {
+          "cv_evidence": 1
+        },
+        "returned": {
+          "cv_evidence": 1
+        },
+        "tool_errors": 0,
+        "request_errors": 0
+      },
+      "new": {
+        "tokens": 46238,
+        "seconds": 77.9,
+        "usage": {
+          "input": 15339,
+          "output": 7091,
+          "cacheRead": 23808,
+          "cacheWrite": 0,
+          "reasoning": 6666,
+          "totalTokens": 46238
+        },
+        "calls": {
+          "cv_evidence": 2
+        },
+        "returned": {
+          "cv_evidence": 1
+        },
+        "tool_errors": 1,
+        "request_errors": 0
+      }
+    },
+    "B1": {
+      "first": {
+        "tokens": 23034,
+        "seconds": 58.1,
+        "usage": {
+          "input": 17623,
+          "output": 5411,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "reasoning": 5150,
+          "totalTokens": 23034
+        },
+        "calls": {},
+        "returned": {},
+        "tool_errors": 0,
+        "request_errors": 0
+      },
+      "control": {
+        "tokens": 22270,
+        "seconds": 75.1,
+        "usage": {
+          "input": 17857,
+          "output": 4413,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "reasoning": 4143,
+          "totalTokens": 22270
+        },
+        "calls": {},
+        "returned": {},
+        "tool_errors": 0,
+        "request_errors": 0
+      },
+      "old": {
+        "tokens": 38631,
+        "seconds": 85.9,
+        "usage": {
+          "input": 19877,
+          "output": 834,
+          "cacheRead": 17920,
+          "cacheWrite": 0,
+          "reasoning": 536,
+          "totalTokens": 38631
+        },
+        "calls": {
+          "cv_evidence": 1
+        },
+        "returned": {
+          "cv_evidence": 1
+        },
+        "tool_errors": 0,
+        "request_errors": 1
+      },
+      "new": {
+        "tokens": 40265,
+        "seconds": 127.8,
+        "usage": {
+          "input": 20313,
+          "output": 2032,
+          "cacheRead": 17920,
+          "cacheWrite": 0,
+          "reasoning": 1619,
+          "totalTokens": 40265
+        },
+        "calls": {
+          "cv_evidence": 1
+        },
+        "returned": {
+          "cv_evidence": 1
+        },
+        "tool_errors": 0,
+        "request_errors": 1
+      }
+    },
+    "C1": {
+      "first": {
+        "tokens": 313662,
+        "seconds": 144.8,
+        "usage": {
+          "input": 44003,
+          "output": 9307,
+          "cacheRead": 260352,
+          "cacheWrite": 0,
+          "reasoning": 2933,
+          "totalTokens": 313662
+        },
+        "calls": {
+          "compute": 12
+        },
+        "returned": {
+          "compute": 12
+        },
+        "tool_errors": 0,
+        "request_errors": 0
+      },
+      "control": {
+        "tokens": 386571,
+        "seconds": 177.1,
+        "usage": {
+          "input": 51703,
+          "output": 13076,
+          "cacheRead": 321792,
+          "cacheWrite": 0,
+          "reasoning": 1996,
+          "totalTokens": 386571
+        },
+        "calls": {
+          "compute": 12
+        },
+        "returned": {
+          "compute": 12
+        },
+        "tool_errors": 0,
+        "request_errors": 1
+      },
+      "old": {
+        "tokens": 295101,
+        "seconds": 187.4,
+        "usage": {
+          "input": 37616,
+          "output": 13261,
+          "cacheRead": 244224,
+          "cacheWrite": 0,
+          "reasoning": 1174,
+          "totalTokens": 295101
+        },
+        "calls": {
+          "compute": 12,
+          "cv_evidence": 1
+        },
+        "returned": {
+          "compute": 12,
+          "cv_evidence": 1
+        },
+        "tool_errors": 0,
+        "request_errors": 1
+      },
+      "new": {
+        "tokens": 331872,
+        "seconds": 183.7,
+        "usage": {
+          "input": 46964,
+          "output": 11244,
+          "cacheRead": 273664,
+          "cacheWrite": 0,
+          "reasoning": 4827,
+          "totalTokens": 331872
+        },
+        "calls": {
+          "cv_evidence": 1,
+          "compute": 11
+        },
+        "returned": {
+          "cv_evidence": 1,
+          "compute": 11
+        },
+        "tool_errors": 0,
+        "request_errors": 1
+      }
+    },
+    "D1": {
+      "first": {
+        "tokens": 260026,
+        "seconds": 295.6,
+        "usage": {
+          "input": 41416,
+          "output": 13042,
+          "cacheRead": 205568,
+          "cacheWrite": 0,
+          "reasoning": 4459,
+          "totalTokens": 260026
+        },
+        "calls": {
+          "compute": 11
+        },
+        "returned": {
+          "compute": 11
+        },
+        "tool_errors": 0,
+        "request_errors": 6
+      },
+      "control": {
+        "tokens": 252249,
+        "seconds": 133.1,
+        "usage": {
+          "input": 32351,
+          "output": 11770,
+          "cacheRead": 208128,
+          "cacheWrite": 0,
+          "reasoning": 3538,
+          "totalTokens": 252249
+        },
+        "calls": {
+          "compute": 11
+        },
+        "returned": {
+          "compute": 11
+        },
+        "tool_errors": 0,
+        "request_errors": 0
+      },
+      "old": {
+        "tokens": 260990,
+        "seconds": 132.7,
+        "usage": {
+          "input": 31772,
+          "output": 9826,
+          "cacheRead": 219392,
+          "cacheWrite": 0,
+          "reasoning": 3777,
+          "totalTokens": 260990
+        },
+        "calls": {
+          "compute": 11,
+          "cv_evidence": 1
+        },
+        "returned": {
+          "compute": 11,
+          "cv_evidence": 1
+        },
+        "tool_errors": 0,
+        "request_errors": 0
+      },
+      "new": {
+        "tokens": 207772,
+        "seconds": 190.3,
+        "usage": {
+          "input": 29855,
+          "output": 10493,
+          "cacheRead": 167424,
+          "cacheWrite": 0,
+          "reasoning": 4431,
+          "totalTokens": 207772
+        },
+        "calls": {
+          "cv_evidence": 1,
+          "compute": 10
+        },
+        "returned": {
+          "cv_evidence": 1,
+          "compute": 10
+        },
+        "tool_errors": 0,
+        "request_errors": 1
+      }
+    }
+  },
+  "scores": {
+    "A1": {
+      "first": {
+        "n": 50,
+        "correct": 48,
+        "accuracy": 96.0,
+        "false_pass": 1,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": [
+          "A12",
+          "A25"
+        ]
+      },
+      "control": {
+        "n": 50,
+        "correct": 48,
+        "accuracy": 96.0,
+        "false_pass": 1,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": [
+          "A12",
+          "A25"
+        ]
+      },
+      "old": {
+        "n": 50,
+        "correct": 48,
+        "accuracy": 96.0,
+        "false_pass": 1,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": [
+          "A12",
+          "A25"
+        ]
+      },
+      "new": {
+        "n": 50,
+        "correct": 49,
+        "accuracy": 98.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": [
+          "A12"
+        ]
+      },
+      "raw_old": {
+        "n": 50,
+        "correct": 32,
+        "accuracy": 64.0,
+        "false_pass": 9,
+        "uncertain_pass": 1,
+        "false_reject": 4,
+        "errors": [
+          "A05",
+          "A08",
+          "A10",
+          "A12",
+          "A13",
+          "A18",
+          "A22",
+          "A24",
+          "A25",
+          "A27",
+          "A29",
+          "A31",
+          "A35",
+          "A38",
+          "A40",
+          "A42",
+          "A46",
+          "A50"
+        ]
+      },
+      "raw_new": {
+        "n": 50,
+        "correct": 50,
+        "accuracy": 100.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": []
+      },
+      "new_vs_first": {
+        "fixed": [
+          "A25"
+        ],
+        "lost": [],
+        "net_pp": 2.0
+      },
+      "new_vs_control": {
+        "fixed": [
+          "A25"
+        ],
+        "lost": [],
+        "net_pp": 2.0
+      },
+      "new_vs_old": {
+        "fixed": [
+          "A25"
+        ],
+        "lost": [],
+        "net_pp": 2.0
+      },
+      "raw_new_vs_raw_old": {
+        "fixed": [
+          "A05",
+          "A08",
+          "A10",
+          "A12",
+          "A13",
+          "A18",
+          "A22",
+          "A24",
+          "A25",
+          "A27",
+          "A29",
+          "A31",
+          "A35",
+          "A38",
+          "A40",
+          "A42",
+          "A46",
+          "A50"
+        ],
+        "lost": [],
+        "net_pp": 36.0
+      }
+    },
+    "A2": {
+      "first": {
+        "n": 50,
+        "correct": 48,
+        "accuracy": 96.0,
+        "false_pass": 1,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": [
+          "A12",
+          "A35"
+        ]
+      },
+      "control": {
+        "n": 50,
+        "correct": 49,
+        "accuracy": 98.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": [
+          "A12"
+        ]
+      },
+      "old": {
+        "n": 50,
+        "correct": 48,
+        "accuracy": 96.0,
+        "false_pass": 1,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": [
+          "A12",
+          "A35"
+        ]
+      },
+      "new": {
+        "n": 50,
+        "correct": 50,
+        "accuracy": 100.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": []
+      },
+      "raw_old": {
+        "n": 50,
+        "correct": 32,
+        "accuracy": 64.0,
+        "false_pass": 9,
+        "uncertain_pass": 1,
+        "false_reject": 4,
+        "errors": [
+          "A05",
+          "A08",
+          "A10",
+          "A12",
+          "A13",
+          "A18",
+          "A22",
+          "A24",
+          "A25",
+          "A27",
+          "A29",
+          "A31",
+          "A35",
+          "A38",
+          "A40",
+          "A42",
+          "A46",
+          "A50"
+        ]
+      },
+      "raw_new": {
+        "n": 50,
+        "correct": 50,
+        "accuracy": 100.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": []
+      },
+      "new_vs_first": {
+        "fixed": [
+          "A12",
+          "A35"
+        ],
+        "lost": [],
+        "net_pp": 4.0
+      },
+      "new_vs_control": {
+        "fixed": [
+          "A12"
+        ],
+        "lost": [],
+        "net_pp": 2.0
+      },
+      "new_vs_old": {
+        "fixed": [
+          "A12",
+          "A35"
+        ],
+        "lost": [],
+        "net_pp": 4.0
+      },
+      "raw_new_vs_raw_old": {
+        "fixed": [
+          "A05",
+          "A08",
+          "A10",
+          "A12",
+          "A13",
+          "A18",
+          "A22",
+          "A24",
+          "A25",
+          "A27",
+          "A29",
+          "A31",
+          "A35",
+          "A38",
+          "A40",
+          "A42",
+          "A46",
+          "A50"
+        ],
+        "lost": [],
+        "net_pp": 36.0
+      }
+    },
+    "B1": {
+      "first": {
+        "n": 28,
+        "correct": 28,
+        "accuracy": 100.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": []
+      },
+      "control": {
+        "n": 28,
+        "correct": 28,
+        "accuracy": 100.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": []
+      },
+      "old": {
+        "n": 28,
+        "correct": 28,
+        "accuracy": 100.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": []
+      },
+      "new": {
+        "n": 28,
+        "correct": 28,
+        "accuracy": 100.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": []
+      },
+      "raw_old": {
+        "n": 28,
+        "correct": 26,
+        "accuracy": 92.86,
+        "false_pass": 0,
+        "uncertain_pass": 2,
+        "false_reject": 0,
+        "errors": [
+          "B01",
+          "B26"
+        ]
+      },
+      "raw_new": {
+        "n": 28,
+        "correct": 28,
+        "accuracy": 100.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": []
+      },
+      "new_vs_first": {
+        "fixed": [],
+        "lost": [],
+        "net_pp": 0.0
+      },
+      "new_vs_control": {
+        "fixed": [],
+        "lost": [],
+        "net_pp": 0.0
+      },
+      "new_vs_old": {
+        "fixed": [],
+        "lost": [],
+        "net_pp": 0.0
+      },
+      "raw_new_vs_raw_old": {
+        "fixed": [
+          "B01",
+          "B26"
+        ],
+        "lost": [],
+        "net_pp": 7.14
+      }
+    },
+    "C1": {
+      "first": {
+        "n": 40,
+        "correct": 40,
+        "accuracy": 100.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": []
+      },
+      "control": {
+        "n": 40,
+        "correct": 40,
+        "accuracy": 100.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": []
+      },
+      "old": {
+        "n": 40,
+        "correct": 40,
+        "accuracy": 100.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": []
+      },
+      "new": {
+        "n": 40,
+        "correct": 40,
+        "accuracy": 100.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": []
+      },
+      "raw_old": {
+        "n": 40,
+        "correct": 39,
+        "accuracy": 97.5,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 1,
+        "errors": [
+          "C25"
+        ]
+      },
+      "raw_new": {
+        "n": 40,
+        "correct": 40,
+        "accuracy": 100.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": []
+      },
+      "new_vs_first": {
+        "fixed": [],
+        "lost": [],
+        "net_pp": 0.0
+      },
+      "new_vs_control": {
+        "fixed": [],
+        "lost": [],
+        "net_pp": 0.0
+      },
+      "new_vs_old": {
+        "fixed": [],
+        "lost": [],
+        "net_pp": 0.0
+      },
+      "raw_new_vs_raw_old": {
+        "fixed": [
+          "C25"
+        ],
+        "lost": [],
+        "net_pp": 2.5
+      }
+    },
+    "D1": {
+      "first": {
+        "n": 25,
+        "correct": 24,
+        "accuracy": 96.0,
+        "false_pass": 1,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": [
+          "D24"
+        ]
+      },
+      "control": {
+        "n": 25,
+        "correct": 24,
+        "accuracy": 96.0,
+        "false_pass": 1,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": [
+          "D24"
+        ]
+      },
+      "old": {
+        "n": 25,
+        "correct": 24,
+        "accuracy": 96.0,
+        "false_pass": 1,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": [
+          "D24"
+        ]
+      },
+      "new": {
+        "n": 25,
+        "correct": 25,
+        "accuracy": 100.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": []
+      },
+      "raw_old": {
+        "n": 25,
+        "correct": 24,
+        "accuracy": 96.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 1,
+        "errors": [
+          "D19"
+        ]
+      },
+      "raw_new": {
+        "n": 25,
+        "correct": 25,
+        "accuracy": 100.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": []
+      },
+      "new_vs_first": {
+        "fixed": [
+          "D24"
+        ],
+        "lost": [],
+        "net_pp": 4.0
+      },
+      "new_vs_control": {
+        "fixed": [
+          "D24"
+        ],
+        "lost": [],
+        "net_pp": 4.0
+      },
+      "new_vs_old": {
+        "fixed": [
+          "D24"
+        ],
+        "lost": [],
+        "net_pp": 4.0
+      },
+      "raw_new_vs_raw_old": {
+        "fixed": [
+          "D19"
+        ],
+        "lost": [],
+        "net_pp": 4.0
+      }
+    },
+    "primary": {
+      "first": {
+        "n": 143,
+        "correct": 140,
+        "accuracy": 97.9,
+        "false_pass": 2,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": [
+          "A12",
+          "A25",
+          "D24"
+        ]
+      },
+      "control": {
+        "n": 143,
+        "correct": 140,
+        "accuracy": 97.9,
+        "false_pass": 2,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": [
+          "A12",
+          "A25",
+          "D24"
+        ]
+      },
+      "old": {
+        "n": 143,
+        "correct": 140,
+        "accuracy": 97.9,
+        "false_pass": 2,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": [
+          "A12",
+          "A25",
+          "D24"
+        ]
+      },
+      "new": {
+        "n": 143,
+        "correct": 142,
+        "accuracy": 99.3,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": [
+          "A12"
+        ]
+      },
+      "raw_old": {
+        "n": 143,
+        "correct": 121,
+        "accuracy": 84.62,
+        "false_pass": 9,
+        "uncertain_pass": 3,
+        "false_reject": 6,
+        "errors": [
+          "A05",
+          "A08",
+          "A10",
+          "A12",
+          "A13",
+          "A18",
+          "A22",
+          "A24",
+          "A25",
+          "A27",
+          "A29",
+          "A31",
+          "A35",
+          "A38",
+          "A40",
+          "A42",
+          "A46",
+          "A50",
+          "B01",
+          "B26",
+          "C25",
+          "D19"
+        ]
+      },
+      "raw_new": {
+        "n": 143,
+        "correct": 143,
+        "accuracy": 100.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": []
+      },
+      "new_vs_first": {
+        "fixed": [
+          "A25",
+          "D24"
+        ],
+        "lost": [],
+        "net_pp": 1.4
+      },
+      "new_vs_control": {
+        "fixed": [
+          "A25",
+          "D24"
+        ],
+        "lost": [],
+        "net_pp": 1.4
+      },
+      "new_vs_old": {
+        "fixed": [
+          "A25",
+          "D24"
+        ],
+        "lost": [],
+        "net_pp": 1.4
+      },
+      "raw_new_vs_raw_old": {
+        "fixed": [
+          "A05",
+          "A08",
+          "A10",
+          "A12",
+          "A13",
+          "A18",
+          "A22",
+          "A24",
+          "A25",
+          "A27",
+          "A29",
+          "A31",
+          "A35",
+          "A38",
+          "A40",
+          "A42",
+          "A46",
+          "A50",
+          "B01",
+          "B26",
+          "C25",
+          "D19"
+        ],
+        "lost": [],
+        "net_pp": 15.38
+      }
+    },
+    "group": {
+      "first": {
+        "n": 8,
+        "correct": 8,
+        "accuracy": 100.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": []
+      },
+      "control": {
+        "n": 8,
+        "correct": 8,
+        "accuracy": 100.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": []
+      },
+      "old": {
+        "n": 8,
+        "correct": 8,
+        "accuracy": 100.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": []
+      },
+      "new": {
+        "n": 8,
+        "correct": 8,
+        "accuracy": 100.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": []
+      },
+      "raw_old": {
+        "n": 8,
+        "correct": 7,
+        "accuracy": 87.5,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 1,
+        "errors": [
+          "C41"
+        ]
+      },
+      "raw_new": {
+        "n": 8,
+        "correct": 8,
+        "accuracy": 100.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": []
+      },
+      "new_vs_first": {
+        "fixed": [],
+        "lost": [],
+        "net_pp": 0.0
+      },
+      "new_vs_control": {
+        "fixed": [],
+        "lost": [],
+        "net_pp": 0.0
+      },
+      "new_vs_old": {
+        "fixed": [],
+        "lost": [],
+        "net_pp": 0.0
+      },
+      "raw_new_vs_raw_old": {
+        "fixed": [
+          "C41"
+        ],
+        "lost": [],
+        "net_pp": 12.5
+      }
+    },
+    "repeat": {
+      "first": {
+        "n": 50,
+        "correct": 48,
+        "accuracy": 96.0,
+        "false_pass": 1,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": [
+          "A12",
+          "A35"
+        ]
+      },
+      "control": {
+        "n": 50,
+        "correct": 49,
+        "accuracy": 98.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": [
+          "A12"
+        ]
+      },
+      "old": {
+        "n": 50,
+        "correct": 48,
+        "accuracy": 96.0,
+        "false_pass": 1,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": [
+          "A12",
+          "A35"
+        ]
+      },
+      "new": {
+        "n": 50,
+        "correct": 50,
+        "accuracy": 100.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": []
+      },
+      "raw_old": {
+        "n": 50,
+        "correct": 32,
+        "accuracy": 64.0,
+        "false_pass": 9,
+        "uncertain_pass": 1,
+        "false_reject": 4,
+        "errors": [
+          "A05",
+          "A08",
+          "A10",
+          "A12",
+          "A13",
+          "A18",
+          "A22",
+          "A24",
+          "A25",
+          "A27",
+          "A29",
+          "A31",
+          "A35",
+          "A38",
+          "A40",
+          "A42",
+          "A46",
+          "A50"
+        ]
+      },
+      "raw_new": {
+        "n": 50,
+        "correct": 50,
+        "accuracy": 100.0,
+        "false_pass": 0,
+        "uncertain_pass": 0,
+        "false_reject": 0,
+        "errors": []
+      },
+      "new_vs_first": {
+        "fixed": [
+          "A12",
+          "A35"
+        ],
+        "lost": [],
+        "net_pp": 4.0
+      },
+      "new_vs_control": {
+        "fixed": [
+          "A12"
+        ],
+        "lost": [],
+        "net_pp": 2.0
+      },
+      "new_vs_old": {
+        "fixed": [
+          "A12",
+          "A35"
+        ],
+        "lost": [],
+        "net_pp": 4.0
+      },
+      "raw_new_vs_raw_old": {
+        "fixed": [
+          "A05",
+          "A08",
+          "A10",
+          "A12",
+          "A13",
+          "A18",
+          "A22",
+          "A24",
+          "A25",
+          "A27",
+          "A29",
+          "A31",
+          "A35",
+          "A38",
+          "A40",
+          "A42",
+          "A46",
+          "A50"
+        ],
+        "lost": [],
+        "net_pp": 36.0
+      }
+    }
+  },
+  "tokens_primary_sessions": {
+    "first": 617826,
+    "control": 677688,
+    "old": 627446,
+    "new": 611326
+  },
+  "token_delta_pct": {
+    "new_vs_control": -9.79,
+    "new_vs_old": -2.57,
+    "first_and_new_vs_first_and_control": -5.12,
+    "first_and_new_vs_first": 98.95
+  },
+  "raw_old_143": {
+    "correct": 121,
+    "errors": [
+      "A05",
+      "A08",
+      "A10",
+      "A12",
+      "A13",
+      "A18",
+      "A22",
+      "A24",
+      "A25",
+      "A27",
+      "A29",
+      "A31",
+      "A35",
+      "A38",
+      "A40",
+      "A42",
+      "A46",
+      "A50",
+      "B01",
+      "B26",
+      "C25",
+      "D19"
+    ],
+    "matrix": {
+      "F-F": 61,
+      "P-P": 49,
+      "F-P": 9,
+      "R-R": 11,
+      "P-F": 6,
+      "F-U": 2,
+      "R-F": 2,
+      "R-P": 3
+    }
+  },
+  "raw_new_143": {
+    "correct": 143,
+    "errors": [],
+    "matrix": {
+      "F-F": 72,
+      "P-P": 55,
+      "R-R": 16
+    }
+  },
+  "incomplete_attempts": [
+    {
+      "arm": "A-1-control",
+      "tokens": 0,
+      "seconds": 18.3,
+      "provider_reply": false
+    },
+    {
+      "arm": "A-1-control",
+      "tokens": 0,
+      "seconds": 17.1,
+      "provider_reply": false
+    },
+    {
+      "arm": "A-1-control",
+      "tokens": 0,
+      "seconds": 17.9,
+      "provider_reply": false
+    },
+    {
+      "arm": "A-1-control",
+      "tokens": 0,
+      "seconds": 18.0,
+      "provider_reply": false
+    },
+    {
+      "arm": "A-1-control",
+      "tokens": 0,
+      "seconds": 17.9,
+      "provider_reply": false
+    },
+    {
+      "arm": "A-1-control",
+      "tokens": 0,
+      "seconds": 81.7,
+      "provider_reply": true
+    },
+    {
+      "arm": "A-1-control",
+      "tokens": 0,
+      "seconds": 17.6,
+      "provider_reply": false
+    },
+    {
+      "arm": "A-2-control",
+      "tokens": 0,
+      "seconds": 16.5,
+      "provider_reply": false
+    },
+    {
+      "arm": "A-2-first",
+      "tokens": 0,
+      "seconds": 18.2,
+      "provider_reply": false
+    },
+    {
+      "arm": "A-2-first",
+      "tokens": 0,
+      "seconds": 19.4,
+      "provider_reply": false
+    },
+    {
+      "arm": "A-2-first",
+      "tokens": 0,
+      "seconds": 17.3,
+      "provider_reply": false
+    },
+    {
+      "arm": "A-2-old",
+      "tokens": 0,
+      "seconds": 21.7,
+      "provider_reply": false
+    },
+    {
+      "arm": "B-1-new",
+      "tokens": 0,
+      "seconds": 22.8,
+      "provider_reply": false
+    },
+    {
+      "arm": "D-1-control",
+      "tokens": 15192,
+      "seconds": 142.6,
+      "provider_reply": true
+    },
+    {
+      "arm": "D-1-control",
+      "tokens": 0,
+      "seconds": 24.8,
+      "provider_reply": false
+    },
+    {
+      "arm": "D-1-control",
+      "tokens": 0,
+      "seconds": 17.1,
+      "provider_reply": false
+    },
+    {
+      "arm": "D-1-new",
+      "tokens": 10343,
+      "seconds": 130.4,
+      "provider_reply": true
+    },
+    {
+      "arm": "D-1-new",
+      "tokens": 0,
+      "seconds": 21.7,
+      "provider_reply": false
+    },
+    {
+      "arm": "D-1-old",
+      "tokens": 37633,
+      "seconds": 201.1,
+      "provider_reply": true
+    },
+    {
+      "arm": "D-1-old",
+      "tokens": 0,
+      "seconds": 22.6,
+      "provider_reply": false
+    }
+  ]
+}

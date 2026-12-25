@@ -4,6 +4,8 @@ import re
 from pathlib import Path
 from hashlib import sha256
 
+from . import cad, reconcile
+
 LIMIT = 512 * 1024
 SPEC = {"max_files": 64, "max_groups": 128, "max_plan_bytes": LIMIT,
         "scope": "仅限显式提供的当前目录文件及依赖关系。1 为指定技术项通过，0 为不合格，? 为未确认。"}
@@ -56,6 +58,15 @@ def technical(item):
     return "?"
 
 
+def alternative(item, rules, sample):
+    """Check the same evidence by another method where the measurements are complete."""
+    details = item["details"]
+    if details.get("domain") == "reconcile" and item["status"] in ("pass", "fail"):
+        return reconcile.confirm(sample, rules["reconcile"])
+    if "cad" in rules and item["status"] in ("pass", "fail") and details.get("check") == "cad":
+        return cad.confirm(details, rules["cad"])
+
+
 def measure(row, reviewer, inspect, recheck):
     cache = []
     item = inspect(row, reviewer, cache)
@@ -63,29 +74,43 @@ def measure(row, reviewer, inspect, recheck):
     report = dict(row, status=item["status"], summary=item["summary"], bit=bit)
     if item["details"].get("technical_pass"):
         report["technical_pass"]=True
+    if item["details"].get("check") == "cad":
+        report["measurements"] = {k: item["details"][k] for k in (
+            "geometry_matches", "min_clearance_mm", "max_overlap_mm3", "volume_mm3"
+        ) if k in item["details"]}
     if "size_mm" in item["details"]:
         report["dimensions"]=item["details"]["size_mm"]
     if "width" in item["details"] and "height" in item["details"]:
         report["dimensions"]=[item["details"]["width"],item["details"]["height"]]
     if cache:
         report["artifact_sha256"] = sha256(cache[0].data).hexdigest()
-    if "audit" in row["rules"] or "requirements" in row["rules"] or "indexed_review" in row["rules"]:
+    if row["rules"].keys() & {"audit", "requirements", "indexed_review", "reconcile"}:
         report["audit"]=item["details"]
     if item["issues"]:
         report["issues"] = item["issues"]
     if "alpha_violation" in item["details"]:
         report["alpha_violation"] = item["details"]["alpha_violation"]
     prior = {STATES[row[key]] for key in ("independent", "evidence") if key in row}
-    report["conflict"] = {"1", "0"} <= (prior | {bit})
+    details = item["details"]
+    if "indexed_review" in row["rules"]:
+        for key in ("object_status", "original_accuracy", "final_accuracy", "open_conflicts", "unanswered"):
+            if key in details:
+                report[key] = details[key]
+    report["conflict"] = {"1", "0"} <= (prior | {bit}) or bool(report.get("open_conflicts"))
     if report["conflict"] and cache and recheck:
         # Re-run the same declared check on the same snapshot. Never reopen a changed file.
-        again = inspect(row, reviewer, cache)
-        report["secondary"] = dict(method="snapshot", bit=technical(again),
-                                   status=again["status"], summary=again["summary"])
-        if (again["status"], technical(again)) != (item["status"], bit):
+        second = alternative(item, row["rules"], cache[0])
+        if second:
+            report["secondary"] = dict(second, bit=STATES[second["status"]])
+        else:
+            again = inspect(row, reviewer, cache)
+            report["secondary"] = dict(method="snapshot", bit=technical(again),
+                                       status=again["status"], summary=again["summary"])
+        second = report["secondary"]
+        if (second["status"], second["bit"]) != (item["status"], bit):
             report.update(status="review", bit="?")
     report["needs_review"] = (report["conflict"] or report["status"] in ("review", "unsupported")
-                              or "?" in prior or report["bit"] == "?")
+                              or "?" in prior or report["bit"] == "?" or bool(report.get("unanswered")))
     return report
 
 

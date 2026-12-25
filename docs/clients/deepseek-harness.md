@@ -13,6 +13,10 @@
 
 在输入框键入 `/jiayu-codeverify`，应显示验收技能候选。选择技能后要求调用 `verify_capabilities`，核对版本和授权范围。再用 `verify_check` 跑[正反例](README.md#正反例)并展示每轮 `report.card`。两个工具在桌面注册表中的名称以 `mcp__jiayu-codeverify__` 开头。多件交付物见[项目验收](README.md#项目验收)。
 
+## 试验明细对账
+
+重新连接后调用verify_capabilities核实版本为0.14.0。将两份合成回读放进现有授权目录，用verify_check分别传入文件名和同一份规则。 参见[原始清单、映射规则和正反例](../reconcile.md)。posted.json应通过并拦截4个反例。wrong.json应未通过，实交第2、3行的net列有误。完整回执可查看locations，复测时展示report.card。不得用交付的回读反推审批数据。
+
 ## 更新与撤销
 
 按[共用更新步骤](README.md#mac-共用入口)替换本机版本，同步技能文件并重连。若旧服务仍运行，在空闲时重开客户端。停用时仅删除本次插入的配置块和独立技能副本，或按备份恢复。撤销共享项目授权会影响其他使用同一环境的客户端。

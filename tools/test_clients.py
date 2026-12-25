@@ -134,7 +134,29 @@ def main():
         (work / "link.json").symlink_to(sample)
         audit_examples=bundle/"examples/audit"
         plan=json.loads((audit_examples/"plan.json").read_bytes())
+        def probe_reconcile(entry, mobile):
+            examples = bundle / "examples/reconcile"
+            rules = json.loads((examples / "rules.json").read_bytes())
+            assert rules["reconcile"]["expect"] == json.loads((examples / "approved.json").read_bytes())
+            cfg = json.dumps(rules)
+            def probe(name, code):
+                source = (examples / name).read_bytes()
+                target = ["--file", name] if mobile else ["check", name, "--json"]
+                r = execute(entry, examples, code, *target, "--rules", cfg,
+                            "--independent", "pass", "--reviewer", "step-5", "--brief")
+                assert (examples / name).read_bytes() == source
+                return r
+            good = probe("posted.json", 0)["items"][0]
+            assert good["mutations"]["caught"] == good["mutations"]["generated"] == 4
+            bad = probe("wrong.json", 1)
+            assert bad["secondary"]["method"] == "sorted_projection"
+            assert bad["secondary"]["status"] == "fail" and bad["independent"] == "pass"
+            assert bad["items"][0]["differences"]["changed"] == 2
+            assert {loc["target_row"] for loc in bad["items"][0]["locations"]} == {2, 3}
+            print(entry.name, "reconcile, locations, sorted confirmation OK")
+
         def probe_domains(entry,mobile):
+            probe_reconcile(entry, mobile)
             for key in ("ui","game","release"):
                 sample=execute(entry,work,0,("--example" if mobile else "example"),key)
                 assert sample["scope"]=="synthetic_example"
@@ -148,7 +170,9 @@ def main():
             assert repeat["report"]["comparison"]=="same" and repeat["report"]["changes"]["fixed"]==0
             view=[sys.executable,"-IB",str(entry),"--timeline" if mobile else "timeline"]
             page=subprocess.run(view,cwd=audit_examples,input=r.stdout,capture_output=True,timeout=45)
-            assert page.returncode==0 and "60/60" in page.stdout.decode()
+            total = first["report"]["counts"]["total"]
+            assert total >= 63 and first["report"]["counts"]["passed"] == total
+            assert page.returncode==0 and f"{total}/{total}" in page.stdout.decode()
             changed=work/"progress.json"
             play=plan["files"]["game"]
             normal=json.loads((audit_examples/play["name"]).read_bytes())

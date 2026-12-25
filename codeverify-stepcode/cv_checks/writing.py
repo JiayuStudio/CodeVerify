@@ -14,7 +14,7 @@ W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 RELS = "{http://schemas.openxmlformats.org/package/2006/relationships}"
 AMBIGUOUS = set(("del delText ins moveFrom moveTo rPrChange pPrChange vanish webHidden specVanish "
                  "fldSimple fldChar instrText altChunk txbxContent drawing pict object sym sdt "
-                 "AlternateContent footnoteReference endnoteReference subDoc bidiOverride").split())
+                 "AlternateContent footnoteReference endnoteReference subDoc bidiOverride softHyphen").split())
 
 
 class Uncertain(Exception):
@@ -188,12 +188,13 @@ def extract(text, r):
     """Read one label per line/table row, plus a short set of common prose forms."""
     values = defaultdict(list)
     amounts = [r.get("total_label", "总价"), *r.get("payments_cents", {})] if "total_cents" in r else []
-    amount_keys = sorted(amounts, key=len, reverse=True)
+    amount_keys = tuple(sorted(amounts, key=len, reverse=True))
     named = set(r.get("fields", {})) | set(r.get("parties", {})) | set(r.get("dates", {}))
     if r.get("uppercase"):
         named.add(r.get("uppercase_label", "大写"))
     if not named and not amount_keys:
         return values
+
     for line in text.splitlines():
         line = line.strip()
         kv = re.split(r"[:：\t]", line, maxsplit=1)
@@ -205,15 +206,21 @@ def extract(text, r):
             values["委托方"].append(pair[1].strip())
             values["承接方"].append(pair[2].strip())
             continue
-        if any(line.startswith(k) for k in amount_keys):
+        if line.startswith(amount_keys):
             # Thousands separators are ASCII commas, not Chinese punctuation.
             for segment in re.split(r"[，；;]", line.removesuffix("。")):
-                s = segment.strip()
+                segment = segment.strip()
                 for label in amount_keys:
-                    if s.startswith(label):
-                        values[label].append(re.sub(r"^\s*[:：为]?\s*", "", s[len(label):]))
-                        break
-            continue
+                    if not segment.startswith(label):
+                        continue
+                    tail = segment[len(label):].lstrip(" \u3000")
+                    # An explicit field counts even with an invalid value. A longer
+                    # heading or a payment deadline is not a second amount.
+                    if tail.startswith((":", "：", "\t", "为")):
+                        values[label].append(tail[1:].strip())
+                    elif not tail or re.fullmatch(r"(?:人民币\s*)?[¥￥]?\s*[0-9.,+-]+\s*元?", tail):
+                        values[label].append(tail)
+                    break
         for label in r.get("dates", {}):
             if line.startswith(label+"为"):
                 values[label].append(line[len(label)+1:].strip().removesuffix("。"))
@@ -245,7 +252,7 @@ def check(sample, kind, rules):
         return result("review", str(error))
     except (UnicodeDecodeError, ET.ParseError, KeyError, zipfile.BadZipFile):
         return result("fail", "无法解析指定编码的文本或 Word 主文档")
-    if re.search(r"[\x00-\x08\x0b\x0e-\x1f\u200b\u202a-\u202e\u2066-\u2069\ufeff]", text):
+    if re.search(r"[\x00-\x08\x0b\x0e-\x1f\u00ad\u200b\u202a-\u202e\u2060\u2066-\u2069\ufeff]", text):
         return result("review", "包含控制字符或不可见分隔符，请核对原件")
     chars = sum(not x.isspace() for x in text)
     details["chars"] = chars

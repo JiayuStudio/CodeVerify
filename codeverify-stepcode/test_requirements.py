@@ -16,6 +16,14 @@ def one(raw, *, statement="批准项", suffix=".json", **spec):
 
 
 class RequirementsTests(unittest.TestCase):
+    def test_unbound_nested_plan_uses_case_insensitive_roles(self):
+        for column in ("actual", "ACTUAL", "Actual"):
+            raw = json.dumps({"ORDER": {"PLANNED": 6, column: 3}})
+            result = one(raw, statement="数量必须为6", path="/ORDER/PLANNED", op="eq", value=6)
+            self.assertEqual(result["status"], "review")
+            actual = one(raw, statement="数量必须为6", path="/ORDER/" + column, op="eq", value=6)
+            self.assertEqual(actual["status"], "fail")
+
     def test_source(self):
         checks = {"Q1": dict(path="/quantity", op="eq", value=3)}
         for s in ("数量必须为2", "数量要求2", " 数量要求为 2 条。", "数量至少2"):

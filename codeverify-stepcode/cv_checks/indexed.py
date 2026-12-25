@@ -122,7 +122,7 @@ def accuracy(records, field):
 
 
 def verdict(details):
-    keys = ("object_status", "original_accuracy", "final_accuracy")
+    keys = ("object_status", "original_accuracy", "final_accuracy", "open_conflicts", "unanswered")
     return {key: details[key] for key in keys if key in details}
 
 
@@ -176,16 +176,23 @@ def inspect(path,rules):
                 pending.append(key)
         if not ok:
             failed.append(key)
+    # A missing answer is not a contrary vote. A submitted correction can close
+    # an earlier disagreement, but can also introduce a new one.
+    rating = "final_correct" if final else "original_correct"
+    open_conflicts = [k for k, row in records.items() if row.get(rating) is False]
+    unanswered = [k for k, row in records.items() if row.get(rating) is None]
     unmeasured = any(row["measured"] is None for row in records.values())
     scores = dict(object_status="fail" if failed else "review" if unmeasured else "pass",
                   original_accuracy=accuracy(records, "original"),
                   final_accuracy=accuracy(records, "final") if final else "not_submitted")
     # A rejected test object is still a defect even if the reviewer correctly rejected it.
     status='fail' if failed else 'review' if pending or (conflicts and not final) else 'pass'
-    summary=f'{kind} 共 {len(ids)} 项，实测不合格 {len(failed)}，原判分歧或缺答 {len(conflicts)}，待核 {len(pending)}'
+    summary=f'{kind} 共 {len(ids)} 项，实测不合格 {len(failed)}，原判分歧或缺答 {len(conflicts)}，待核 {len(open_conflicts) + len(unanswered)}'
     issues=[]
     if status!='pass':
         issues.append(dict(expected='逐项满足指定技术条件',actual=summary,next='按编号复核，未决项不放行。'))
     return dict(status=status,summary=summary,issues=issues,
-                details=dict(**scores,kind=kind,records=records,conflicts=conflicts,failed=failed,pending=pending,
+                details=dict(**scores,technical_pass=scores["object_status"]=="pass",kind=kind,
+                             records=records,conflicts=conflicts,failed=failed,pending=pending,
+                             open_conflicts=open_conflicts,unanswered=unanswered,
                              methods=['sat','edge_clip'] if kind=='tetra' else ['plane','open_interval']))

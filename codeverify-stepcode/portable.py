@@ -28,7 +28,7 @@ import project_scope as access
 import billing_check
 import puzzle_check
 import enhance
-from cv_checks import cad, delivery, writing, db_audit, requirements, assurance, samples, report
+from cv_checks import cad, delivery, writing, db_audit, requirements, assurance, samples, report, reconcile
 from types import SimpleNamespace
 
 
@@ -81,6 +81,7 @@ PHOTO_KEYS = {"width", "height", "aspect_ratio", "alpha_bounds"}
 MODEL_KEYS = {"size_mm", "tolerance_mm", "unit"}
 MAX_RULE_CHARS = 4096
 BUSINESS = {
+    "reconcile": reconcile.SPEC,
     "contract": {"formats": [".docx", ".txt", ".md"], "fields": sorted(writing.COMMON | writing.CONTRACT),
                  "scope": "核指定标签、日期、金额及字面条款。技术符合仍需人工复核全文。"},
     "copy": {"formats": [".docx", ".txt", ".md"], "fields": sorted(writing.COMMON),
@@ -88,7 +89,7 @@ BUSINESS = {
     "database": {"formats": [".json", ".sqlite", ".sqlite3", ".db", ".sql"],
                  "fields": ["key","before","update","delete","insert","retry","rollback","table","operation"],
                  "scope": "只读核对单表证据、离线快照或简单 SQL 风险，不执行交付脚本、不连接业务库。"},
-    "requirements": {"formats": [".json", ".txt", ".md"], "fields": ["source", "checks"],
+    "requirements": {"formats": [".json", ".txt", ".md"], "fields": ["source", "checks", "bindings"],
                      "scope": "原始编号与明确条件逐条核验。仅有限句式可复核原话，人工项保留待查。"},
 }
 RULE_REQUIRED = {".txt", ".md", ".sqlite", ".sqlite3", ".db", ".sql"}
@@ -587,7 +588,7 @@ class Sample:
         return io.BytesIO(self.data)
 
 
-VERSION = "0.13.1"
+VERSION = "0.14.0"
 
 
 def capabilities():
@@ -813,6 +814,8 @@ def inspect(raw, rules, scope, reviewer=None, snapshot_cache=None):
                     if suffix == ".docx":
                         archive(sample)
                     return writing.check(sample, kind, rules[kind])
+                if kind == "reconcile":
+                    return reconcile.check(sample, rules[kind])
                 if kind == "database":
                     return db_audit.check(sample, rules[kind])
                 return requirements.check(sample, rules[kind])
@@ -895,10 +898,15 @@ def _check(paths, rules, scope, independent, reviewer, independent_scope):
         result.update(reviewer=reviewer or "unknown", reviewer_source="self_reported" if reviewer else "unspecified", policy="enhanced" if active else "advisory",
                       independent=independent, supplemental=state,
                       resolution="retained" if active else "advisory")
-        conflict = {independent,state} == {"pass","fail"} or item["details"].get("conflicts")
+        details = item["details"]
+        measured = details.get("object_status", state) if "indexed_review" in rules else state
+        conflict = ({independent, measured} == {"pass", "fail"}
+                    or details.get("open_conflicts", details.get("conflicts")))
         if active and conflict and cache:
-            secondary = enhance.recheck(cache[0], lambda: inspect(raw, rules, scope, reviewer, cache),
-                                        structure_only=not rules)
+            secondary = delivery.alternative(item, rules, cache[0])
+            if secondary is None:
+                secondary = enhance.recheck(cache[0], lambda: inspect(raw, rules, scope, reviewer, cache),
+                                            structure_only=not rules)
             if secondary.get("method")=="snapshot":
                 secondary["scope"]="同一检查复跑，仅验证可复现性"
             if "audit" in rules or "requirements" in rules:
@@ -918,7 +926,7 @@ def _check(paths, rules, scope, independent, reviewer, independent_scope):
         summary = "综合：" + summary + " · " + enhance.indexed.describe(details)
         if details["object_status"] == "pass" and state != "pass":
             summary += " · 请核对原判或未决项，勿仅凭综合状态修改对象"
-    elif "audit" in rules:
+    elif "audit" in rules or "reconcile" in rules:
         if independent is not None and independent != item["status"]:
             summary += " · 原判" + LABELS[independent] + " · 专项" + LABELS[item["status"]]
             summary += " · 请核对差异与证据"
@@ -1011,7 +1019,7 @@ def serve(root, anchor, current):
     @server.tool(annotations=hints)
     async def verify_check(paths: list[str], rules: dict | None = None, independent: str | None = None,
                            reviewer: str | None = None, independent_scope: str | None = None, brief: bool = False) -> dict[str, Any]:
-        """每次检查后在对话中展示report.card，保留原判和待查项。verify_capabilities(domain)可查对应样例。十二域使用rules.audit，默认返回逐项证据和反例，brief可精简。制作完成后、交付前，按用户原始要求只读验收已授权目录内的一份真实成品。直接传文件绝对路径或授权根内相对路径。DXF、DWG、STEP、STP 用 rules.cad，字段查 verify_capabilities 的 cad。无条件仅测量，DWG 需复核转换。图片用 width、height、aspect_ratio，模型用 unit、size_mm、tolerance_mm。推箱子关卡 JSON 自动逐关求解，或用 rules.kind=sokoban，可传 level_count。计费结果单 JSON 必须传 rules.kind=time_billing 以及原始 block_minutes、block_price、minimum_minutes、night_start、night_end、night_multiplier。可附 source_records 起止清单和 source_rates 六项原始费率。收到的规则原样返回，勿填秘密。普通 JSON 仅验格式。独立验收后传 independent，reviewer 由调用方声明，无法验证，未知填 unknown。Step 5 的装配及回放传 indexed_review。"""
+        """每次检查后在对话中展示report.card，保留原判和待查项。verify_capabilities(domain)可查对应样例。十二域使用rules.audit，默认返回逐项证据和反例，brief可精简。制作完成后、交付前，按用户原始要求只读验收已授权目录内的一份真实成品。直接传文件绝对路径或授权根内相对路径。DXF、DWG、STEP、STP 用 rules.cad，字段查 verify_capabilities 的 cad。无条件仅测量，DWG 需复核转换。图片用 width、height、aspect_ratio，模型用 unit、size_mm、tolerance_mm。推箱子关卡 JSON 自动逐关求解，或用 rules.kind=sokoban，可传 level_count。计费结果单 JSON 必须传 rules.kind=time_billing 以及原始 block_minutes、block_price、minimum_minutes、night_start、night_end、night_multiplier。可附 source_records 起止清单和 source_rates 六项原始费率。收到的规则原样返回，勿填秘密。明细对账用rules.reconcile，keys和fields映射原表到实交列，expect为批准的原表，附件为实交数组。普通 JSON 仅验格式。独立验收后传 independent，reviewer 由调用方声明，无法验证，未知填 unknown。Step 5 的装配及回放传 indexed_review。"""
         result = authorized_run(paths, rules, root, anchor, current, independent=independent,
                                 reviewer=reviewer, independent_scope=independent_scope, history=history)
         if "report" not in result:

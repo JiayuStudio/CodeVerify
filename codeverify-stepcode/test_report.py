@@ -37,6 +37,58 @@ class Reports(unittest.TestCase):
         self.assertEqual(self.file.read_bytes(), contents)
         return r
 
+    def test_large_reports_keep_late_findings_without_history(self):
+        def make(states):
+            rows = [dict(check="校验 " + str(i), status=v) for i, v in enumerate(states)]
+            item = dict(name=self.file.name, status="fail" if "fail" in states else "review",
+                        details=dict(domain="game", records=rows))
+            return report.attach(dict(items=[item], rules=self.rules, status=item["status"]),
+                                 paths=[self.file], history=self.history)["report"]
+
+        edge = make(["pass"] * (report.MAX_ROWS - 1) + ["fail"])
+        self.assertIsNotNone(edge["snapshot"])
+        self.assertEqual(edge["changes"]["failed"], 1)
+        late = make(["pass"] * report.MAX_ROWS + ["fail", "review"])
+        self.assertEqual((late["comparison"], late["snapshot"]), ("large", None))
+        self.assertEqual((late["changes"]["failed"], late["changes"]["pending"]), (1, 1))
+        self.assertIn("校验 2048", late["card"])
+        self.assertIn("校验 2049", late["card"])
+        many = make(["fail"] * 4000 + ["review"] * 7)
+        self.assertEqual((many["changes"]["failed"], many["changes"]["pending"]), (4000, 7))
+        self.assertLessEqual(len(many["events"]), 6)
+        self.assertIn("另有 4004 项", many["card"])
+        self.assertIn("校验 4000", many["card"])
+        self.assertEqual(make(["review"])["comparison"], "first")
+
+    def test_recovered_controls_and_subtitles_keep_their_identity(self):
+        def check(kind, field, empty, present):
+            demo = cv.samples.example(kind)
+            intact = demo["input"]
+            if kind == "database":
+                approved = demo["rules"]["audit"]["expect"]
+                approved[field] = True
+                intact[field] = (deepcopy(intact["tables"]) if field == "retry" else
+                                 {k: v["before"] for k, v in approved["tables"].items()})
+            first = deepcopy(intact)
+            if empty is None:
+                del first[field]
+            else:
+                first[field] = empty
+            history = report.History()
+            def call(x):
+                self.file.write_text(json.dumps(x))
+                return cv.run([self.file.name], demo["rules"], history=history)["report"]
+            self.assertEqual(call(first)["status"], "review" if empty is None else "fail")
+            fixed = call(intact)
+            self.assertEqual(fixed["changes"][present], 1)
+            self.assertEqual(fixed["warnings"], [])
+            self.assertFalse(call(intact)["events"])
+        check("ui", "nodes", {}, "fixed")
+        check("media", "subtitles", [], "fixed")
+        check("media", "subtitles", None, "confirmed")
+        for phase in ("retry", "rollback"):
+            check("database", phase, None, "confirmed")
+
     def test_fix_with_simultaneous_regression(self):
         a = self.probe(5)["report"]
         self.assertEqual((a["round"], a["comparison"], a["changes"]["fixed"]), (1, "first", 0))
@@ -51,6 +103,27 @@ class Reports(unittest.TestCase):
         self.assertEqual((d["comparison"], d["changes"]["fixed"]), ("same", 0))
         self.assertNotIn("已修复", d["card"])
         self.assertEqual(list(Path.cwd().iterdir()), [self.file.absolute()])
+
+    def test_retry_timings_tracked_per_request(self):
+        case = cv.samples.example("api")
+        case["rules"]["audit"]["expect"]["max_ms"] = 500
+        def call(*times):
+            for row, t in zip(case["input"]["requests"], times):
+                if t is None:
+                    row.pop("ms")
+                else:
+                    row["ms"] = t
+            self.file.write_text(json.dumps(case["input"]))
+            return cv.run([str(self.file)], case["rules"], history=self.history)["report"]
+
+        call(110, 633)
+        changed = call(630, 480)
+        self.assertEqual((changed["changes"]["fixed"], changed["changes"]["new"]), (1, 1))
+        self.assertIn("第2次请求耗时 ms", changed["card"])
+        self.assertIn("633 → 480", changed["card"])
+        self.assertIn("第1次请求耗时 ms", changed["card"])
+        self.assertEqual(call(None, 480)["changes"]["fixed"], 0)
+        self.assertEqual(call(320, 480)["changes"]["confirmed"], 1)
 
     def test_missing_proof_is_not_a_fix(self):
         self.probe(4)

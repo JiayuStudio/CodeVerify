@@ -3,8 +3,7 @@
 import hashlib
 import json
 import re
-from collections import Counter
-from copy import deepcopy
+from collections import Counter, defaultdict
 
 
 def need(ok, label="条件或证据字段无效，请对照域示例"):
@@ -36,8 +35,8 @@ def seq(x, lo=1, hi=2048):
     return x
 
 
-def mapping(x):
-    need(type(x) is dict and 0 < len(x) <= 2048, "需要非空映射")
+def mapping(x, *, allow_empty=False):
+    need(type(x) is dict and len(x) <= 2048 and (allow_empty or x), "映射为空或大小不符")
     for k in x:
         name(k)
     return x
@@ -56,7 +55,10 @@ def reject(_):
 def read(data):
     need(len(data) <= 2 * 1024**2, "JSON 超过2 MiB")
     return json.loads(
-        data.decode("utf-8-sig"), object_pairs_hook=unique, parse_float=reject, parse_constant=reject
+        data.decode("utf-8-sig"),
+        object_pairs_hook=unique,
+        parse_float=reject,
+        parse_constant=reject,
     )
 
 
@@ -74,18 +76,58 @@ def digest(s):
 
 
 def short(x):
+    if x is None or type(x) is bool or (type(x) is int and x.bit_length() <= 512):
+        return x
     s = canon(x)
     return x if len(s) <= 160 else dict(length=len(s), sha256=sha(s.encode()))
 
 
+def same(a, b):
+    # Python considers 1 and True equal. Preserve JSON types even in nested values.
+    if type(a) in (str, int, bool, type(None)):
+        return type(a) is type(b) and a == b
+    if type(a) in (list, dict) and type(a) is type(b) and len(a) != len(b):
+        return False
+    return canon(a) == canon(b)
+
+
+def select_probes(probes):
+    """Spread a bounded budget over fault types and positions, including the last record."""
+    if len(probes) <= 16:
+        return probes
+    groups = defaultdict(list)
+    for probe in probes:
+        groups[probe[0]].append(probe)
+    chosen = []
+    for i, group in enumerate(sorted(groups.values(), key=len)):
+        count = min(len(group), (16 - len(chosen)) // (len(groups) - i))
+        for j in range(count):
+            chosen.append(group[j * (len(group) - 1) // max(1, count - 1)])
+    return chosen
+
+
 class Report:
-    def __init__(self, mutate=True):
+    def __init__(self, mutate=True, *, changed=(), prepared=None):
         self.records = []
         self.probes = []
         self.mutate = mutate
+        self.suffix = ".json"
+        # Only the original evaluation may prepare an immutable plan for its own probes.
+        self.changed = changed
+        self.prepared = prepared
+
+    def touches(self, *prefix):
+        """A branch must be rechecked if the edit is inside it or replaced an ancestor."""
+        n = min(len(prefix), len(self.changed))
+        return self.changed[:n] == prefix[:n]
 
     def test(self, title, ok, expected, actual, level=2, method="规则对照", pending=False):
         status = "review" if pending else ("pass" if ok else "fail")
+        if not self.mutate:
+            # Rechecks use the same predicates. Only diagnostics are needed for the mutant.
+            if status != "pass":
+                self.records.append(dict(check=title, status=status))
+            return
         self.records.append(
             dict(
                 check=title,
@@ -98,7 +140,7 @@ class Report:
         )
 
     def eq(self, title, expected, actual, **options):
-        self.test(title, canon(actual) == canon(expected), expected, actual, **options)
+        self.test(title, same(actual, expected), expected, actual, **options)
 
     def cross(self, title, expected, actual, method):
         self.eq(title, expected, actual, level=4, method=method)
@@ -108,7 +150,7 @@ class Report:
 
     def fault(self, label, path, value):
         # Exactly one semantic edit. Never write a mutant to the caller's file.
-        if self.mutate and len(self.probes) < 16:
+        if self.mutate:
             self.probes.append((label, path, value))
 
     def identities(self, title, target, actual):
@@ -133,18 +175,21 @@ class Report:
         trials = []
         if self.status == "fail":
             return dict(state="blocked", reason="先修复原始失败项", cases=[])
-        for label, path, replacement in self.probes:
-            alternate = deepcopy(data)
+        for label, path, replacement in select_probes(self.probes):
+            # Evaluators are read-only. Copy just the containers on the edited path,
+            # preserving aliases elsewhere (e.g. same input used as a second readback).
+            alternate = data.copy()
             node = alternate
             for key in path[:-1]:
+                node[key] = node[key].copy()
                 node = node[key]
             old = node[path[-1]]
-            if canon(old) == canon(replacement):
+            if same(old, replacement):
                 continue
             node[path[-1]] = replacement
             row = dict(fault=label, path=path, before=short(old), after=short(replacement))
             try:
-                again = Report(False)
+                again = Report(False, changed=tuple(path), prepared=self.prepared)
                 evaluate(again, alternate)
                 failures = [r["check"] for r in again.records if r["status"] == "fail"]
                 row.update(outcome="caught" if failures else "survived", detected_by=failures[:5])

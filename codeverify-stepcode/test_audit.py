@@ -137,6 +137,14 @@ class DomainTests(unittest.TestCase):
         old["initial"] = 4
         self.assertEqual(check("game", packet, cfg)["status"], "fail")
 
+    def test_missing_witness_preserves_observed_failure(self):
+        cfg = rules("game")
+        cfg["audit"]["verify_paths"] = {"/save": "/loaded"}
+        packet = {"observed": read("game")}
+        self.assertEqual(check("game", packet, cfg)["status"], "review")
+        packet["observed"]["save"] = 1
+        self.assertEqual(check("game", packet, cfg)["status"], "fail")
+
     def test_requirements_binding(self):
         q = dict(
             source=dict(Q="数组长度必须为2"), checks=dict(Q=dict(path="/requested", op="length", value=2))
@@ -247,6 +255,40 @@ class DomainTests(unittest.TestCase):
                 z.writestr("package.json", '{"version":"1.2.0"}')
                 z.writestr(file, b"pass\n")
             self.assertEqual(check("release", stream.getvalue(), suffix=".zip")["status"], state)
+
+    def test_workbook_identifiers_have_real_values(self):
+        import xml.etree.ElementTree as ET
+
+        with tempfile.TemporaryDirectory() as folder:
+            template = Path(folder) / "example.xlsx"
+            cv.fixture(template, "xlsx")
+            with zipfile.ZipFile(template) as source:
+                sheet = ET.fromstring(source.read("xl/workbook.xml")).find(".//{*}sheet").get("name")
+                for key, kind, payload, header, status in (
+                    ("1", "n", "<v>1</v>", "ID", "pass"),
+                    ("1", "b", "<v>1</v>", "ID", "fail"),
+                    ("#N/A", "e", "<v>#N/A</v>", "ID", "fail"),
+                    ("1", "n", "<v>1</v>", "  ", "fail"),
+                    ("AB", "inlineStr", "<is><r><t>A</t></r><r><t>B</t></r><rPh><t>Y</t></rPh></is>",
+                     "ID", "pass"),
+                ):
+                    body = f"""<sheetData>
+                    <row><c r="A1" t="inlineStr"><is><t>{header}</t></is></c><c r="B1"><v>2</v></c></row>
+                    <row><c r="A2" t="{kind}">{payload}</c><c r="B2"><v>900</v></c></row>
+                    <row><c r="A3" t="inlineStr"><is><t>B</t></is></c><c r="B3"><v>40</v></c></row>
+                    <row><c r="B4"><f>SUM(B2:B3)</f><v>940</v></c></row>
+                    </sheetData>""".encode()
+                    out = io.BytesIO()
+                    with zipfile.ZipFile(out, "w") as z:
+                        for member in source.namelist():
+                            data = source.read(member)
+                            if member == "xl/worksheets/sheet1.xml":
+                                data = data.replace(b"<sheetData/>", body)
+                            z.writestr(member, data)
+                    rule = rules("ledger")
+                    rule["audit"]["expect"].update(sheet=sheet, amounts={key: 900, "B": 40})
+                    result = check("ledger", out.getvalue(), rule, ".xlsx")
+                    self.assertEqual(result["status"], status, result)
 
     def test_actual_spreadsheet(self):
         with tempfile.TemporaryDirectory() as tmp:

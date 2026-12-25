@@ -96,13 +96,21 @@ def derive(sentence):
     return None
 
 
-def locate(value, path):
+class UnboundPlan(Exception):
+    """An explicit plan path is ambiguous when sibling results are also present."""
+
+
+def locate(value, path, *, check_plan=False):
     """A missing leaf is distinct from null. A bad parent never proves absence."""
     if not path:
         return value
     for token in path[1:].split("/"):
         key = token.replace("~1", "/").replace("~0", "~")
         if type(value) is dict:
+            if (check_plan and key in value
+                    and key.lower() in ("requested", "planned", "expected", "plan", "计划", "应交")
+                    and any(k.lower() in ("delivered", "actual", "output", "实交") for k in value)):
+                raise UnboundPlan
             value = value.get(key, MISSING)
         elif type(value) is list and re.fullmatch(r"0|[1-9][0-9]*", key):
             i = int(key)
@@ -121,12 +129,8 @@ def typed(value):
     return type(value), value
 
 
-def compare(root, spec):
+def compare(actual, spec):
     op, target = spec["op"], spec.get("value")
-    try:
-        actual = locate(root, spec.get("path", ""))
-    except LookupError:
-        return False, "父路径缺失、类型错误或数组下标无效"
     if actual is MISSING:
         return op == "absent", "路径不存在"
     kind = KINDS[type(actual)]
@@ -209,25 +213,29 @@ def check(sample, rules):
             status, actual = "fail", "条件与原句中的操作或目标值不符"
         else:
             linked = bool(derived)
-            ok, actual = compare(root, spec)
-            status = "pass" if ok else "fail"
+            try:
+                value = locate(root, spec.get("path", ""), check_plan=not binding)
+            except UnboundPlan:
+                status, actual = "review", "同时存在计划与实绩，当前条件指向计划，未获批准的路径无法判定实交。请补充原始路径后复验"
+            except LookupError:
+                status, actual = "fail", "父路径缺失、类型错误或数组下标无效"
+            else:
+                ok, actual = compare(value, spec)
+                if ok and linked and spec["op"] == "length":
+                    sentence = source[key].lstrip()
+                    if sentence.startswith("数组长度") and type(value) is not list:
+                        ok, actual = False, "原句要求数组长度，实交字段不是数组"
+                    elif sentence.startswith("字数") and type(value) is not str:
+                        ok, actual = False, "原句要求字数，实交字段不是字符串"
+                status = "pass" if ok else "fail"
         if status == "pass":
-            value = locate(root, spec.get("path", ""))
             if binding and "items" in binding and not same_items(value, binding["items"]):
                 status, actual = "fail", "实交编号或重复次数与独立清单不符"
             elif len(probes) < 64:
-                trials = challenge(value, spec, binding)
+                trials = challenge(value, spec, binding)[:64 - len(probes)]
                 probes.extend(dict(id=key, **t) for t in trials)
                 if any(t["outcome"] == "survived" for t in trials):
                     actual += "，单项条件过宽，已另用批准明细逐件比对"
-            if (
-                not binding
-                and spec.get("path", "").split("/")[-1].lower()
-                in ("requested", "planned", "expected", "plan", "计划", "应交")
-                and isinstance(root, dict)
-                and (set(root) & {"delivered", "actual", "output", "实交"})
-            ):
-                status, actual = "review", "同时存在计划与实绩，须用原始批准路径明确要检查哪个字段"
         records[key] = dict(status=status, source_checked=linked, path_checked=path_ok, actual=actual)
         if status != "pass":
             issues.append(
@@ -275,8 +283,17 @@ def challenge(value, spec, binding):
     if isinstance(value, list) and value:
         trials.append(("漏项", value[:-1]))
         trials.append(("重项", value + [value[0]]))
-        if len(value) > 1 and not match(value[0], value[1]):
-            trials.append(("等量重复替换", [value[0], value[0], *value[2:]]))
+        for i in range(1, len(value)):
+            if not match(value[0], value[i]):
+                edited = value.copy()
+                edited[i] = value[0]
+                trials.append(("等量重复替换", edited))
+                break
+        else:
+            if binding and "items" in binding:
+                edited = value.copy()
+                edited[0] = None if value[0] is not None else ""
+                trials.append(("等量替换明细", edited))
     elif type(value) is int:
         boundary = spec.get("value")
         pivot = boundary if type(boundary) is int else value
@@ -289,7 +306,7 @@ def challenge(value, spec, binding):
     for label, edit in trials:
         if match(edit, value):
             continue
-        ok, _ = compare(edit, {**spec, "path": ""})
+        ok, _ = compare(edit, spec)
         # A passing edit might still meet a deliberately narrow requirement.
         violates = binding and "items" in binding and not same_items(edit, binding["items"])
         rows.append(

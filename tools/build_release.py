@@ -22,8 +22,13 @@ AUDIT_FILES = tuple("examples/audit/"+name+".json" for name in
 DOCS = GUIDES + AUDIT_FILES + (
     "integrations/macos/minimax-mcp.json", "integrations/macos/deepseek-desktop.yml",
     "integrations/macos/jiayu-codeverify/SKILL.md", "tools/test_macos_mcp.py",
+    "benchmarks/quality/README.md", "benchmarks/quality/cases.zip", "benchmarks/quality/replay.py",
+    "benchmarks/quality/results.json", "benchmarks/quality/decisions.csv", "benchmarks/quality/speed.json",
+    "benchmarks/quality/holdout.py", "benchmarks/quality/extra_domains.py", "benchmarks/quality/paired_speed.py",
     "benchmarks/desktop/README.md", "benchmarks/desktop/results.json", "benchmarks/clients/studio-preview.json",
     "docs/reports.md","docs/audit.md","tools/prove.py","tools/observe.mjs","tools/capture.py","tools/scenarios.py",
+    "docs/reconcile.md", "examples/reconcile/approved.json", "examples/reconcile/posted.json",
+    "examples/reconcile/wrong.json", "examples/reconcile/rules.json",
     "docs/writing.md", "docs/database.md", "docs/requirements.md",
     "tools/build_mobile.py", "tools/test_clients.py", "mobile/amoo.py", "mobile/SKILL.md",
     "mobile/references/rules.md", "mobile/scripts/verify.py", "mobile/__main__.py",
@@ -40,6 +45,7 @@ DOCS = GUIDES + AUDIT_FILES + (
     "diagrams/distribution.svg", "diagrams/distribution.png",
 )
 DEVELOPMENT = (
+    "test_cad_quality.py", "test_domain_quality.py", "test_records_quality.py", "test_reconcile.py",
     "test_report.py","test_audit.py","windows_scope.py", "windows_setup.py", "plugin.json", "mcp.json", "test_enhance.py", "test_review.py",
     ".gitignore", "PRINCIPLES.md", "README.md", "experiment.py", "pack.py",
     "prepare.py", "requirements.txt", "test_billing.py", "test_lab.py",

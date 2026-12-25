@@ -104,7 +104,7 @@ def setup(project, revoke, cad):
         if cad:
             subprocess.run([str(PY), "-IB", "-m", "pip", "install", "--only-binary=:all:",
                             "-r", str(SOURCE / "requirements-cad.txt")], check=True)
-            subprocess.run([str(PY), "-IB", "-c",
+            subprocess.run([str(PY), "-I", "-c",
                             "import ezdxf; from OCP.STEPControl import STEPControl_Reader"], check=True)
         adapters()
         if cad and project is None and (LAB / scope.GRANT).exists():

@@ -1,0 +1,5 @@
+[
+  {"ticket":"T925","seq":1,"net":-600,"returned":true},
+  {"ticket":"T903","seq":2,"net":2200,"returned":false},
+  {"ticket":"T903","seq":1,"net":7800,"returned":false}
+]

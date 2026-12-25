@@ -1,0 +1,32 @@
+{
+  "reconcile": {
+    "keys": {
+      "order": "ticket",
+      "line": "seq"
+    },
+    "fields": {
+      "amount": "net",
+      "refund": "returned"
+    },
+    "expect": [
+      {
+        "order": "T903",
+        "line": 1,
+        "amount": 7800,
+        "refund": false
+      },
+      {
+        "order": "T903",
+        "line": 2,
+        "amount": 2200,
+        "refund": false
+      },
+      {
+        "order": "T925",
+        "line": 1,
+        "amount": -600,
+        "refund": true
+      }
+    ]
+  }
+}

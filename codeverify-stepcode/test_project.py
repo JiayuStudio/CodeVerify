@@ -174,7 +174,7 @@ class ScopeTests(unittest.TestCase):
                     caps = (await client.call_tool("verify_capabilities", {})).structuredContent
                     self.assertEqual(caps["approved_scope"], "project")
                     self.assertEqual(caps["max_files"], 1)
-                    self.assertEqual(caps["version"], "0.13.1")
+                    self.assertEqual(caps["version"], "0.14.0")
                     self.assertIn("time_billing", caps["condition_fields"])
                     self.assertIn("sokoban", caps["condition_fields"])
                     from test_audit import ITEMS, DEMOS
@@ -205,7 +205,7 @@ class ScopeTests(unittest.TestCase):
                         self.assertTrue(compact["items"][0]["reused"])
                         self.assertEqual(f.read_bytes(),original)
                     from test_business import samples
-                    self.assertEqual(set(caps["business"]), {"copy","contract","database","requirements"})
+                    self.assertEqual(set(caps["business"]), {"copy","contract","database","requirements","reconcile"})
                     for filename, text, rules, expected in samples():
                         f = self.project / filename
                         f.write_text(text, encoding="utf-8")

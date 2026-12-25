@@ -13,6 +13,7 @@ NAMES = dict(
     flow="功能流程",
     database="数据库写入",
     ledger="凭证对账",
+    reconcile="明细对账",
     api="接口",
     automation="自动化",
     backup="备份恢复",
@@ -118,6 +119,8 @@ def domain(rules):
 ALIASES = {
     "存档": "读档结果",
     "恢复": "恢复结果",
+    "retry 表名": "重试回读表名",
+    "rollback 表名": "回滚回读表名",
     "任务落地": "目标值逐项核对",
     "指定像素": "截图取样",
     "重启或刷新后状态": "状态持久化",
@@ -281,6 +284,9 @@ def attach(result, *, root=None, paths=None, history=None, previous=None):
     observations = {}
     labels = {}
     count = Counter()
+    # Retain bounded examples even if the only failed check is the last one.
+    samples = {"failed": [], "pending": []}
+    seen = 0
     occurrences = Counter()
     mutations = Counter()
     multi = len(units) > 1 or project
@@ -298,7 +304,15 @@ def attach(result, *, root=None, paths=None, history=None, previous=None):
         ident = (tag, path_key(base, path))
         for label, state, value, goal in rows(item, unit):
             count[state] += 1
-            if len(observations) > MAX_ROWS:
+            seen += 1
+            if state != "pass":
+                kind = "failed" if state == "fail" else "pending"
+                if len(samples[kind]) < 3:
+                    name = prefix + clean(label)
+                    if kind == "failed" and hint and not name.endswith(hint):
+                        name += " · " + hint
+                    samples[kind].append(dict(kind=kind, label=name, before="", after=value, expected=goal))
+            if seen > MAX_ROWS:
                 continue
             part = (ident, label)
             occurrences[part] += 1
@@ -322,12 +336,22 @@ def attach(result, *, root=None, paths=None, history=None, previous=None):
         if result["groups"]:
             g = result["group_counts"]
             warnings.append(f"分组通过 {g['passed']}/{len(result['groups'])}")
+            for group_id, group in result["groups"].items():
+                parts = []
+                for field, caption in (("missing", "缺少"), ("extra", "多出")):
+                    refs = group[field]
+                    if refs:
+                        listed = "、".join(clean(v, 20) for v in refs[:3])
+                        parts.append(caption + " " + listed + (" 等" if len(refs) > 3 else ""))
+                if parts:
+                    warnings.append("分组 " + clean(group_id, 22) + " " + "，".join(parts))
+                    break
     elif result.get("independent") and result["independent"] != result.get("supplemental"):
         conflict = True
         warnings.append("原判" + LABEL[result["independent"]] + "，专项" + LABEL[result["supplemental"]])
     if mutations["survived"] or mutations["unverified"]:
         warnings.append(f"反例漏过 {mutations['survived']}，未验证 {mutations['unverified']}")
-    retain = len(observations) <= MAX_ROWS and len(
+    retain = size <= MAX_ROWS and len(
         {(k, path_key(base, p)) for k, _, _, p in units}
     ) == len(units)
     if not retain:
@@ -345,6 +369,11 @@ def attach(result, *, root=None, paths=None, history=None, previous=None):
         history.save(subject, snapshot)
     totals = Counter()
     events = []
+    if size > MAX_ROWS:
+        observations.clear()
+        for kind, sample in samples.items():
+            totals[kind] = counts[kind]
+            events.extend(sample)
     for key, (state, val, content, hint) in observations.items():
         label, goal, part = labels[key]
         prior = before.get(key)
@@ -359,7 +388,8 @@ def attach(result, *, root=None, paths=None, history=None, previous=None):
             )
         elif state != "pass":
             kind = "pending"
-        elif last == "fail" and content and prior[2] and content != prior[2] and not conflict:
+        elif (last == "fail" and content and prior[2] and content != prior[2]
+              and not (result["files"][part[0][0]]["conflict"] if project else conflict)):
             kind = "fixed"
         elif last and last != "pass":
             kind = "confirmed"
@@ -430,15 +460,16 @@ def card(r):
     lines = [f"CV 第{r['round']}轮 · {r['title']} · {caption}", f"{bar}  {prior}{ok}/{total} 项通过"]
     c = r["changes"]
     metrics = []
-    if len(r["events"]) > 3 and c["fixed"]:
+    event_count = sum(c.values())
+    if event_count > 3 and c["fixed"]:
         metrics.append(f"已修复 {c['fixed']}")
-    if len(r["events"]) > 3 and c["confirmed"]:
+    if event_count > 3 and c["confirmed"]:
         metrics.append(f"已核实 {c['confirmed']}")
-    if len(r["events"]) > 3 and c["new"]:
+    if event_count > 3 and c["new"]:
         metrics.append(f"新增 {c['new']}")
-    if len(r["events"]) > 3 and n["failed"]:
+    if event_count > 3 and n["failed"]:
         metrics.append(f"未通过 {n['failed']}")
-    if len(r["events"]) > 3 and n["pending"]:
+    if event_count > 3 and n["pending"]:
         metrics.append(f"待核 {n['pending']}")
     if r["comparison"] not in ("first", "compared"):
         metrics.append(NOTES[r["comparison"]])
@@ -457,8 +488,8 @@ def card(r):
         events = picks + [e for e in events if e not in picks]
     for event in events[:3]:
         lines.append(MARKS[event["kind"]] + "  " + change_text(event))
-    if len(r["events"]) > 3:
-        lines.append(f"另有 {len(r['events']) - 3} 项，详见逐项记录")
+    if event_count > 3:
+        lines.append(f"另有 {event_count - 3} 项，详见逐项记录")
     if r["warnings"]:
         lines.append(" / ".join(r["warnings"]))
     return "\n".join(lines)
