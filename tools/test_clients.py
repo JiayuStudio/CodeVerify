@@ -168,6 +168,21 @@ def main():
 
         def probe_domains(entry,mobile):
             probe_reconcile(entry, mobile)
+            check = dict(op="unordered", path="/clips", value=["M2", "M1"])
+            rules = dict(requirements=dict(source={"S":"两份成片各一份"}, checks={"S":check},
+                         bindings={"S":dict(path="/clips", items=["M1", "M2"])}))
+            delivery = work / "clips.json"
+            target = ["--file", delivery.name] if mobile else ["check", delivery.name, "--json"]
+            for clips, code in [(["M1", "M1"], 1), (["M2", "M1"], 0)]:
+                payload = json.dumps(dict(clips=clips)).encode()
+                delivery.write_bytes(payload)
+                r = execute(entry, work, code, *target, "--rules", json.dumps(rules), "--brief")
+                assert delivery.read_bytes() == payload
+                if code:
+                    delta = r["items"][0]["issues"][0]["list_difference"]
+                    assert delta["missing_positions"] == [2]
+                    assert delta["extra_examples"] == [dict(position=2, same_as=1)]
+            delivery.unlink()
             for key in ("ui","game","release"):
                 sample=execute(entry,work,0,("--example" if mobile else "example"),key)
                 assert sample["scope"]=="synthetic_example"

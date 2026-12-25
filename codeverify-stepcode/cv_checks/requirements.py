@@ -2,7 +2,7 @@
 
 import json
 import re
-from collections import Counter
+from collections import Counter, defaultdict, deque
 from decimal import Decimal, InvalidOperation
 
 from .contracts import match, scalar_tree
@@ -239,6 +239,51 @@ def typed(value):
     return type(value), value
 
 
+def list_difference(actual, approved):
+    """Reconstruct one-to-one matches for a failing multiset, without echoing records."""
+    if type(actual) is not list or len(actual) > 65536:
+        return None
+    available = defaultdict(deque)
+    for i, value in enumerate(approved, 1):
+        available[typed(value)].append(i)
+    matched = {}
+    surplus = []
+    extra = 0
+    for i, value in enumerate(actual, 1):
+        key = typed(value)
+        positions = available.get(key)
+        if positions:
+            positions.popleft()
+            matched.setdefault(key, i)
+        else:
+            extra += 1
+            if len(surplus) < 4:
+                sample = {"position": i}
+                if key in matched:
+                    sample["same_as"] = matched[key]
+                surplus.append(sample)
+    missing = sorted(i for remaining in available.values() for i in remaining)
+    if not missing and not extra:
+        return None
+    return dict(missing=len(missing), extra=extra, missing_positions=missing[:4],
+                extra_examples=surplus, position_base=1)
+
+
+def difference_text(change):
+    parts = []
+    if change["missing"]:
+        parts.append(f"缺{change['missing']}项，批准清单第{change['missing_positions'][0]}项未匹配")
+    if change["extra"]:
+        example = change["extra_examples"][0]
+        pos = example["position"]
+        if "same_as" in example:
+            note = f"实交第{pos}项与第{example['same_as']}项相同，超过批准次数"
+        else:
+            note = f"实交第{pos}项没有对应批准项"
+        parts.append(f"多{change['extra']}项，{note}")
+    return "。".join(parts)
+
+
 def compare(actual, spec):
     op, target = spec["op"], spec.get("value")
     if actual is MISSING:
@@ -308,6 +353,7 @@ def check(sample, rules):
     peers = None if "bindings" in rules else _plan_lookup(checks)
     for key in dict.fromkeys([*source, *checks]):
         spec = checks.get(key)
+        difference = None
         derived = derive(source[key]) if key in source else None
         linked = False
         binding = rules.get("bindings", {}).get(key)
@@ -322,6 +368,9 @@ def check(sample, rules):
             status, actual = "review", "条件指向的字段与批准的交付字段不同，不能据此修改成品"
         elif derived and not match(derived, {k: v for k, v in spec.items() if k != "path"}):
             status, actual = "fail", "条件与原句中的操作或目标值不符"
+        elif (binding and "items" in binding and spec["op"] == "unordered"
+              and not same_items(spec["value"], binding["items"])):
+            status, actual = "fail", "无序条件与批准清单冲突，请先核对规则，不能据此修改成品"
         else:
             linked = bool(derived)
             try:
@@ -332,6 +381,10 @@ def check(sample, rules):
                 status, actual = "fail", "父路径缺失、类型错误或数组下标无效"
             else:
                 ok, actual = compare(value, spec)
+                if not ok and binding and "items" in binding:
+                    difference = list_difference(value, binding["items"])
+                elif not ok and spec["op"] == "unordered":
+                    difference = list_difference(value, spec["value"])
                 if ok and linked and spec["op"] == "length":
                     sentence = source[key].lstrip()
                     if sentence.startswith("数组长度") and type(value) is not list:
@@ -342,20 +395,28 @@ def check(sample, rules):
         if status == "pass":
             if binding and "items" in binding and not same_items(value, binding["items"]):
                 status, actual = "fail", "实交编号或重复次数与独立清单不符"
+                difference = list_difference(value, binding["items"])
             elif len(probes) < 64:
                 trials = challenge(value, spec, binding)[:64 - len(probes)]
                 probes.extend(dict(id=key, **t) for t in trials)
                 if any(t["outcome"] == "survived" for t in trials):
                     actual += "，单项条件过宽，已另用批准明细逐件比对"
+        if difference:
+            actual += "。" + difference_text(difference)
         records[key] = dict(status=status, source_checked=linked, path_checked=path_ok, actual=actual)
+        if difference:
+            records[key]["list_difference"] = difference
         if status != "pass":
             issues.append(
                 dict(
                     expected=f"满足原始需求 {key}",
                     actual=actual,
-                    next="先对照原文、条件与目标路径，再复核成品",
+                    next=("从1开始按标注位置对照两份清单，核实缺项和多出的项" if difference
+                          else "先对照原文、条件与目标路径，再复核成品"),
                 )
             )
+            if difference:
+                issues[-1]["list_difference"] = difference
     failed = [k for k, row in records.items() if row["status"] == "fail"]
     review = [k for k, row in records.items() if row["status"] == "review"]
     status = "fail" if failed else "review" if review else "pass"

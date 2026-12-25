@@ -13,6 +13,20 @@ from cv_checks import report, timeline
 
 
 class Reports(unittest.TestCase):
+    def test_list_delta_retains_identity_and_private_values(self):
+        rules = dict(requirements=dict(source={"M":"编号和重数"},
+                                      checks={"M":dict(op="unordered", value=["A","B"])}))
+        def run(items):
+            self.file.write_text(json.dumps(items))
+            return cv.run([self.file.name], rules, history=self.history)
+        first = run(["A","private data"])
+        self.assertIn("清单缺1项，多1项", first["report"]["card"])
+        self.assertNotIn("private data", json.dumps(first))
+        self.assertEqual(cv.assurance.brief(first)["items"][0]["issues"][0]["list_difference"]["missing_positions"], [2])
+        fixed = run(["B","A"])
+        self.assertEqual(fixed["report"]["changes"]["fixed"], 1)
+        self.assertEqual(run(["B","A"])["report"]["changes"]["fixed"], 0)
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory(dir=Path.home() if os.name == "nt" else None)
         self.addCleanup(tmp.cleanup)

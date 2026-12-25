@@ -17,6 +17,70 @@ def one(raw, *, statement="批准项", suffix=".json", **spec):
 
 
 class RequirementsTests(unittest.TestCase):
+    def test_unordered_replacement_reports_both_positions(self):
+        approved = [f"private-{n}" for n in range(1, 14)]
+        submitted = approved[:10] + approved[11:] + [approved[7]]
+        result = one(json.dumps(submitted), op="unordered", value=approved)
+        info = result["details"]["records"]["F"]
+        self.assertEqual(info["status"], "fail")
+        self.assertEqual(info["list_difference"], {
+            "missing": 1, "extra": 1, "position_base": 1,
+            "missing_positions": [11], "extra_examples": [{"position": 13, "same_as": 8}]})
+        self.assertEqual(result["issues"][0]["list_difference"], info["list_difference"])
+        self.assertIn("第13项与第8项", info["actual"])
+        self.assertNotIn("private-", json.dumps(result))
+
+    def test_multiplicity_and_type_positions(self):
+        a = [{"a": [True], "b": "X"}, {"b": "X", "a": [True]}, "0", 0, False]
+        actual = [0, {"b": "X", "a": [True]}, "0", {"a": [True], "b": "X"}, False]
+        self.assertIsNone(req.list_difference(actual, a))
+        actual[-1] = {"a": [True], "b": "X"}
+        delta = req.list_difference(actual, a)
+        self.assertEqual(delta["extra_examples"], [{"position": 5, "same_as": 2}])
+        self.assertEqual(delta["missing_positions"], [5])
+        report = one('[1.0,1,"1"]', op="unordered", value=[True,1,"1"])
+        self.assertEqual(report["issues"][0]["list_difference"]["extra_examples"], [{"position":1}])
+
+    def test_binding_items_produce_evidence_only_after_approval(self):
+        rules = dict(source={"D":"数组长度为2"},
+                     checks={"D":dict(op="length", path="/x", value=2)},
+                     bindings={"D":dict(path="/x", items=["A","B"])})
+        source = SimpleNamespace(suffix=".json", data=b'{"x":["A","A"]}')
+        detail = req.check(source, rules)["issues"][0]
+        self.assertEqual(detail["list_difference"]["missing_positions"], [2])
+        for payload, missing, extra in [(b'{"x":["B"]}', [1], 0), (b'{"x":["A","B","B"]}', [], 1)]:
+            row = req.check(SimpleNamespace(suffix=".json", data=payload), rules)["issues"][0]
+            self.assertIn("长度", row["actual"])
+            self.assertEqual(row["list_difference"]["missing_positions"], missing)
+            self.assertEqual(row["list_difference"]["extra"], extra)
+        rules["bindings"]["D"]["path"] = "/y"
+        result = req.check(source, rules)
+        self.assertEqual(result["status"], "review")
+        self.assertNotIn("list_difference", result["issues"][0])
+
+    def test_positions_follow_approved_order_even_when_check_is_reordered(self):
+        spec = dict(op="unordered", path="/x", value=["A", "B"])
+        rules = dict(source={"Q": "按批准单交付"}, checks={"Q": spec},
+                     bindings={"Q": dict(path="/x", items=["B", "A"])})
+        sample = SimpleNamespace(suffix=".json", data=b'{"x":["A","A"]}')
+        row = req.check(sample, rules)["issues"][0]
+        self.assertEqual(row["list_difference"]["missing_positions"], [1])
+        spec["value"] = ["A", "X"]
+        for raw in (b'{"x":["A","B"]}', b'{"x":["A","X"]}', b'{"x":["A","A"]}'):
+            sample.data = raw
+            result = req.check(sample, rules)
+            self.assertEqual(result["status"], "fail")
+            self.assertIn("清单冲突", result["issues"][0]["actual"])
+            self.assertNotIn("list_difference", result["issues"][0])
+
+    def test_unordered_diagnostics_bound_positions_not_counts(self):
+        delta = req.list_difference(list(range(200, 230)), list(range(35)))
+        self.assertEqual((delta["missing"], delta["extra"]), (35,30))
+        self.assertEqual(len(delta["extra_examples"]), 4)
+        self.assertEqual(delta["missing_positions"], [1,2,3,4])
+        self.assertIsNone(req.list_difference(None, []))
+        self.assertIsNone(req.list_difference([1]*65537, []))
+
     def test_unbound_nested_plan_uses_case_insensitive_roles(self):
         for column in ("actual", "ACTUAL", "Actual"):
             raw = json.dumps({"ORDER": {"PLANNED": 6, column: 3}})

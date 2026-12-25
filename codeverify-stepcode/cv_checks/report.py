@@ -303,12 +303,17 @@ def attach(result, *, root=None, paths=None, history=None, previous=None):
         prefix = (clean(tag or item["name"], 18) + " / ") if multi else ""
         ident = (tag, path_key(base, path))
         for label, state, value, goal in rows(item, unit):
+            display = prefix + clean(label)
+            if unit == "逐项需求" and label.startswith("需求 "):
+                change = details.get("records", {}).get(label[3:], {}).get("list_difference")
+                if change:
+                    display += f" · 清单缺{change['missing']}项，多{change['extra']}项"
             count[state] += 1
             seen += 1
             if state != "pass":
                 kind = "failed" if state == "fail" else "pending"
                 if len(samples[kind]) < 3:
-                    name = prefix + clean(label)
+                    name = display
                     if kind == "failed" and hint and not name.endswith(hint):
                         name += " · " + hint
                     samples[kind].append(dict(kind=kind, label=name, before="", after=value, expected=goal))
@@ -318,7 +323,7 @@ def attach(result, *, root=None, paths=None, history=None, previous=None):
             occurrences[part] += 1
             key = digest([part, occurrences[part]])[:32]
             observations[key] = [state, value, content, hint]
-            labels[key] = (prefix + clean(label), goal, part)
+            labels[key] = (display, goal, part)
     size = sum(count.values())
     counts = dict(
         passed=count["pass"],
