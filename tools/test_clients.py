@@ -183,6 +183,13 @@ def main():
                     assert delta["missing_positions"] == [2]
                     assert delta["extra_examples"] == [dict(position=2, same_as=1)]
             delivery.unlink()
+            rules["requirements"]["bindings"]["S"]["path"] = "/approved"
+            delivery.write_bytes(b"{}")
+            r = execute(entry, work, 4, *target, "--rules", json.dumps(rules), "--brief")
+            issue = r["items"][0]["issues"][0]
+            assert issue["status"] == "review" and issue["reason"] == "path_conflict"
+            assert issue["condition"] == "S" and issue["evaluated"] is False
+            delivery.unlink()
             for key in ("ui","game","release"):
                 sample=execute(entry,work,0,("--example" if mobile else "example"),key)
                 assert sample["scope"]=="synthetic_example"

@@ -23,7 +23,7 @@ exec /bin/sh "$HOME/.stepcode/plugins/codeverify-lab/start.sh"
 
 ## 试验明细对账
 
-重新连接后调用verify_capabilities核实版本为0.14.2。将两份合成回读放进现有授权目录，用verify_check分别传入文件名和同一份规则。 参见[原始清单、映射规则和正反例](../reconcile.md)。posted.json应通过并拦截5个反例。wrong.json应未通过，实交第2、3行的net列有误。完整回执可查看locations，复测时展示report.card。不得用交付的回读反推审批数据。
+重新连接后调用verify_capabilities核实版本为0.14.3。将两份合成回读放进现有授权目录，用verify_check分别传入文件名和同一份规则。 参见[原始清单、映射规则和正反例](../reconcile.md)。posted.json应通过并拦截5个反例。wrong.json应未通过，实交第2、3行的net列有误。完整回执可查看locations，复测时展示report.card。不得用交付的回读反推审批数据。
 
 ## 更新与撤销
 

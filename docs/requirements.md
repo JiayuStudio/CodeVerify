@@ -41,6 +41,10 @@
 
 ## 路径与条件
 
+如果 Q 指向的数量字段与 `bindings.Q.path` 不同，报告会说明 Q 的值和字段是否存在都尚未核验。此时问题条目包含 `condition`、`status=review`、`reason=path_conflict` 和 `evaluated=false`。应先核对批准路径，再重新验收。
+
+每个条件单独判断。若同一文件的 T 确实包含禁用备注，结果仍会显示“失败 T，待核 Q”。去掉备注只能解除 T 的失败，Q 仍需核准路径。摘要每类最多列出4个编号，完整记录保留全部。
+
 适用 UTF-8 编码 JSON、TXT、Markdown，每件上限 2 MiB。每个文件的规则序列化后最多 4096 字符，原文和条件合计最多 64 个不同编号。每条检查显式指定 op。JSON 用 JSON Pointer 定位，路径 /clips/0/id 取第一项的编号，键内的斜线和波浪号分别写成 ~1 和 ~0。空路径或省略 path 表示整个文件。文本只能取整个文件，按解码后的原始字符计算，保留 Markdown 标记、换行和空白，忽略开头的 UTF-8 BOM。
 
 | op | 传入的条件 | 验收口径 |
@@ -103,7 +107,7 @@
 
 提供 `bindings` 时须覆盖全部原始编号。每个编号的 `path` 必须与条件路径一致，省略条件路径时按空路径处理。批准的路径优先，也可通过 `items` 提供独立明细。结果中的 `path_checked` 仅说明两处路径是否一致，无法证明批准材料的来源。
 
-未提供 `bindings` 时，0.14.2会检查同一对象中的对应字段。英文支持完整的计划词 `planned`、`plan`、`expected`、`requested`、`approved` 和实交词 `actual`、`delivered`、`observed`、`output`、`result`、`paid`。可按驼峰、下划线、短横线、点、空格分词。中文支持计划、应交、预计、预期、应收、应付，以及实交、实收、实际、实付、实测。两列只有角色词不同，前后的名称成分要能逐一对应，例如 `requested_qty` 与 `delivered_qty`、`计划数量` 与 `实交数量`。角色判断忽略英文大小写，JSON Pointer仍按原始键名精确查找。
+未提供 `bindings` 时，0.14.3会检查同一对象中的对应字段。英文支持完整的计划词 `planned`、`plan`、`expected`、`requested`、`approved` 和实交词 `actual`、`delivered`、`observed`、`output`、`result`、`paid`。可按驼峰、下划线、短横线、点、空格分词。中文支持计划、应交、预计、预期、应收、应付，以及实交、实收、实际、实付、实测。两列只有角色词不同，前后的名称成分要能逐一对应，例如 `requested_qty` 与 `delivered_qty`、`计划数量` 与 `实交数量`。角色判断忽略英文大小写，JSON Pointer仍按原始键名精确查找。
 
 - 路径为 `/planned/items/0/qty` 时，检查同层的 `actual` 等字段能否继续定位到 `/items/0/qty`。值为 `null` 也算该字段存在。同类型的空对象或空数组可能代表尚未填报，保留待核。
 - 单独的 `plannedQty`、同层的 `actualCost`、其他订单的 `actualQty`，以及只有无关字段的非空实交分支，都不会单凭名称触发待核。自定义字段名和不同层级的对应关系仍需通过批准路径确认。

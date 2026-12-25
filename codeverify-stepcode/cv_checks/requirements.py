@@ -354,6 +354,7 @@ def check(sample, rules):
     for key in dict.fromkeys([*source, *checks]):
         spec = checks.get(key)
         difference = None
+        unresolved_path = False
         derived = derive(source[key]) if key in source else None
         linked = False
         binding = rules.get("bindings", {}).get(key)
@@ -365,7 +366,8 @@ def check(sample, rules):
         elif spec["op"] == "manual":
             status, actual = "review", "原始需求须人工确认"
         elif binding and not path_ok:
-            status, actual = "review", "条件指向的字段与批准的交付字段不同，不能据此修改成品"
+            unresolved_path = True
+            status, actual = "review", "条件路径与批准路径不同，本项未检查值或是否缺失，不能据此判错或改件"
         elif derived and not match(derived, {k: v for k, v in spec.items() if k != "path"}):
             status, actual = "fail", "条件与原句中的操作或目标值不符"
         elif (binding and "items" in binding and spec["op"] == "unordered"
@@ -417,10 +419,21 @@ def check(sample, rules):
             )
             if difference:
                 issues[-1]["list_difference"] = difference
+            if unresolved_path:
+                records[key]["reason"] = "path_conflict"
+                issues[-1].update(condition=key, status="review", reason="path_conflict",
+                                  evaluated=False, next="核准该项路径后重验，其他条件的结论仍有效")
     failed = [k for k, row in records.items() if row["status"] == "fail"]
     review = [k for k, row in records.items() if row["status"] == "review"]
     status = "fail" if failed else "review" if review else "pass"
     summary = f"原始需求 {len(source)} 项，失败 {len(failed)} 项，待确认 {len(review)} 项"
+    if any(r.get("reason") == "path_conflict" for r in records.values()):
+        groups = []
+        for state, label in (("fail", "失败"), ("review", "待核"), ("pass", "符合")):
+            keys = [k for k, r in records.items() if r["status"] == state]
+            if keys:
+                groups.append(label + " " + "、".join(keys[:4]) + ("等" if len(keys) > 4 else ""))
+        summary += "。" + "，".join(groups)
     return dict(
         status=status,
         summary=summary,

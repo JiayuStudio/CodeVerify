@@ -1,6 +1,6 @@
 # CodeVerify 分端接入
 
-[下载七端预览套件 0.14.2](../../downloads/JIAYU-CodeVerify-0.14.2.zip) · [校验值](../../downloads/SHA256.txt)
+[下载七端预览套件 0.14.3](../../downloads/JIAYU-CodeVerify-0.14.3.zip) · [校验值](../../downloads/SHA256.txt)
 
 [七端验证范围](../../benchmarks/quality/clients.md) · [Step 5对照实测](../../benchmarks/quality/README.md) · [试用逐笔对账](../reconcile.md)
 
@@ -37,7 +37,7 @@ Grok Bot、MiniMax Code 和 DeepSeek Harness 均可通过同一份本地脚本�
 
 ## 只下载手机所需文件
 
-[两端共用脚本](../../downloads/CodeVerify-Amoo-0.14.2.py.txt) · [Step Studio 指令](../../downloads/Step-Studio-接入.txt) · [Amoo 指令](../../downloads/Amoo-接入.txt)
+[两端共用脚本](../../downloads/CodeVerify-Amoo-0.14.3.py.txt) · [Step Studio 指令](../../downloads/Step-Studio-接入.txt) · [Amoo 指令](../../downloads/Amoo-接入.txt)
 
 若浏览器直接显示源码，请使用下载文件功能保留原始字节，避免复制粘贴改变换行。文件名、哈希与接入文本须来自同一版。
 
@@ -52,7 +52,7 @@ Grok Bot、MiniMax Code 和 DeepSeek Harness 均可通过同一份本地脚本�
 
 ## 业务验收
 
-各端使用同一份规则对象。先按照原始委托独立审阅，再让助手调用已核实为 0.14.2 的入口，核对实际检查项和待审项。手机只传获准由平台处理的脱敏资料，真实客户资料优先在本地处理。
+各端使用同一份规则对象。先按照原始委托独立审阅，再让助手调用已核实为 0.14.3 的入口，核对实际检查项和待审项。手机只传获准由平台处理的脱敏资料，真实客户资料优先在本地处理。
 
 | 要验的内容 | 传给单件 rules 的对象 | 支持文件 |
 |---|---|---|
@@ -123,13 +123,13 @@ cd "$HOME/Documents/我的测试项目" &&
 | 查单边静音 | `{"pcm_wave":{"rate":48000,"channels":2,"bits":24,"frames":96000,"require_signal":true}}` | 每个声道都须有至少一个非静音样本。同样需要试听以确认响度、噪声和内容。 |
 | 核对半帧进位 | `{"python_signature":{"name":"cue_frame","args":["ms"],"kwonly":["rate"],"half_up_rates":[44100,48000]}}` | 支持的单一算术返回式按给定采样率核对 0 到 600000 的每个整数毫秒。5 毫秒在 44100 Hz 下应返回 221。遇到范围外代码保留未覆盖，不执行源码。 |
 
-## 0.14.2 专项验收
+## 0.14.3 专项验收
 
 新用户可先用[3行明细和两份回读](../reconcile.md)检验当前入口。正确件应报告通过并拦截5个反例，错误件应定位到第2、3行。
 
 [十二领域、证据格式、反例和可选证明工具](../audit.md) · [运行样例](../../examples/audit/plan.json)
 
-0.14.2优先保留逐项证据和所有异常。使用客户端时确认工具确实执行，示例返回与自检成功不代表检查过你的交付物。手机脚本和桌面共用核心，截图与媒体采集、Rattle证明另在桌面执行。
+0.14.3优先保留逐项证据和所有异常。使用客户端时确认工具确实执行，示例返回与自检成功不代表检查过你的交付物。手机脚本和桌面共用核心，截图与媒体采集、Rattle证明另在桌面执行。
 
 ## 每轮结果卡
 

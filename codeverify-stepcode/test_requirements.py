@@ -17,6 +17,35 @@ def one(raw, *, statement="批准项", suffix=".json", **spec):
 
 
 class RequirementsTests(unittest.TestCase):
+    def test_unchecked_field_cannot_prove_failure_or_success(self):
+        rules = dict(source={"Q": "数量必须为2", "T": "禁止内部备注"},
+                     checks={"Q": dict(op="eq", value=2, path="/privateCount"),
+                             "T": dict(op="absent", path="/notes")},
+                     bindings={"Q": dict(path="/confirmed"), "T": dict(path="/notes")})
+        for document in ({}, {"privateCount": 2}, {"privateCount": 3}, {"notes": None}):
+            sample = SimpleNamespace(suffix=".json", data=json.dumps(document).encode())
+            result = req.check(sample, rules)
+            self.assertEqual(result["status"], "fail" if "notes" in document else "review")
+            self.assertIn("待核 Q", result["summary"])
+            self.assertIn("失败 T" if "notes" in document else "符合 T", result["summary"])
+            issue = result["issues"][0]
+            self.assertEqual(issue["condition"], "Q")
+            self.assertFalse(issue["evaluated"])
+            self.assertEqual(issue["reason"], "path_conflict")
+            self.assertEqual(issue["status"], "review")
+            self.assertNotIn("privateCount", json.dumps(result))
+
+    def test_unresolved_summary_keeps_complete_record_count(self):
+        rules = dict(source={f"R{i}": "核对字段" for i in range(12)},
+                     checks={f"R{i}": dict(op="exists", path="/candidate") for i in range(12)},
+                     bindings={f"R{i}": dict(path="/approved") for i in range(12)})
+        sample = SimpleNamespace(suffix=".json", data=b'{"candidate":1}')
+        result = req.check(sample, rules)
+        self.assertIn("待核 R0、R1、R2、R3等", result["summary"])
+        self.assertNotIn("R4", result["summary"])
+        self.assertEqual(len(result["issues"]), 12)
+        self.assertEqual(len(result["details"]["pending"]), 12)
+
     def test_unordered_replacement_reports_both_positions(self):
         approved = [f"private-{n}" for n in range(1, 14)]
         submitted = approved[:10] + approved[11:] + [approved[7]]
