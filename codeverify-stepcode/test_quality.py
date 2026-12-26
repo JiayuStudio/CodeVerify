@@ -108,7 +108,7 @@ class Protocol(unittest.TestCase):
     def test_project_includes_advice(self):
         start = Path.cwd()
         f = samples.example("quality-expression")
-        with TemporaryDirectory() as d:
+        with TemporaryDirectory(dir=Path.home() if os.name == "nt" else None) as d:
             try:
                 os.chdir(d)
                 Path("a.json").write_text(canon(f["input"]))
@@ -120,7 +120,7 @@ class Protocol(unittest.TestCase):
                 r = cv.project(io.BytesIO(canon(plan).encode()))
             finally:
                 os.chdir(start)
-        self.assertEqual(r["status"], "fail")
+        self.assertEqual(r["status"], "fail", r.get("summary"))
         self.assertEqual(r["files"]["calc"]["audit"]["enhancement"]["action"], "suggest")
         self.assertEqual(r["report"]["choices"]["proposed"], 1)
 

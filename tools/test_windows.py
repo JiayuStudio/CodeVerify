@@ -49,6 +49,31 @@ async def test_client(server, project, revoke):
             assert (await client.call_tool("verify_capabilities", {})).structuredContent["approved_scope"] == "inactive"
 
 
+def profile_boundary(home, project):
+    """The same project may be read only from its own profile. Both profiles are disposable."""
+    other = home / "second-profile"
+    other.mkdir()
+    path = project / "profile-case.json"
+    expected = b'{"n":2}'
+    path.write_bytes(expected)
+    plan = {"files": {"A": {"name": path.name, "rules": {"json_exact": {"n": 2}}}},
+            "groups": {"run": ["A"]}}
+    for root, code in [(home, 0), (other, 2), (home, 0)]:
+        result = subprocess.run(
+            [sys.executable, "-IB", "-Xutf8", str(SRC / "portable.py"), "project"],
+            env=dict(os.environ, USERPROFILE=str(root), HOME=str(root)), cwd=project,
+            input=json.dumps(plan).encode(), capture_output=True, timeout=45,
+        )
+        assert result.returncode == code, (result.returncode, result.stderr[-300:], result.stdout[:240])
+        row = json.loads(result.stdout)
+        if code:
+            assert row["status"] == "unsupported" and "files" not in row
+        else:
+            assert row["status"] == "pass" and row["file_bits"] == "1"
+        assert path.read_bytes() == expected
+    print("Project profile scope: pass, refused, pass, input unchanged")
+
+
 def probe():
     home = Path.home()
     assert home.name.startswith("cv-preview-") and os.name == "nt"
@@ -57,6 +82,7 @@ def probe():
     import ezdxf
     sys.path.insert(0, str(ROOT / "tools"))
     from test_clients import probe_project, probe_quality
+    profile_boundary(home, project)
     probe_project(SRC / "portable.py", project)
     probe_quality(SRC / "portable.py", project, False)
     from contextlib import chdir

@@ -135,7 +135,7 @@ class Dispatch(unittest.TestCase):
     def test_project_rechecks_before_emitting(self):
         p, opts, _ = preview()
         start = Path.cwd()
-        with tempfile.TemporaryDirectory() as folder:
+        with tempfile.TemporaryDirectory(dir=Path.home() if os.name == "nt" else None) as folder:
             try:
                 os.chdir(folder)
                 Path("choose.json").write_bytes(canon(p).encode())
@@ -145,6 +145,7 @@ class Dispatch(unittest.TestCase):
                     reviewer="step-5",
                 )
                 r = cv.project(io.BytesIO(canon(plan).encode()))
+                self.assertIn("files", r, r.get("summary"))
                 self.assertFalse(r["files"]["choose"]["audit"]["handoff"]["ready"])
                 self.assertNotIn("content", r["files"]["choose"]["audit"]["handoff"])
                 self.assertNotEqual(r["status"], "pass")
