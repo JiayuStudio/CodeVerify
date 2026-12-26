@@ -1,6 +1,7 @@
 """Create reproducible, synthetic examples. No client login or network needed."""
 
 import hashlib
+from . import field_samples
 
 
 def sha(data):
@@ -107,6 +108,9 @@ def examples():
             files={"package.json": sha(b'{"version":"1.2.0"}'), "main.py": sha(b"pass\n")},
         ),
     )
+
+
+    yield from field_samples.examples()
 
 
 def example(domain):

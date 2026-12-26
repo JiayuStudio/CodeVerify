@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 from collections import Counter, defaultdict
+from itertools import combinations
 
 
 def need(ok, label="条件或证据字段无效，请对照域示例"):
@@ -171,10 +172,11 @@ class Report:
         states = {r["status"] for r in self.records}
         return "fail" if "fail" in states else "review" if "review" in states else "pass"
 
-    def challenge(self, data, evaluate, *, include_values=True):
+    def challenge(self, data, evaluate, *, include_values=True, stress=False):
         trials = []
         if self.status == "fail":
             return dict(state="blocked", reason="先修复原始失败项", cases=[])
+        edits = []
         for label, path, replacement in select_probes(self.probes):
             # Evaluators are read-only. Copy just the containers on the edited path,
             # preserving aliases elsewhere (e.g. same input used as a second readback).
@@ -186,6 +188,7 @@ class Report:
             old = node[path[-1]]
             if same(old, replacement):
                 continue
+            edits.append((label, path, replacement))
             node[path[-1]] = replacement
             row = dict(fault=label, path=path)
             if include_values:
@@ -198,10 +201,51 @@ class Report:
             except (ValueError, TypeError, KeyError, IndexError, ArithmeticError):
                 row.update(outcome="unverified")
             trials.append(row)
+        singles = len(trials)
+        if stress and len(edits) > 1:
+            # Prefer combinations that affect different conditions. Overlapping patches
+            # do not commute and could erase one another. All checks are rerun.
+            for size, limit in ((2, 5), (3, 3)):
+                chosen = 0
+                candidates = sorted(
+                    combinations(edits, size),
+                    key=lambda group: -len({v[0] for v in group}) - len({v[1][0] for v in group}),
+                )
+                for group in candidates:
+                    if any(
+                        a[: min(len(a), len(b))] == b[: min(len(a), len(b))]
+                        for (_, a, _), (_, b, _) in combinations(group, 2)
+                    ):
+                        continue
+                    alternate = data.copy()
+                    steps = []
+                    for label, path, replacement in group:
+                        node = alternate
+                        for key in path[:-1]:
+                            node[key] = node[key].copy()
+                            node = node[key]
+                        step = dict(fault=label, path=path)
+                        if include_values:
+                            step.update(before=short(node[path[-1]]), after=short(replacement))
+                        node[path[-1]] = replacement
+                        steps.append(step)
+                    row = dict(fault="组合反例", steps=steps)
+                    try:
+                        again = Report(False)
+                        evaluate(again, alternate)
+                        errors = [r["check"] for r in again.records if r["status"] == "fail"]
+                        row.update(outcome="caught" if errors else "survived", detected_by=errors[:5])
+                    except (ValueError, TypeError, KeyError, IndexError, ArithmeticError):
+                        row.update(outcome="unverified")
+                    trials.append(row)
+                    chosen += 1
+                    if chosen >= limit:
+                        break
         counts = Counter(t["outcome"] for t in trials)
         return dict(
             state="tested" if trials else "not_applicable",
             generated=len(trials),
+            combined=len(trials) - singles,
             caught=counts["caught"],
             survived=counts["survived"],
             unverified=counts["unverified"],

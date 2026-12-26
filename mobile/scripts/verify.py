@@ -113,7 +113,7 @@ def main():
             deps = {n: importlib.util.find_spec(n) is not None for n in ("PIL", "ezdxf", "OCP")}
             deps["dwg2dxf"] = any(os.access(p, os.X_OK) for p in cv.cad.CONVERTERS)
             result = dict(status="pass", scope="dependency-probe", detected=deps,
-                          reporting=cv.report.SPEC, business=cv.BUSINESS, audit=cv.assurance.SPEC, project_cli=cv.delivery.SPEC, max_bytes=cv.MAX_BYTES, max_rule_chars=cv.MAX_RULE_CHARS)
+                          reporting=cv.report.SPEC, business=cv.BUSINESS, audit=cv.assurance.SPEC, audit_set=cv.audit_set.SPEC, project_cli=cv.delivery.SPEC, max_bytes=cv.MAX_BYTES, max_rule_chars=cv.MAX_RULE_CHARS)
         else:
             result = inspect(Path.cwd(), args.file, conditions(args.rules),
                              independent=args.independent, reviewer=args.reviewer,

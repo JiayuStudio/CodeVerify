@@ -1,0 +1,36 @@
+{
+  "committed": [
+    {
+      "id": "T2",
+      "qty": 4
+    }
+  ],
+  "reopened": [
+    {
+      "id": "T2",
+      "qty": 4
+    }
+  ],
+  "retry": [
+    {
+      "id": "T2",
+      "qty": 4
+    }
+  ],
+  "rollback": [
+    {
+      "id": "T2",
+      "qty": 4
+    }
+  ],
+  "concurrent": [
+    {
+      "id": "r1",
+      "outcome": "commit"
+    },
+    {
+      "id": "r1",
+      "outcome": "duplicate"
+    }
+  ]
+}

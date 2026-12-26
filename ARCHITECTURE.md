@@ -1,5 +1,13 @@
 # 从 Step 5 的一次工具调用到一份验收结果
 
+## 0.15.0 从原始要求到逐案回执
+
+[入口](codeverify-stepcode/portable.py)先按目录授权和文件类型读取。办公原件由[受限读取器](codeverify-stepcode/cv_checks/office_readback.py)解析，浏览器、运行时和全片质检等使用经授权另行采集的记录。MCP不执行被验附件。[专项分派](codeverify-stepcode/cv_checks/domains.py)区分[运行和交付](codeverify-stepcode/cv_checks/field_ops.py)、[业务关联](codeverify-stepcode/cv_checks/field_business.py)及[文档、媒体和游戏](codeverify-stepcode/cv_checks/field_assets.py)。
+
+[证据关联](codeverify-stepcode/cv_checks/trace.py)把原始需求映射到检查项，核对约定的证据摘要和第二份读数，按相同领域和条件追踪上版缺项及变化。E1、E2、E3描述来源与绑定强度，不能证明出具人的身份。组合反例对内存副本引入最多三个改动，未覆盖的分支保留待核。
+
+[批次入口](codeverify-stepcode/cv_checks/audit_set.py)检查批准清单摘要和记录编号，再逐项验收。原判保留在各项`independent`。冲突时在同一快照上重新运行可执行的检查，`case_index`区分全部冲突和可重现的冲突。[字段及限制](docs/field-audit.md)｜[分端操作](docs/clients/README.md#三件交付复验)。
+
 ## 0.14.3 逐行核对与冲突复验
 
 当某个需求编号的检查路径与批准绑定冲突时，先记录该条件尚未执行，再汇总其他编号。精简回执沿用同一份证据，避免把未检查解释为字段不存在。

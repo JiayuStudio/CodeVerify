@@ -1,0 +1,25 @@
+{
+  "rows": [
+    {
+      "id": "A",
+      "sold": 8,
+      "capacity": 10
+    },
+    {
+      "id": "B",
+      "sold": 42,
+      "capacity": 50
+    }
+  ],
+  "results": {
+    "all": {
+      "n": 2,
+      "sum": 50,
+      "base": 60,
+      "ratio": 8333
+    }
+  },
+  "chart": {
+    "all": 8333
+  }
+}

@@ -11,7 +11,7 @@ from collections import Counter
 from io import BytesIO
 from pathlib import PurePosixPath
 
-from . import db_audit
+from . import db_audit, office_readback
 from .audit_core import integer, mapping, need, read, seq, sha
 
 
@@ -224,6 +224,9 @@ def stl(data, e):
 
 
 FORMATS = {
+    "terms": (".md",".txt",".docx"),
+    "spreadsheet": (".xlsx",),
+    "presentation": (".pptx",),
     "release": (".zip",),
     "manufacture": (".stl",),
     "media": (".wav", ".wave"),
@@ -236,8 +239,12 @@ def extract(sample, domain, e, archive, xml, target):
     if sample.suffix == ".json":
         return read(sample.data)
     need(sample.suffix in FORMATS.get(domain, ()), "领域与附件格式不匹配")
-    if domain in ("release", "ledger"):
+    if domain in ("release", "ledger","spreadsheet","presentation") or sample.suffix==".docx":
         archive(sample)
+    if domain in ("spreadsheet","presentation"):
+        return office_readback.read(sample,xml,target)
+    if domain=="terms":
+        return office_readback.labelled_terms(sample,e)
     if domain == "ledger":
         return ledger(sample.data, e, xml, target)
     if domain == "release":

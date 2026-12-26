@@ -5,7 +5,7 @@ from collections import OrderedDict
 from copy import deepcopy
 from threading import Lock
 
-from . import artifacts, domains, requirements
+from . import artifacts, domains, requirements, trace
 from .audit_core import Report, canon, digest, mapping, name, need, read, sha, shape
 
 LEVELS = {
@@ -18,6 +18,13 @@ LEVELS = {
 SPEC = dict(
     domains=list(domains.CHECKS),
     native=artifacts.FORMATS,
+    evidence_grades={
+        "E1": "提交的记录",
+        "E2": "直接解析或命中事先登记的读回摘要",
+        "E3": "两份不同内容分别命中登记摘要，指定路径全部吻合。来源身份须另核",
+    },
+    trace="trace.requirements 保存批准的编号和原句，trace.checks 按编号引用实际检查名。缺失待核。",
+    regression="previous 或 previous_sha256 对照同领域历史快照。条件有变时标为不可直接比较。",
     levels=LEVELS,
     rule="audit: domain + expect 或 expect_sha256，另可提供 verify_paths。JSON仅核提交的证据。",
     mutations="内存语义反例，原件不变。先保留原判。L5仅独立证明命令。",
@@ -58,19 +65,27 @@ def measure(sample, rules, version, archive, xml, target, *, fresh=False):
 
 
 def inspect(sample, rules, archive, xml, target):
-    shape(rules, "domain", "expect expect_sha256 verify_paths")
+    shape(
+        rules,
+        "domain",
+        "expect expect_sha256 verify_paths trace stress observed_sha256 "
+        "witness_sha256 min_evidence previous previous_sha256",
+    )
     domain = name(rules["domain"])
     need(domain in domains.CHECKS, "未知专项")
     inline = "expect" in rules
     need(inline != ("expect_sha256" in rules), "直接给批准条件或提供已登记的外部基线摘要，二选一")
-    needs_packet = not inline or "verify_paths" in rules
+    need(not ("previous" in rules and "previous_sha256" in rules))
+    packet = {}
+    needs_packet = not inline or "verify_paths" in rules or "previous_sha256" in rules
     if needs_packet:
         need(sample.suffix == ".json", "双来源或外部基线使用JSON证据包")
         packet = read(sample.data)
         shape(
             packet,
             "observed" + ("" if inline else " baseline"),
-            "witness" if "verify_paths" in rules else "",
+            ("witness " if "verify_paths" in rules else "")
+            + ("previous" if "previous_sha256" in rules else ""),
         )
         x = packet["observed"]
         if not inline:
@@ -83,7 +98,7 @@ def inspect(sample, rules, archive, xml, target):
         e = mapping(rules["expect"])
         x = artifacts.extract(sample, domain, e, archive, xml, target)
     mapping(e)
-    mapping(x)
+    mapping(x, allow_empty=domain in domains.FIELD_CHECKS)
     # Never let a submitted attachment select a domain, a verifier, a path or an executable.
     if "verify_paths" in rules:
         for src, dst in mapping(rules["verify_paths"]).items():
@@ -115,7 +130,25 @@ def inspect(sample, rules, archive, xml, target):
     t = Report()
     evaluate(t, x)
     need(t.records, "没有可用的验收条件")
-    probes = t.challenge(x, evaluate)
+    stress = rules.get("stress", domain in domains.FIELD_CHECKS)
+    need(type(stress) is bool)
+    probes = t.challenge(x, evaluate, stress=stress)
+    current = trace.snapshot(domain, e, rules, sample, t.records)
+    if needs_packet:
+        current["subject_sha256"] = trace.fingerprint(x)
+    extras = dict(evidence_grade=trace.grade(t, sample, rules, x, packet), history=current)
+    if "trace" in rules:
+        extras["coverage"] = trace.coverage(t, rules["trace"])
+    if "previous_sha256" in rules:
+        previous = packet.get("previous")
+        if previous is None:
+            t.more("缺历史回执", "指定的上一版快照")
+        elif trace.fingerprint(previous) != digest(rules["previous_sha256"]):
+            raise artifacts.Defect("历史回执与预登记摘要不一致")
+        else:
+            extras["regression"] = trace.regression(t, current, previous)
+    elif "previous" in rules:
+        extras["regression"] = trace.regression(t, current, rules["previous"])
     if probes.get("survived") or probes.get("unverified"):
         t.more("反例未全部拦截", "核对验收条件、证据类型和范围")
     issues = [
@@ -132,6 +165,7 @@ def inspect(sample, rules, archive, xml, target):
         evidence="submitted" if sample.suffix == ".json" else "artifact",
         cross_sources="verify_paths" in rules,
         mutations=probes,
+        **extras,
         scope="仅限列出的检查。回执、来源独立性与环境真实性须另行核实。反例更改解析后的副本。",
     )
     return dict(status=t.status, summary=summary, details=details, issues=issues)
@@ -153,16 +187,48 @@ def brief(result):
         d = row.get("details", row.get("audit", {}))
         p = d.get("mutations", {})
         rec = dict(summary=row["summary"], status=row["status"])
-        for k in ("name", "issues", "needs_review", "conflict", "secondary", "measurements",
-                  "independent", "evidence", "bit", "dimensions", "artifact_sha256", "technical_pass",
-                  "object_status", "original_accuracy", "final_accuracy", "open_conflicts", "unanswered"):
+        for k in (
+            "name",
+            "issues",
+            "needs_review",
+            "conflict",
+            "secondary",
+            "measurements",
+            "independent",
+            "evidence",
+            "bit",
+            "dimensions",
+            "artifact_sha256",
+            "technical_pass",
+            "object_status",
+            "original_accuracy",
+            "final_accuracy",
+            "open_conflicts",
+            "unanswered",
+        ):
             if k in row:
                 rec[k] = row[k]
         rec.update(
             {
                 k: d[k]
-                for k in ("levels", "reused", "scope", "artifact_sha256", "rules_sha256",
-                          "differences", "locations", "location_limit", "mapping_checked", "pending_columns")
+                for k in (
+                    "levels",
+                    "reused",
+                    "scope",
+                    "artifact_sha256",
+                    "rules_sha256",
+                    "coverage",
+                    "evidence_grade",
+                    "regression",
+                    "verdicts",
+                    "case_index",
+                    "case_counts",
+                    "differences",
+                    "locations",
+                    "location_limit",
+                    "mapping_checked",
+                    "pending_columns",
+                )
                 if k in d
             }
         )

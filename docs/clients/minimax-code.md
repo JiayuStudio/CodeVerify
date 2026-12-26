@@ -13,9 +13,15 @@
 
 在MCP条目「更多操作 → 测试连接」中应看到两个工具。新会话要求调用 `verify_capabilities`，核对版本、授权范围。再用 `verify_check` 执行[正反例](README.md#正反例)，每轮显示 `report.card`。多件交付物见[项目验收](README.md#项目验收)。
 
+## 0.15.0 工作流与复验
+
+在已启用的本地MCP连接中执行。更新技能文本不会自动替换正在运行的服务，切换版本后重新连接并确认两个工具均已注册。用`verify_check`核验原始文件和独立规则。
+
+按[三件交付复验](README.md#三件交付复验)确认已加载30个专项、单批上限48件。核对`case_index`中的通过、失败、待核各一件，分歧两件且均有复验记录。详见[可验内容与边界](../field-audit.md)。
+
 ## 试验明细对账
 
-重新连接后调用verify_capabilities核实版本为0.14.3。将两份合成回读放进现有授权目录，用verify_check分别传入文件名和同一份规则。 参见[原始清单、映射规则和正反例](../reconcile.md)。posted.json应通过并拦截5个反例。wrong.json应未通过，实交第2、3行的net列有误。完整回执可查看locations，复测时展示report.card。不得用交付的回读反推审批数据。
+重新连接后调用verify_capabilities核实版本为0.15.0。将两份合成回读放进现有授权目录，用verify_check分别传入文件名和同一份规则。 参见[原始清单、映射规则和正反例](../reconcile.md)。posted.json应通过并拦截5个反例。wrong.json应未通过，实交第2、3行的net列有误。完整回执可查看locations，复测时展示report.card。不得用交付的回读反推审批数据。
 
 ## 更新与撤销
 

@@ -1,0 +1,30 @@
+{
+  "duration_ms": 60000,
+  "anchors": [
+    [
+      0,
+      0
+    ],
+    [
+      30000,
+      30003
+    ],
+    [
+      60000,
+      60005
+    ]
+  ],
+  "black_ms": 0,
+  "silence_ms": 40,
+  "freeze_ms": 20,
+  "repeat_ms": 0,
+  "loudness_lufs100": -1570,
+  "peak_dbtp100": -160,
+  "captions": [
+    [
+      2005,
+      3000,
+      "开场"
+    ]
+  ]
+}

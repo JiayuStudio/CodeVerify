@@ -50,3 +50,11 @@
 ~~~
 
 实交数组可换序。提交 `[{"order":"A","seq":2,"net":221},{"order":"A","seq":1,"net":779}]` 时总额相同，两行均有差异。locations按1开始的行号定位，最多展示前12处，differences列全量计数。原始记录自身重键时先补证，实交重键判错。只核对声明列。规则超过4096字符时改用已独立登记的expect_sha256，实交包传baseline与observed两个数组。核对摘要时使用原表按键排序、无额外空格、保留Unicode的UTF-8 JSON。
+
+## 三十个专项
+
+用 `--capabilities` 查询可用领域。`--example workflow` 展示工作流的批准条件和证据格式。实际调用时给 `--file` 传附件文件名，`--rules` 传完整JSON字符串。单项条件放 `audit.domain` 和 `audit.expect`。所有编号和尺寸按委托方原始要求确认。
+
+批次放一个JSON附件，其中manifest按编号列批准的专项条件，records按同一编号列交付证据。用独立取得的批准清单规范摘要提交 `audit_set.manifest_sha256`，原判放 `audit_set.independent`。最多48项，整件上限2 MiB。查看 `items[0].details.verdicts` 和 `case_index`，精简回执直接在 `items[0]` 下读取。冲突要对照原件，分别报告原判、专项和最终判断。缺少批准摘要时先取得原始验收条件，不要从交付物自证。
+
+保留批准条件的原始语句可使用 `audit.trace`。直接解析或命中预先登记的观测摘要为E2。要达到E3，另需不同来源的独立读数与已登记摘要、逐项路径匹配。仅靠两份文件名不能证明来源。用 `audit.previous` 对照同条件历史，规则改变时先重新建立可比基线。

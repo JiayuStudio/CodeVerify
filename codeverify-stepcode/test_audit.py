@@ -36,7 +36,7 @@ def check(kind, x, config=None, suffix=".json"):
 class DomainTests(unittest.TestCase):
     def test_domains_and_mutants(self):
         self.assertEqual(set(ITEMS), set(cv.capabilities()["audit"]["domains"]))
-        self.assertEqual(len(ITEMS), 12)
+        self.assertEqual(len(ITEMS), 30)
         for kind in ITEMS:
             x = read(kind)
             with self.subTest(domain=kind):

@@ -1,0 +1,18 @@
+{
+  "source": "151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449",
+  "tests": [
+    {
+      "id": "boundary",
+      "outcome": "ok"
+    },
+    {
+      "id": "exception",
+      "outcome": "ok"
+    }
+  ],
+  "builds": {
+    "compile": 0
+  },
+  "elapsed_ms": 125,
+  "exit": 0
+}

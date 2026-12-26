@@ -1,9 +1,9 @@
-"""Twelve bounded audits. The caller supplies independent requirements and readbacks."""
+"""Bounded audits. The caller supplies independent requirements and readbacks."""
 
 import re
 from datetime import date
 
-from . import db_audit
+from . import db_audit, field_ops, field_business, field_assets
 from .audit_core import canon, digest, integer, mapping, name, need, seq, sha, shape
 
 
@@ -620,3 +620,25 @@ CHECKS = {
     "knowledge": knowledge,
     "release": release,
 }
+
+FIELD_CHECKS = {
+    "runtime": field_ops.runtime,
+    "browser": field_ops.browser,
+    "completion": field_ops.completion,
+    "file_guard": field_ops.file_guard,
+    "persistence": field_ops.persistence,
+    "workflow": field_ops.workflow,
+    "performance": field_ops.performance,
+    "crossfile": field_business.crossfile,
+    "statistics": field_business.statistics,
+    "bom": field_business.bom,
+    "factcheck": field_business.factcheck,
+    "terms": field_business.terms,
+    "directives": field_business.directives,
+    "document": field_assets.document,
+    "presentation": field_assets.presentation,
+    "spreadsheet": field_assets.spreadsheet,
+    "av_qc": field_assets.av_qc,
+    "gameplay": field_assets.gameplay,
+}
+CHECKS.update(FIELD_CHECKS)

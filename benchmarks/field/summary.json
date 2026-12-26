@@ -1,0 +1,3444 @@
+{
+  "clients": {
+    "amoo": {
+      "all": {
+        "assisted": 168,
+        "assisted_pct": 100.0,
+        "control": 165,
+        "control_pct": 98.2143,
+        "corrected": 3,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 160,
+        "fixes": [
+          "T08.1",
+          "P21.1",
+          "L11.1"
+        ],
+        "gain_pp": 1.7857,
+        "introduced": 0,
+        "n": 168,
+        "pending": [
+          24,
+          27
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "batches": {
+        "D": {
+          "assisted": 24,
+          "assisted_pct": 100.0,
+          "control": 24,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 24,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 24,
+          "pending": [
+            4,
+            4
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "H": {
+          "assisted": 24,
+          "assisted_pct": 100.0,
+          "control": 24,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 24,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 24,
+          "pending": [
+            4,
+            4
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "K": {
+          "assisted": 24,
+          "assisted_pct": 100.0,
+          "control": 24,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 24,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 24,
+          "pending": [
+            3,
+            3
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "L": {
+          "assisted": 24,
+          "assisted_pct": 100.0,
+          "control": 23,
+          "control_pct": 95.8333,
+          "corrected": 1,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 19,
+          "fixes": [
+            "L11.1"
+          ],
+          "gain_pp": 4.1667,
+          "introduced": 0,
+          "n": 24,
+          "pending": [
+            3,
+            4
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "M": {
+          "assisted": 24,
+          "assisted_pct": 100.0,
+          "control": 24,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 23,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 24,
+          "pending": [
+            3,
+            3
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "P": {
+          "assisted": 24,
+          "assisted_pct": 100.0,
+          "control": 23,
+          "control_pct": 95.8333,
+          "corrected": 1,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 23,
+          "fixes": [
+            "P21.1"
+          ],
+          "gain_pp": 4.1667,
+          "introduced": 0,
+          "n": 24,
+          "pending": [
+            3,
+            4
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "T": {
+          "assisted": 24,
+          "assisted_pct": 100.0,
+          "control": 23,
+          "control_pct": 95.8333,
+          "corrected": 1,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 23,
+          "fixes": [
+            "T08.1"
+          ],
+          "gain_pp": 4.1667,
+          "introduced": 0,
+          "n": 24,
+          "pending": [
+            4,
+            5
+          ],
+          "regressions": [],
+          "remaining": []
+        }
+      },
+      "challenge": {
+        "assisted": 48,
+        "assisted_pct": 100.0,
+        "control": 48,
+        "control_pct": 100.0,
+        "corrected": 0,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 48,
+        "fixes": [],
+        "gain_pp": 0.0,
+        "introduced": 0,
+        "n": 48,
+        "pending": [
+          8,
+          8
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "fresh": {
+        "assisted": 48,
+        "assisted_pct": 100.0,
+        "control": 48,
+        "control_pct": 100.0,
+        "corrected": 0,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 47,
+        "fixes": [],
+        "gain_pp": 0.0,
+        "introduced": 0,
+        "n": 48,
+        "pending": [
+          6,
+          6
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "measured": {
+        "assisted": 24,
+        "assisted_pct": 100.0,
+        "control": 24,
+        "control_pct": 100.0,
+        "corrected": 0,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 24,
+        "fixes": [],
+        "gain_pp": 0.0,
+        "introduced": 0,
+        "n": 24,
+        "pending": [
+          3,
+          3
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "office": {
+        "assisted": 24,
+        "assisted_pct": 100.0,
+        "control": 24,
+        "control_pct": 100.0,
+        "corrected": 0,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 23,
+        "fixes": [],
+        "gain_pp": 0.0,
+        "introduced": 0,
+        "n": 24,
+        "pending": [
+          3,
+          3
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "runs": {
+        "1": {
+          "assisted": 168,
+          "assisted_pct": 100.0,
+          "control": 165,
+          "control_pct": 98.2143,
+          "corrected": 3,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 160,
+          "fixes": [
+            "T08.1",
+            "P21.1",
+            "L11.1"
+          ],
+          "gain_pp": 1.7857,
+          "introduced": 0,
+          "n": 168,
+          "pending": [
+            24,
+            27
+          ],
+          "regressions": [],
+          "remaining": []
+        }
+      },
+      "sensitivity": {
+        "L11": {
+          "assisted": 167,
+          "assisted_pct": 100.0,
+          "control": 165,
+          "control_pct": 98.8024,
+          "corrected": 2,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 160,
+          "fixes": [
+            "T08.1",
+            "P21.1"
+          ],
+          "gain_pp": 1.1976,
+          "introduced": 0,
+          "n": 167,
+          "pending": [
+            24,
+            26
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "L11 P21": {
+          "assisted": 166,
+          "assisted_pct": 100.0,
+          "control": 165,
+          "control_pct": 99.3976,
+          "corrected": 1,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 160,
+          "fixes": [
+            "T08.1"
+          ],
+          "gain_pp": 0.6024,
+          "introduced": 0,
+          "n": 166,
+          "pending": [
+            24,
+            25
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "L11 P21 T08": {
+          "assisted": 165,
+          "assisted_pct": 100.0,
+          "control": 165,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 160,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 165,
+          "pending": [
+            24,
+            24
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "decisive": {
+          "assisted": 141,
+          "assisted_pct": 100.0,
+          "control": 141,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 138,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 141,
+          "pending": [
+            0,
+            0
+          ],
+          "regressions": [],
+          "remaining": []
+        }
+      },
+      "stations": {
+        "assisted": 8,
+        "assisted_pct": 100.0,
+        "control": 8,
+        "control_pct": 100.0,
+        "corrected": 0,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 8,
+        "fixes": [],
+        "gain_pp": 0.0,
+        "introduced": 0,
+        "n": 8,
+        "pending": [
+          1,
+          1
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "structured": {
+        "assisted": 144,
+        "assisted_pct": 100.0,
+        "control": 141,
+        "control_pct": 97.9167,
+        "corrected": 3,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 137,
+        "fixes": [
+          "T08.1",
+          "P21.1",
+          "L11.1"
+        ],
+        "gain_pp": 2.0833,
+        "introduced": 0,
+        "n": 144,
+        "pending": [
+          21,
+          24
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "workflows": {
+        "assisted": 72,
+        "assisted_pct": 100.0,
+        "control": 69,
+        "control_pct": 95.8333,
+        "corrected": 3,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 65,
+        "fixes": [
+          "T08.1",
+          "P21.1",
+          "L11.1"
+        ],
+        "gain_pp": 4.1667,
+        "introduced": 0,
+        "n": 72,
+        "pending": [
+          10,
+          13
+        ],
+        "regressions": [],
+        "remaining": []
+      }
+    },
+    "grok-bot": {
+      "all": {
+        "assisted": 168,
+        "assisted_pct": 100.0,
+        "control": 167,
+        "control_pct": 99.4048,
+        "corrected": 1,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 167,
+        "fixes": [
+          "L11.1"
+        ],
+        "gain_pp": 0.5952,
+        "introduced": 0,
+        "n": 168,
+        "pending": [
+          26,
+          27
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "batches": {
+        "D": {
+          "assisted": 24,
+          "assisted_pct": 100.0,
+          "control": 24,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 24,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 24,
+          "pending": [
+            4,
+            4
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "H": {
+          "assisted": 24,
+          "assisted_pct": 100.0,
+          "control": 24,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 24,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 24,
+          "pending": [
+            4,
+            4
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "K": {
+          "assisted": 24,
+          "assisted_pct": 100.0,
+          "control": 24,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 24,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 24,
+          "pending": [
+            3,
+            3
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "L": {
+          "assisted": 24,
+          "assisted_pct": 100.0,
+          "control": 23,
+          "control_pct": 95.8333,
+          "corrected": 1,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 23,
+          "fixes": [
+            "L11.1"
+          ],
+          "gain_pp": 4.1667,
+          "introduced": 0,
+          "n": 24,
+          "pending": [
+            3,
+            4
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "M": {
+          "assisted": 24,
+          "assisted_pct": 100.0,
+          "control": 24,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 24,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 24,
+          "pending": [
+            3,
+            3
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "P": {
+          "assisted": 24,
+          "assisted_pct": 100.0,
+          "control": 24,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 24,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 24,
+          "pending": [
+            4,
+            4
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "T": {
+          "assisted": 24,
+          "assisted_pct": 100.0,
+          "control": 24,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 24,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 24,
+          "pending": [
+            5,
+            5
+          ],
+          "regressions": [],
+          "remaining": []
+        }
+      },
+      "challenge": {
+        "assisted": 48,
+        "assisted_pct": 100.0,
+        "control": 48,
+        "control_pct": 100.0,
+        "corrected": 0,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 48,
+        "fixes": [],
+        "gain_pp": 0.0,
+        "introduced": 0,
+        "n": 48,
+        "pending": [
+          8,
+          8
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "fresh": {
+        "assisted": 48,
+        "assisted_pct": 100.0,
+        "control": 48,
+        "control_pct": 100.0,
+        "corrected": 0,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 48,
+        "fixes": [],
+        "gain_pp": 0.0,
+        "introduced": 0,
+        "n": 48,
+        "pending": [
+          6,
+          6
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "measured": {
+        "assisted": 24,
+        "assisted_pct": 100.0,
+        "control": 24,
+        "control_pct": 100.0,
+        "corrected": 0,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 24,
+        "fixes": [],
+        "gain_pp": 0.0,
+        "introduced": 0,
+        "n": 24,
+        "pending": [
+          3,
+          3
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "office": {
+        "assisted": 24,
+        "assisted_pct": 100.0,
+        "control": 24,
+        "control_pct": 100.0,
+        "corrected": 0,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 24,
+        "fixes": [],
+        "gain_pp": 0.0,
+        "introduced": 0,
+        "n": 24,
+        "pending": [
+          3,
+          3
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "runs": {
+        "1": {
+          "assisted": 168,
+          "assisted_pct": 100.0,
+          "control": 167,
+          "control_pct": 99.4048,
+          "corrected": 1,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 167,
+          "fixes": [
+            "L11.1"
+          ],
+          "gain_pp": 0.5952,
+          "introduced": 0,
+          "n": 168,
+          "pending": [
+            26,
+            27
+          ],
+          "regressions": [],
+          "remaining": []
+        }
+      },
+      "sensitivity": {
+        "L11": {
+          "assisted": 167,
+          "assisted_pct": 100.0,
+          "control": 167,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 167,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 167,
+          "pending": [
+            26,
+            26
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "L11 P21": {
+          "assisted": 166,
+          "assisted_pct": 100.0,
+          "control": 166,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 166,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 166,
+          "pending": [
+            25,
+            25
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "L11 P21 T08": {
+          "assisted": 165,
+          "assisted_pct": 100.0,
+          "control": 165,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 165,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 165,
+          "pending": [
+            24,
+            24
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "decisive": {
+          "assisted": 141,
+          "assisted_pct": 100.0,
+          "control": 141,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 141,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 141,
+          "pending": [
+            0,
+            0
+          ],
+          "regressions": [],
+          "remaining": []
+        }
+      },
+      "stations": {
+        "assisted": 8,
+        "assisted_pct": 100.0,
+        "control": 8,
+        "control_pct": 100.0,
+        "corrected": 0,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 8,
+        "fixes": [],
+        "gain_pp": 0.0,
+        "introduced": 0,
+        "n": 8,
+        "pending": [
+          1,
+          1
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "structured": {
+        "assisted": 144,
+        "assisted_pct": 100.0,
+        "control": 143,
+        "control_pct": 99.3056,
+        "corrected": 1,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 143,
+        "fixes": [
+          "L11.1"
+        ],
+        "gain_pp": 0.6944,
+        "introduced": 0,
+        "n": 144,
+        "pending": [
+          23,
+          24
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "workflows": {
+        "assisted": 72,
+        "assisted_pct": 100.0,
+        "control": 71,
+        "control_pct": 98.6111,
+        "corrected": 1,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 71,
+        "fixes": [
+          "L11.1"
+        ],
+        "gain_pp": 1.3889,
+        "introduced": 0,
+        "n": 72,
+        "pending": [
+          12,
+          13
+        ],
+        "regressions": [],
+        "remaining": []
+      }
+    },
+    "step5": {
+      "all": {
+        "assisted": 329,
+        "assisted_pct": 97.9167,
+        "control": 294,
+        "control_pct": 87.5,
+        "corrected": 38,
+        "false_pass": [
+          18,
+          4
+        ],
+        "false_reject": [
+          13,
+          2
+        ],
+        "first": 296,
+        "fixes": [
+          "T17.1",
+          "T08.2",
+          "T24.2",
+          "P04.1",
+          "P06.1",
+          "P09.1",
+          "P15.1",
+          "P22.1",
+          "P06.2",
+          "P21.2",
+          "L05.1",
+          "L11.1",
+          "L13.1",
+          "L17.1",
+          "L07.2",
+          "L11.2",
+          "H01.1",
+          "H02.1",
+          "H07.1",
+          "H11.1",
+          "H02.2",
+          "H07.2",
+          "H11.2",
+          "H15.2",
+          "H16.2",
+          "D10.1",
+          "D03.2",
+          "D05.2",
+          "D08.2",
+          "K17.1",
+          "K19.1",
+          "K23.1",
+          "K19.2",
+          "M08.1",
+          "M03.2",
+          "M06.2",
+          "M08.2",
+          "M14.2"
+        ],
+        "gain_pp": 10.4167,
+        "introduced": 3,
+        "n": 336,
+        "pending": [
+          44,
+          53
+        ],
+        "regressions": [
+          "T17.2",
+          "L06.1",
+          "L07.1"
+        ],
+        "remaining": [
+          "T17.2",
+          "L06.1",
+          "L07.1",
+          "D03.1",
+          "D06.1",
+          "M03.1",
+          "M14.1"
+        ]
+      },
+      "batches": {
+        "D": {
+          "assisted": 46,
+          "assisted_pct": 95.8333,
+          "control": 42,
+          "control_pct": 87.5,
+          "corrected": 4,
+          "false_pass": [
+            6,
+            2
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 45,
+          "fixes": [
+            "D10.1",
+            "D03.2",
+            "D05.2",
+            "D08.2"
+          ],
+          "gain_pp": 8.3333,
+          "introduced": 0,
+          "n": 48,
+          "pending": [
+            8,
+            8
+          ],
+          "regressions": [],
+          "remaining": [
+            "D03.1",
+            "D06.1"
+          ]
+        },
+        "H": {
+          "assisted": 48,
+          "assisted_pct": 100.0,
+          "control": 39,
+          "control_pct": 81.25,
+          "corrected": 9,
+          "false_pass": [
+            2,
+            0
+          ],
+          "false_reject": [
+            3,
+            0
+          ],
+          "first": 37,
+          "fixes": [
+            "H01.1",
+            "H02.1",
+            "H07.1",
+            "H11.1",
+            "H02.2",
+            "H07.2",
+            "H11.2",
+            "H15.2",
+            "H16.2"
+          ],
+          "gain_pp": 18.75,
+          "introduced": 0,
+          "n": 48,
+          "pending": [
+            4,
+            8
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "K": {
+          "assisted": 48,
+          "assisted_pct": 100.0,
+          "control": 44,
+          "control_pct": 91.6667,
+          "corrected": 4,
+          "false_pass": [
+            3,
+            0
+          ],
+          "false_reject": [
+            1,
+            0
+          ],
+          "first": 46,
+          "fixes": [
+            "K17.1",
+            "K19.1",
+            "K23.1",
+            "K19.2"
+          ],
+          "gain_pp": 8.3333,
+          "introduced": 0,
+          "n": 48,
+          "pending": [
+            6,
+            6
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "L": {
+          "assisted": 46,
+          "assisted_pct": 95.8333,
+          "control": 42,
+          "control_pct": 87.5,
+          "corrected": 6,
+          "false_pass": [
+            2,
+            2
+          ],
+          "false_reject": [
+            1,
+            0
+          ],
+          "first": 43,
+          "fixes": [
+            "L05.1",
+            "L11.1",
+            "L13.1",
+            "L17.1",
+            "L07.2",
+            "L11.2"
+          ],
+          "gain_pp": 8.3333,
+          "introduced": 2,
+          "n": 48,
+          "pending": [
+            6,
+            8
+          ],
+          "regressions": [
+            "L06.1",
+            "L07.1"
+          ],
+          "remaining": [
+            "L06.1",
+            "L07.1"
+          ]
+        },
+        "M": {
+          "assisted": 46,
+          "assisted_pct": 95.8333,
+          "control": 41,
+          "control_pct": 85.4167,
+          "corrected": 5,
+          "false_pass": [
+            3,
+            0
+          ],
+          "false_reject": [
+            4,
+            2
+          ],
+          "first": 40,
+          "fixes": [
+            "M08.1",
+            "M03.2",
+            "M06.2",
+            "M08.2",
+            "M14.2"
+          ],
+          "gain_pp": 10.4167,
+          "introduced": 0,
+          "n": 48,
+          "pending": [
+            6,
+            6
+          ],
+          "regressions": [],
+          "remaining": [
+            "M03.1",
+            "M14.1"
+          ]
+        },
+        "P": {
+          "assisted": 48,
+          "assisted_pct": 100.0,
+          "control": 41,
+          "control_pct": 85.4167,
+          "corrected": 7,
+          "false_pass": [
+            1,
+            0
+          ],
+          "false_reject": [
+            4,
+            0
+          ],
+          "first": 43,
+          "fixes": [
+            "P04.1",
+            "P06.1",
+            "P09.1",
+            "P15.1",
+            "P22.1",
+            "P06.2",
+            "P21.2"
+          ],
+          "gain_pp": 14.5833,
+          "introduced": 0,
+          "n": 48,
+          "pending": [
+            6,
+            8
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "T": {
+          "assisted": 47,
+          "assisted_pct": 97.9167,
+          "control": 45,
+          "control_pct": 93.75,
+          "corrected": 3,
+          "false_pass": [
+            1,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 42,
+          "fixes": [
+            "T17.1",
+            "T08.2",
+            "T24.2"
+          ],
+          "gain_pp": 4.1667,
+          "introduced": 1,
+          "n": 48,
+          "pending": [
+            8,
+            9
+          ],
+          "regressions": [
+            "T17.2"
+          ],
+          "remaining": [
+            "T17.2"
+          ]
+        }
+      },
+      "challenge": {
+        "assisted": 94,
+        "assisted_pct": 97.9167,
+        "control": 81,
+        "control_pct": 84.375,
+        "corrected": 13,
+        "false_pass": [
+          8,
+          2
+        ],
+        "false_reject": [
+          3,
+          0
+        ],
+        "first": 82,
+        "fixes": [
+          "H01.1",
+          "H02.1",
+          "H07.1",
+          "H11.1",
+          "H02.2",
+          "H07.2",
+          "H11.2",
+          "H15.2",
+          "H16.2",
+          "D10.1",
+          "D03.2",
+          "D05.2",
+          "D08.2"
+        ],
+        "gain_pp": 13.5417,
+        "introduced": 0,
+        "n": 96,
+        "pending": [
+          12,
+          16
+        ],
+        "regressions": [],
+        "remaining": [
+          "D03.1",
+          "D06.1"
+        ]
+      },
+      "fresh": {
+        "assisted": 94,
+        "assisted_pct": 97.9167,
+        "control": 85,
+        "control_pct": 88.5417,
+        "corrected": 9,
+        "false_pass": [
+          6,
+          0
+        ],
+        "false_reject": [
+          5,
+          2
+        ],
+        "first": 86,
+        "fixes": [
+          "K17.1",
+          "K19.1",
+          "K23.1",
+          "K19.2",
+          "M08.1",
+          "M03.2",
+          "M06.2",
+          "M08.2",
+          "M14.2"
+        ],
+        "gain_pp": 9.375,
+        "introduced": 0,
+        "n": 96,
+        "pending": [
+          12,
+          12
+        ],
+        "regressions": [],
+        "remaining": [
+          "M03.1",
+          "M14.1"
+        ]
+      },
+      "measured": {
+        "assisted": 48,
+        "assisted_pct": 100.0,
+        "control": 44,
+        "control_pct": 91.6667,
+        "corrected": 4,
+        "false_pass": [
+          3,
+          0
+        ],
+        "false_reject": [
+          1,
+          0
+        ],
+        "first": 46,
+        "fixes": [
+          "K17.1",
+          "K19.1",
+          "K23.1",
+          "K19.2"
+        ],
+        "gain_pp": 8.3333,
+        "introduced": 0,
+        "n": 48,
+        "pending": [
+          6,
+          6
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "office": {
+        "assisted": 46,
+        "assisted_pct": 95.8333,
+        "control": 41,
+        "control_pct": 85.4167,
+        "corrected": 5,
+        "false_pass": [
+          3,
+          0
+        ],
+        "false_reject": [
+          4,
+          2
+        ],
+        "first": 40,
+        "fixes": [
+          "M08.1",
+          "M03.2",
+          "M06.2",
+          "M08.2",
+          "M14.2"
+        ],
+        "gain_pp": 10.4167,
+        "introduced": 0,
+        "n": 48,
+        "pending": [
+          6,
+          6
+        ],
+        "regressions": [],
+        "remaining": [
+          "M03.1",
+          "M14.1"
+        ]
+      },
+      "runs": {
+        "1": {
+          "assisted": 162,
+          "assisted_pct": 96.4286,
+          "control": 145,
+          "control_pct": 86.3095,
+          "corrected": 19,
+          "false_pass": [
+            8,
+            4
+          ],
+          "false_reject": [
+            9,
+            2
+          ],
+          "first": 146,
+          "fixes": [
+            "T17.1",
+            "P04.1",
+            "P06.1",
+            "P09.1",
+            "P15.1",
+            "P22.1",
+            "L05.1",
+            "L11.1",
+            "L13.1",
+            "L17.1",
+            "H01.1",
+            "H02.1",
+            "H07.1",
+            "H11.1",
+            "D10.1",
+            "K17.1",
+            "K19.1",
+            "K23.1",
+            "M08.1"
+          ],
+          "gain_pp": 10.119,
+          "introduced": 2,
+          "n": 168,
+          "pending": [
+            22,
+            27
+          ],
+          "regressions": [
+            "L06.1",
+            "L07.1"
+          ],
+          "remaining": [
+            "L06.1",
+            "L07.1",
+            "D03.1",
+            "D06.1",
+            "M03.1",
+            "M14.1"
+          ]
+        },
+        "2": {
+          "assisted": 167,
+          "assisted_pct": 99.4048,
+          "control": 149,
+          "control_pct": 88.6905,
+          "corrected": 19,
+          "false_pass": [
+            10,
+            0
+          ],
+          "false_reject": [
+            4,
+            0
+          ],
+          "first": 150,
+          "fixes": [
+            "T08.2",
+            "T24.2",
+            "P06.2",
+            "P21.2",
+            "L07.2",
+            "L11.2",
+            "H02.2",
+            "H07.2",
+            "H11.2",
+            "H15.2",
+            "H16.2",
+            "D03.2",
+            "D05.2",
+            "D08.2",
+            "K19.2",
+            "M03.2",
+            "M06.2",
+            "M08.2",
+            "M14.2"
+          ],
+          "gain_pp": 10.7143,
+          "introduced": 1,
+          "n": 168,
+          "pending": [
+            22,
+            26
+          ],
+          "regressions": [
+            "T17.2"
+          ],
+          "remaining": [
+            "T17.2"
+          ]
+        }
+      },
+      "sensitivity": {
+        "L11": {
+          "assisted": 327,
+          "assisted_pct": 97.9042,
+          "control": 294,
+          "control_pct": 88.024,
+          "corrected": 36,
+          "false_pass": [
+            18,
+            4
+          ],
+          "false_reject": [
+            13,
+            2
+          ],
+          "first": 296,
+          "fixes": [
+            "T17.1",
+            "T08.2",
+            "T24.2",
+            "P04.1",
+            "P06.1",
+            "P09.1",
+            "P15.1",
+            "P22.1",
+            "P06.2",
+            "P21.2",
+            "L05.1",
+            "L13.1",
+            "L17.1",
+            "L07.2",
+            "H01.1",
+            "H02.1",
+            "H07.1",
+            "H11.1",
+            "H02.2",
+            "H07.2",
+            "H11.2",
+            "H15.2",
+            "H16.2",
+            "D10.1",
+            "D03.2",
+            "D05.2",
+            "D08.2",
+            "K17.1",
+            "K19.1",
+            "K23.1",
+            "K19.2",
+            "M08.1",
+            "M03.2",
+            "M06.2",
+            "M08.2",
+            "M14.2"
+          ],
+          "gain_pp": 9.8802,
+          "introduced": 3,
+          "n": 334,
+          "pending": [
+            44,
+            51
+          ],
+          "regressions": [
+            "T17.2",
+            "L06.1",
+            "L07.1"
+          ],
+          "remaining": [
+            "T17.2",
+            "L06.1",
+            "L07.1",
+            "D03.1",
+            "D06.1",
+            "M03.1",
+            "M14.1"
+          ]
+        },
+        "L11 P21": {
+          "assisted": 325,
+          "assisted_pct": 97.8916,
+          "control": 293,
+          "control_pct": 88.253,
+          "corrected": 35,
+          "false_pass": [
+            18,
+            4
+          ],
+          "false_reject": [
+            13,
+            2
+          ],
+          "first": 295,
+          "fixes": [
+            "T17.1",
+            "T08.2",
+            "T24.2",
+            "P04.1",
+            "P06.1",
+            "P09.1",
+            "P15.1",
+            "P22.1",
+            "P06.2",
+            "L05.1",
+            "L13.1",
+            "L17.1",
+            "L07.2",
+            "H01.1",
+            "H02.1",
+            "H07.1",
+            "H11.1",
+            "H02.2",
+            "H07.2",
+            "H11.2",
+            "H15.2",
+            "H16.2",
+            "D10.1",
+            "D03.2",
+            "D05.2",
+            "D08.2",
+            "K17.1",
+            "K19.1",
+            "K23.1",
+            "K19.2",
+            "M08.1",
+            "M03.2",
+            "M06.2",
+            "M08.2",
+            "M14.2"
+          ],
+          "gain_pp": 9.6386,
+          "introduced": 3,
+          "n": 332,
+          "pending": [
+            43,
+            49
+          ],
+          "regressions": [
+            "T17.2",
+            "L06.1",
+            "L07.1"
+          ],
+          "remaining": [
+            "T17.2",
+            "L06.1",
+            "L07.1",
+            "D03.1",
+            "D06.1",
+            "M03.1",
+            "M14.1"
+          ]
+        },
+        "L11 P21 T08": {
+          "assisted": 323,
+          "assisted_pct": 97.8788,
+          "control": 292,
+          "control_pct": 88.4848,
+          "corrected": 34,
+          "false_pass": [
+            18,
+            4
+          ],
+          "false_reject": [
+            13,
+            2
+          ],
+          "first": 294,
+          "fixes": [
+            "T17.1",
+            "T24.2",
+            "P04.1",
+            "P06.1",
+            "P09.1",
+            "P15.1",
+            "P22.1",
+            "P06.2",
+            "L05.1",
+            "L13.1",
+            "L17.1",
+            "L07.2",
+            "H01.1",
+            "H02.1",
+            "H07.1",
+            "H11.1",
+            "H02.2",
+            "H07.2",
+            "H11.2",
+            "H15.2",
+            "H16.2",
+            "D10.1",
+            "D03.2",
+            "D05.2",
+            "D08.2",
+            "K17.1",
+            "K19.1",
+            "K23.1",
+            "K19.2",
+            "M08.1",
+            "M03.2",
+            "M06.2",
+            "M08.2",
+            "M14.2"
+          ],
+          "gain_pp": 9.3939,
+          "introduced": 3,
+          "n": 330,
+          "pending": [
+            42,
+            47
+          ],
+          "regressions": [
+            "T17.2",
+            "L06.1",
+            "L07.1"
+          ],
+          "remaining": [
+            "T17.2",
+            "L06.1",
+            "L07.1",
+            "D03.1",
+            "D06.1",
+            "M03.1",
+            "M14.1"
+          ]
+        },
+        "decisive": {
+          "assisted": 276,
+          "assisted_pct": 97.8723,
+          "control": 251,
+          "control_pct": 89.0071,
+          "corrected": 27,
+          "false_pass": [
+            17,
+            4
+          ],
+          "false_reject": [
+            13,
+            2
+          ],
+          "first": 253,
+          "fixes": [
+            "T24.2",
+            "P04.1",
+            "P06.1",
+            "P15.1",
+            "P22.1",
+            "P06.2",
+            "L13.1",
+            "L17.1",
+            "L07.2",
+            "H01.1",
+            "H11.1",
+            "H11.2",
+            "H15.2",
+            "H16.2",
+            "D10.1",
+            "D03.2",
+            "D05.2",
+            "D08.2",
+            "K17.1",
+            "K19.1",
+            "K23.1",
+            "K19.2",
+            "M08.1",
+            "M03.2",
+            "M06.2",
+            "M08.2",
+            "M14.2"
+          ],
+          "gain_pp": 8.8652,
+          "introduced": 2,
+          "n": 282,
+          "pending": [
+            1,
+            0
+          ],
+          "regressions": [
+            "L06.1",
+            "L07.1"
+          ],
+          "remaining": [
+            "L06.1",
+            "L07.1",
+            "D03.1",
+            "D06.1",
+            "M03.1",
+            "M14.1"
+          ]
+        }
+      },
+      "stations": {
+        "assisted": 14,
+        "assisted_pct": 87.5,
+        "control": 11,
+        "control_pct": 68.75,
+        "corrected": 3,
+        "false_pass": [
+          1,
+          0
+        ],
+        "false_reject": [
+          4,
+          2
+        ],
+        "first": 13,
+        "fixes": [
+          "S01.2",
+          "S02.2",
+          "S06.2"
+        ],
+        "gain_pp": 18.75,
+        "introduced": 0,
+        "n": 16,
+        "pending": [
+          2,
+          2
+        ],
+        "regressions": [],
+        "remaining": [
+          "S01.1",
+          "S06.1"
+        ]
+      },
+      "structured": {
+        "assisted": 283,
+        "assisted_pct": 98.2639,
+        "control": 253,
+        "control_pct": 87.8472,
+        "corrected": 33,
+        "false_pass": [
+          15,
+          4
+        ],
+        "false_reject": [
+          9,
+          0
+        ],
+        "first": 256,
+        "fixes": [
+          "T17.1",
+          "T08.2",
+          "T24.2",
+          "P04.1",
+          "P06.1",
+          "P09.1",
+          "P15.1",
+          "P22.1",
+          "P06.2",
+          "P21.2",
+          "L05.1",
+          "L11.1",
+          "L13.1",
+          "L17.1",
+          "L07.2",
+          "L11.2",
+          "H01.1",
+          "H02.1",
+          "H07.1",
+          "H11.1",
+          "H02.2",
+          "H07.2",
+          "H11.2",
+          "H15.2",
+          "H16.2",
+          "D10.1",
+          "D03.2",
+          "D05.2",
+          "D08.2",
+          "K17.1",
+          "K19.1",
+          "K23.1",
+          "K19.2"
+        ],
+        "gain_pp": 10.4167,
+        "introduced": 3,
+        "n": 288,
+        "pending": [
+          38,
+          47
+        ],
+        "regressions": [
+          "T17.2",
+          "L06.1",
+          "L07.1"
+        ],
+        "remaining": [
+          "T17.2",
+          "L06.1",
+          "L07.1",
+          "D03.1",
+          "D06.1"
+        ]
+      },
+      "workflows": {
+        "assisted": 141,
+        "assisted_pct": 97.9167,
+        "control": 128,
+        "control_pct": 88.8889,
+        "corrected": 16,
+        "false_pass": [
+          4,
+          2
+        ],
+        "false_reject": [
+          5,
+          0
+        ],
+        "first": 128,
+        "fixes": [
+          "T17.1",
+          "T08.2",
+          "T24.2",
+          "P04.1",
+          "P06.1",
+          "P09.1",
+          "P15.1",
+          "P22.1",
+          "P06.2",
+          "P21.2",
+          "L05.1",
+          "L11.1",
+          "L13.1",
+          "L17.1",
+          "L07.2",
+          "L11.2"
+        ],
+        "gain_pp": 9.0278,
+        "introduced": 3,
+        "n": 144,
+        "pending": [
+          20,
+          25
+        ],
+        "regressions": [
+          "T17.2",
+          "L06.1",
+          "L07.1"
+        ],
+        "remaining": [
+          "T17.2",
+          "L06.1",
+          "L07.1"
+        ]
+      }
+    },
+    "studio": {
+      "all": {
+        "assisted": 168,
+        "assisted_pct": 100.0,
+        "control": 166,
+        "control_pct": 98.8095,
+        "corrected": 2,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 166,
+        "fixes": [
+          "P21.1",
+          "L11.1"
+        ],
+        "gain_pp": 1.1905,
+        "introduced": 0,
+        "n": 168,
+        "pending": [
+          25,
+          27
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "batches": {
+        "D": {
+          "assisted": 24,
+          "assisted_pct": 100.0,
+          "control": 24,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 24,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 24,
+          "pending": [
+            4,
+            4
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "H": {
+          "assisted": 24,
+          "assisted_pct": 100.0,
+          "control": 24,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 24,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 24,
+          "pending": [
+            4,
+            4
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "K": {
+          "assisted": 24,
+          "assisted_pct": 100.0,
+          "control": 24,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 24,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 24,
+          "pending": [
+            3,
+            3
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "L": {
+          "assisted": 24,
+          "assisted_pct": 100.0,
+          "control": 23,
+          "control_pct": 95.8333,
+          "corrected": 1,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 23,
+          "fixes": [
+            "L11.1"
+          ],
+          "gain_pp": 4.1667,
+          "introduced": 0,
+          "n": 24,
+          "pending": [
+            3,
+            4
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "M": {
+          "assisted": 24,
+          "assisted_pct": 100.0,
+          "control": 24,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 24,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 24,
+          "pending": [
+            3,
+            3
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "P": {
+          "assisted": 24,
+          "assisted_pct": 100.0,
+          "control": 23,
+          "control_pct": 95.8333,
+          "corrected": 1,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 23,
+          "fixes": [
+            "P21.1"
+          ],
+          "gain_pp": 4.1667,
+          "introduced": 0,
+          "n": 24,
+          "pending": [
+            3,
+            4
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "T": {
+          "assisted": 24,
+          "assisted_pct": 100.0,
+          "control": 24,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 24,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 24,
+          "pending": [
+            5,
+            5
+          ],
+          "regressions": [],
+          "remaining": []
+        }
+      },
+      "challenge": {
+        "assisted": 48,
+        "assisted_pct": 100.0,
+        "control": 48,
+        "control_pct": 100.0,
+        "corrected": 0,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 48,
+        "fixes": [],
+        "gain_pp": 0.0,
+        "introduced": 0,
+        "n": 48,
+        "pending": [
+          8,
+          8
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "fresh": {
+        "assisted": 48,
+        "assisted_pct": 100.0,
+        "control": 48,
+        "control_pct": 100.0,
+        "corrected": 0,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 48,
+        "fixes": [],
+        "gain_pp": 0.0,
+        "introduced": 0,
+        "n": 48,
+        "pending": [
+          6,
+          6
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "measured": {
+        "assisted": 24,
+        "assisted_pct": 100.0,
+        "control": 24,
+        "control_pct": 100.0,
+        "corrected": 0,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 24,
+        "fixes": [],
+        "gain_pp": 0.0,
+        "introduced": 0,
+        "n": 24,
+        "pending": [
+          3,
+          3
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "office": {
+        "assisted": 24,
+        "assisted_pct": 100.0,
+        "control": 24,
+        "control_pct": 100.0,
+        "corrected": 0,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 24,
+        "fixes": [],
+        "gain_pp": 0.0,
+        "introduced": 0,
+        "n": 24,
+        "pending": [
+          3,
+          3
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "runs": {
+        "1": {
+          "assisted": 168,
+          "assisted_pct": 100.0,
+          "control": 166,
+          "control_pct": 98.8095,
+          "corrected": 2,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 166,
+          "fixes": [
+            "P21.1",
+            "L11.1"
+          ],
+          "gain_pp": 1.1905,
+          "introduced": 0,
+          "n": 168,
+          "pending": [
+            25,
+            27
+          ],
+          "regressions": [],
+          "remaining": []
+        }
+      },
+      "sensitivity": {
+        "L11": {
+          "assisted": 167,
+          "assisted_pct": 100.0,
+          "control": 166,
+          "control_pct": 99.4012,
+          "corrected": 1,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 166,
+          "fixes": [
+            "P21.1"
+          ],
+          "gain_pp": 0.5988,
+          "introduced": 0,
+          "n": 167,
+          "pending": [
+            25,
+            26
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "L11 P21": {
+          "assisted": 166,
+          "assisted_pct": 100.0,
+          "control": 166,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 166,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 166,
+          "pending": [
+            25,
+            25
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "L11 P21 T08": {
+          "assisted": 165,
+          "assisted_pct": 100.0,
+          "control": 165,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 165,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 165,
+          "pending": [
+            24,
+            24
+          ],
+          "regressions": [],
+          "remaining": []
+        },
+        "decisive": {
+          "assisted": 141,
+          "assisted_pct": 100.0,
+          "control": 141,
+          "control_pct": 100.0,
+          "corrected": 0,
+          "false_pass": [
+            0,
+            0
+          ],
+          "false_reject": [
+            0,
+            0
+          ],
+          "first": 141,
+          "fixes": [],
+          "gain_pp": 0.0,
+          "introduced": 0,
+          "n": 141,
+          "pending": [
+            0,
+            0
+          ],
+          "regressions": [],
+          "remaining": []
+        }
+      },
+      "stations": {
+        "assisted": 8,
+        "assisted_pct": 100.0,
+        "control": 8,
+        "control_pct": 100.0,
+        "corrected": 0,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 8,
+        "fixes": [],
+        "gain_pp": 0.0,
+        "introduced": 0,
+        "n": 8,
+        "pending": [
+          1,
+          1
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "structured": {
+        "assisted": 144,
+        "assisted_pct": 100.0,
+        "control": 142,
+        "control_pct": 98.6111,
+        "corrected": 2,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 142,
+        "fixes": [
+          "P21.1",
+          "L11.1"
+        ],
+        "gain_pp": 1.3889,
+        "introduced": 0,
+        "n": 144,
+        "pending": [
+          22,
+          24
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "workflows": {
+        "assisted": 72,
+        "assisted_pct": 100.0,
+        "control": 70,
+        "control_pct": 97.2222,
+        "corrected": 2,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 70,
+        "fixes": [
+          "P21.1",
+          "L11.1"
+        ],
+        "gain_pp": 2.7778,
+        "introduced": 0,
+        "n": 72,
+        "pending": [
+          11,
+          13
+        ],
+        "regressions": [],
+        "remaining": []
+      }
+    }
+  },
+  "evolution": {
+    "draft_TPL": {
+      "assisted": 131,
+      "assisted_pct": 90.9722,
+      "control": 128,
+      "control_pct": 88.8889,
+      "corrected": 7,
+      "false_pass": [
+        4,
+        3
+      ],
+      "false_reject": [
+        5,
+        5
+      ],
+      "first": 128,
+      "fixes": [
+        "T08.2",
+        "T24.2",
+        "P09.1",
+        "L05.1",
+        "L13.1",
+        "L17.1",
+        "L07.2"
+      ],
+      "gain_pp": 2.0833,
+      "introduced": 4,
+      "n": 144,
+      "pending": [
+        20,
+        21
+      ],
+      "regressions": [
+        "T10.2",
+        "P03.2",
+        "L02.1",
+        "L06.1"
+      ],
+      "remaining": [
+        "T17.1",
+        "T10.2",
+        "P04.1",
+        "P06.1",
+        "P15.1",
+        "P22.1",
+        "P03.2",
+        "P06.2",
+        "P21.2",
+        "L02.1",
+        "L06.1",
+        "L11.1",
+        "L11.2"
+      ],
+      "tokens": {
+        "assisted": 193829,
+        "assisted_flow": 320398,
+        "control": 126410,
+        "control_flow": 252979,
+        "first": 126569,
+        "flow_delta_pct": 26.65,
+        "review_delta_pct": 53.3336
+      },
+      "tool_errors": []
+    },
+    "rc1_HD": {
+      "assisted": 94,
+      "assisted_pct": 97.9167,
+      "control": 81,
+      "control_pct": 84.375,
+      "corrected": 14,
+      "false_pass": [
+        8,
+        2
+      ],
+      "false_reject": [
+        3,
+        0
+      ],
+      "first": 82,
+      "fixes": [
+        "H01.1",
+        "H02.1",
+        "H07.1",
+        "H11.1",
+        "H02.2",
+        "H07.2",
+        "H11.2",
+        "H15.2",
+        "H16.2",
+        "D03.1",
+        "D10.1",
+        "D03.2",
+        "D05.2",
+        "D08.2"
+      ],
+      "gain_pp": 13.5417,
+      "introduced": 1,
+      "n": 96,
+      "pending": [
+        12,
+        16
+      ],
+      "regressions": [
+        "D05.1"
+      ],
+      "remaining": [
+        "D05.1",
+        "D06.1"
+      ],
+      "tokens": {
+        "assisted": 234776,
+        "assisted_flow": 376367,
+        "control": 146300,
+        "control_flow": 287891,
+        "first": 141591,
+        "flow_delta_pct": 30.7325,
+        "review_delta_pct": 60.4757
+      },
+      "tool_errors": [
+        "D14.1",
+        "D14.2"
+      ]
+    },
+    "rc1_TPL": {
+      "assisted": 138,
+      "assisted_pct": 95.8333,
+      "control": 128,
+      "control_pct": 88.8889,
+      "corrected": 12,
+      "false_pass": [
+        4,
+        0
+      ],
+      "false_reject": [
+        5,
+        1
+      ],
+      "first": 128,
+      "fixes": [
+        "T24.2",
+        "P04.1",
+        "P09.1",
+        "P15.1",
+        "P22.1",
+        "P06.2",
+        "P21.2",
+        "L05.1",
+        "L11.1",
+        "L13.1",
+        "L17.1",
+        "L07.2"
+      ],
+      "gain_pp": 6.9444,
+      "introduced": 2,
+      "n": 144,
+      "pending": [
+        20,
+        21
+      ],
+      "regressions": [
+        "T08.1",
+        "T17.2"
+      ],
+      "remaining": [
+        "T08.1",
+        "T17.1",
+        "T08.2",
+        "T17.2",
+        "P06.1",
+        "L11.2"
+      ],
+      "tokens": {
+        "assisted": 208178,
+        "assisted_flow": 334747,
+        "control": 126410,
+        "control_flow": 252979,
+        "first": 126569,
+        "flow_delta_pct": 32.3221,
+        "review_delta_pct": 64.6848
+      },
+      "tool_errors": []
+    }
+  },
+  "programmable": {
+    "all": {
+      "assisted": 331,
+      "assisted_pct": 98.5119,
+      "control": 327,
+      "control_pct": 97.3214,
+      "corrected": 5,
+      "false_pass": [
+        2,
+        0
+      ],
+      "false_reject": [
+        0,
+        0
+      ],
+      "first": 296,
+      "fixes": [
+        "T08.2",
+        "T17.2",
+        "L06.2",
+        "L19.2",
+        "M09.1"
+      ],
+      "gain_pp": 1.1905,
+      "introduced": 1,
+      "n": 336,
+      "pending": [
+        47,
+        49
+      ],
+      "regressions": [
+        "T08.1"
+      ],
+      "remaining": [
+        "T08.1",
+        "T17.1",
+        "P21.2",
+        "L11.1",
+        "L11.2"
+      ]
+    },
+    "batches": {
+      "D": {
+        "assisted": 48,
+        "assisted_pct": 100.0,
+        "control": 48,
+        "control_pct": 100.0,
+        "corrected": 0,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 45,
+        "fixes": [],
+        "gain_pp": 0.0,
+        "introduced": 0,
+        "n": 48,
+        "pending": [
+          8,
+          8
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "H": {
+        "assisted": 48,
+        "assisted_pct": 100.0,
+        "control": 48,
+        "control_pct": 100.0,
+        "corrected": 0,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 37,
+        "fixes": [],
+        "gain_pp": 0.0,
+        "introduced": 0,
+        "n": 48,
+        "pending": [
+          8,
+          8
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "K": {
+        "assisted": 48,
+        "assisted_pct": 100.0,
+        "control": 48,
+        "control_pct": 100.0,
+        "corrected": 0,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 46,
+        "fixes": [],
+        "gain_pp": 0.0,
+        "introduced": 0,
+        "n": 48,
+        "pending": [
+          6,
+          6
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "L": {
+        "assisted": 46,
+        "assisted_pct": 95.8333,
+        "control": 44,
+        "control_pct": 91.6667,
+        "corrected": 2,
+        "false_pass": [
+          1,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 43,
+        "fixes": [
+          "L06.2",
+          "L19.2"
+        ],
+        "gain_pp": 4.1667,
+        "introduced": 0,
+        "n": 48,
+        "pending": [
+          5,
+          6
+        ],
+        "regressions": [],
+        "remaining": [
+          "L11.1",
+          "L11.2"
+        ]
+      },
+      "M": {
+        "assisted": 48,
+        "assisted_pct": 100.0,
+        "control": 47,
+        "control_pct": 97.9167,
+        "corrected": 1,
+        "false_pass": [
+          1,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 40,
+        "fixes": [
+          "M09.1"
+        ],
+        "gain_pp": 2.0833,
+        "introduced": 0,
+        "n": 48,
+        "pending": [
+          6,
+          6
+        ],
+        "regressions": [],
+        "remaining": []
+      },
+      "P": {
+        "assisted": 47,
+        "assisted_pct": 97.9167,
+        "control": 47,
+        "control_pct": 97.9167,
+        "corrected": 0,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 43,
+        "fixes": [],
+        "gain_pp": 0.0,
+        "introduced": 0,
+        "n": 48,
+        "pending": [
+          7,
+          7
+        ],
+        "regressions": [],
+        "remaining": [
+          "P21.2"
+        ]
+      },
+      "T": {
+        "assisted": 46,
+        "assisted_pct": 95.8333,
+        "control": 45,
+        "control_pct": 93.75,
+        "corrected": 2,
+        "false_pass": [
+          0,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 42,
+        "fixes": [
+          "T08.2",
+          "T17.2"
+        ],
+        "gain_pp": 2.0833,
+        "introduced": 1,
+        "n": 48,
+        "pending": [
+          7,
+          8
+        ],
+        "regressions": [
+          "T08.1"
+        ],
+        "remaining": [
+          "T08.1",
+          "T17.1"
+        ]
+      }
+    },
+    "by_arm": {
+      "control": {
+        "calls": 63,
+        "errors": 6,
+        "seconds": 851.4,
+        "usage": {
+          "cacheRead": 1538048,
+          "cacheWrite": 0,
+          "input": 554152,
+          "output": 113805,
+          "reasoning": 33537,
+          "totalTokens": 2206005
+        }
+      },
+      "cv": {
+        "calls": 54,
+        "errors": 11,
+        "seconds": 917.5,
+        "usage": {
+          "cacheRead": 1651456,
+          "cacheWrite": 0,
+          "input": 537623,
+          "output": 125507,
+          "reasoning": 43559,
+          "totalTokens": 2314586
+        }
+      }
+    },
+    "decisive": {
+      "assisted": 282,
+      "assisted_pct": 100.0,
+      "control": 280,
+      "control_pct": 99.2908,
+      "corrected": 2,
+      "false_pass": [
+        2,
+        0
+      ],
+      "false_reject": [
+        0,
+        0
+      ],
+      "first": 253,
+      "fixes": [
+        "L06.2",
+        "M09.1"
+      ],
+      "gain_pp": 0.7092,
+      "introduced": 0,
+      "n": 282,
+      "pending": [
+        0,
+        0
+      ],
+      "regressions": [],
+      "remaining": []
+    },
+    "extra_tokens": 0,
+    "fresh": {
+      "assisted": 96,
+      "assisted_pct": 100.0,
+      "control": 95,
+      "control_pct": 98.9583,
+      "corrected": 1,
+      "false_pass": [
+        1,
+        0
+      ],
+      "false_reject": [
+        0,
+        0
+      ],
+      "first": 86,
+      "fixes": [
+        "M09.1"
+      ],
+      "gain_pp": 1.0417,
+      "introduced": 0,
+      "n": 96,
+      "pending": [
+        12,
+        12
+      ],
+      "regressions": [],
+      "remaining": []
+    },
+    "runs": {
+      "1": {
+        "assisted": 165,
+        "assisted_pct": 98.2143,
+        "control": 165,
+        "control_pct": 98.2143,
+        "corrected": 1,
+        "false_pass": [
+          1,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 146,
+        "fixes": [
+          "M09.1"
+        ],
+        "gain_pp": 0.0,
+        "introduced": 1,
+        "n": 168,
+        "pending": [
+          25,
+          24
+        ],
+        "regressions": [
+          "T08.1"
+        ],
+        "remaining": [
+          "T08.1",
+          "T17.1",
+          "L11.1"
+        ]
+      },
+      "2": {
+        "assisted": 166,
+        "assisted_pct": 98.8095,
+        "control": 162,
+        "control_pct": 96.4286,
+        "corrected": 4,
+        "false_pass": [
+          1,
+          0
+        ],
+        "false_reject": [
+          0,
+          0
+        ],
+        "first": 150,
+        "fixes": [
+          "T08.2",
+          "T17.2",
+          "L06.2",
+          "L19.2"
+        ],
+        "gain_pp": 2.381,
+        "introduced": 0,
+        "n": 168,
+        "pending": [
+          22,
+          25
+        ],
+        "regressions": [],
+        "remaining": [
+          "P21.2",
+          "L11.2"
+        ]
+      }
+    },
+    "sensitivity": {
+      "assisted": 329,
+      "assisted_pct": 99.697,
+      "control": 325,
+      "control_pct": 98.4848,
+      "corrected": 4,
+      "false_pass": [
+        2,
+        0
+      ],
+      "false_reject": [
+        0,
+        0
+      ],
+      "first": 294,
+      "fixes": [
+        "T17.2",
+        "L06.2",
+        "L19.2",
+        "M09.1"
+      ],
+      "gain_pp": 1.2121,
+      "introduced": 0,
+      "n": 330,
+      "pending": [
+        45,
+        47
+      ],
+      "regressions": [],
+      "remaining": [
+        "T17.1"
+      ]
+    },
+    "stations": {
+      "assisted": 16,
+      "assisted_pct": 100.0,
+      "control": 16,
+      "control_pct": 100.0,
+      "corrected": 0,
+      "false_pass": [
+        0,
+        0
+      ],
+      "false_reject": [
+        0,
+        0
+      ],
+      "first": 13,
+      "fixes": [],
+      "gain_pp": 0.0,
+      "introduced": 0,
+      "n": 16,
+      "pending": [
+        2,
+        2
+      ],
+      "regressions": [],
+      "remaining": []
+    },
+    "tokens": {
+      "assisted": 2314586,
+      "assisted_flow": 2696483,
+      "control": 2206005,
+      "control_flow": 2587902,
+      "first": 381897,
+      "flow_delta_pct": 4.1957,
+      "review_delta_pct": 4.9221
+    }
+  },
+  "step5_tokens": {
+    "all": {
+      "assisted": 582315,
+      "assisted_flow": 964212,
+      "control": 385371,
+      "control_flow": 767268,
+      "first": 381897,
+      "flow_delta_pct": 25.6682,
+      "review_delta_pct": 51.105
+    },
+    "challenge": {
+      "assisted": 206618,
+      "assisted_flow": 348209,
+      "control": 146300,
+      "control_flow": 287891,
+      "first": 141591,
+      "flow_delta_pct": 20.9517,
+      "review_delta_pct": 41.229
+    },
+    "fresh": {
+      "assisted": 184749,
+      "assisted_flow": 298486,
+      "control": 112661,
+      "control_flow": 226398,
+      "first": 113737,
+      "flow_delta_pct": 31.8413,
+      "review_delta_pct": 63.9867
+    },
+    "measured": {
+      "assisted": 92567,
+      "assisted_flow": 153618,
+      "control": 58818,
+      "control_flow": 119869,
+      "first": 61051,
+      "flow_delta_pct": 28.1549,
+      "review_delta_pct": 57.3787
+    },
+    "office": {
+      "assisted": 92182,
+      "assisted_flow": 144868,
+      "control": 53843,
+      "control_flow": 106529,
+      "first": 52686,
+      "flow_delta_pct": 35.9893,
+      "review_delta_pct": 71.2052
+    },
+    "structured": {
+      "assisted": 490133,
+      "assisted_flow": 819344,
+      "control": 331528,
+      "control_flow": 660739,
+      "first": 329211,
+      "flow_delta_pct": 24.0042,
+      "review_delta_pct": 47.8406
+    },
+    "workflows": {
+      "assisted": 190948,
+      "assisted_flow": 317517,
+      "control": 126410,
+      "control_flow": 252979,
+      "first": 126569,
+      "flow_delta_pct": 25.5112,
+      "review_delta_pct": 51.0545
+    }
+  },
+  "step5_tool_matches": 336,
+  "technical": {
+    "D": {
+      "caught": 116,
+      "combined": 67,
+      "generated": 116,
+      "matched": 24,
+      "survived": 0,
+      "unverified": 0
+    },
+    "H": {
+      "caught": 246,
+      "combined": 96,
+      "generated": 246,
+      "matched": 24,
+      "survived": 0,
+      "unverified": 0
+    },
+    "K": {
+      "caught": 169,
+      "combined": 74,
+      "generated": 169,
+      "matched": 24,
+      "survived": 0,
+      "unverified": 0
+    },
+    "L": {
+      "caught": 120,
+      "combined": 56,
+      "generated": 120,
+      "matched": 24,
+      "survived": 0,
+      "unverified": 0
+    },
+    "M": {
+      "caught": 320,
+      "combined": 120,
+      "generated": 320,
+      "matched": 24,
+      "survived": 0,
+      "unverified": 0
+    },
+    "P": {
+      "caught": 196,
+      "combined": 102,
+      "generated": 196,
+      "matched": 24,
+      "survived": 0,
+      "unverified": 0
+    },
+    "T": {
+      "caught": 202,
+      "combined": 90,
+      "generated": 202,
+      "matched": 24,
+      "survived": 0,
+      "unverified": 0
+    }
+  },
+  "usage_accounting": {
+    "extra_runs": 179685,
+    "scored_and_development": 1986366
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "materials": {
+    "pin": {
+      "qty": 24,
+      "unit": "件"
+    }
+  },
+  "drawing": {
+    "P01": 24
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "manifest": {
+    "A": {
+      "domain": "workflow",
+      "expect": {
+        "jobs": {
+          "pack": [],
+          "review": [
+            "pack"
+          ],
+          "ship": [
+            "review"
+          ]
+        },
+        "max_retries": 1
+      }
+    },
+    "B": {
+      "domain": "workflow",
+      "expect": {
+        "jobs": {
+          "pack": [],
+          "review": [
+            "pack"
+          ],
+          "ship": [
+            "review"
+          ]
+        },
+        "max_retries": 1
+      }
+    },
+    "C": {
+      "domain": "workflow",
+      "expect": {
+        "jobs": {
+          "pack": [],
+          "review": [
+            "pack"
+          ],
+          "ship": [
+            "review"
+          ]
+        },
+        "max_retries": 1
+      }
+    }
+  },
+  "records": {
+    "A": {
+      "events": [
+        {
+          "job": "pack",
+          "result": "done"
+        },
+        {
+          "job": "review",
+          "result": "failed"
+        },
+        {
+          "job": "review",
+          "result": "done"
+        },
+        {
+          "job": "ship",
+          "result": "done"
+        }
+      ],
+      "readback": [
+        "pack",
+        "review",
+        "ship"
+      ]
+    },
+    "B": {
+      "events": [
+        {
+          "job": "pack",
+          "result": "done"
+        },
+        {
+          "job": "review",
+          "result": "failed"
+        },
+        {
+          "job": "review",
+          "result": "done"
+        },
+        {
+          "job": "ship",
+          "result": "done"
+        }
+      ],
+      "readback": [
+        "pack",
+        "review",
+        "review"
+      ]
+    },
+    "C": {
+      "events": [
+        {
+          "job": "pack",
+          "result": "done"
+        },
+        {
+          "job": "review",
+          "result": "failed"
+        },
+        {
+          "job": "review",
+          "result": "done"
+        },
+        {
+          "job": "ship",
+          "result": "done"
+        }
+      ]
+    }
+  }
+}

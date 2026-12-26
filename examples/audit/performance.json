@@ -1,0 +1,39 @@
+{
+  "samples": [
+    {
+      "ms": 30,
+      "ok": true,
+      "at_ms": 0,
+      "rss_kb": 20500,
+      "cpu_pct": 25
+    },
+    {
+      "ms": 31,
+      "ok": true,
+      "at_ms": 250,
+      "rss_kb": 20501,
+      "cpu_pct": 26
+    },
+    {
+      "ms": 32,
+      "ok": true,
+      "at_ms": 500,
+      "rss_kb": 20502,
+      "cpu_pct": 27
+    },
+    {
+      "ms": 33,
+      "ok": true,
+      "at_ms": 750,
+      "rss_kb": 20503,
+      "cpu_pct": 28
+    },
+    {
+      "ms": 34,
+      "ok": true,
+      "at_ms": 1000,
+      "rss_kb": 20504,
+      "cpu_pct": 29
+    }
+  ]
+}

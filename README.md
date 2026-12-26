@@ -1,26 +1,35 @@
 # JIAYU CodeVerify
 
-JIAYU CodeVerify 是一款 **AI 交付验收插件**。它按原始要求检查合同正文、宣传文案、数据库变更和逐条需求，也能核对代码、CAD 图纸、三维模型和游戏数据，把实测值与目标值逐项对照，列出偏差和待复核项。
+**CodeVerify（CV）是给AI助手用的交付验收插件。** 它按你批准的要求读回成品，复算数据、比对原件、检查交付流程。每轮列出已修复、新增问题和仍缺的证据。适用于代码、合同、表格、网页、CAD、音视频和游戏等交付。
 
-**Step 5 实测**　在[143件合成交付物](benchmarks/quality/README.md)中，独立复审判对140件，使用v0.14.0复审判对142件。正确率 **97.90% → 99.30%**，净增 **1.40个百分点**，误放 **2件 → 0件**。新版发现零件沿Z轴的实体段比总高多了1微米。另一件是双声道音频满幅样本超限，两版工具都查到了，Step 5只在新版辅助的这轮采纳了提示。
+**v0.15.0 预览**　新增[18个专项和6项共用能力](docs/field-audit.md)，共30个专项。支持直接回读XLSX、DOCX和PPTX，单个批次可复核48条结构化记录。原判有分歧时保留原意见，并列出复验依据。
 
-| 使用环境 | 接入方式 |
-|---|---|
-| Mac 和 Windows x64 预览 | [Step Code](docs/clients/step-code.md) · [Codex](docs/clients/codex.md) |
-| Mac 本机 MCP | [Grok Bot](docs/clients/grok-bot.md) · [MiniMax Code](docs/clients/minimax-code.md) · [DeepSeek Harness](docs/clients/deepseek-harness.md) |
-| 手机和技能工作区 | [Step Studio](docs/clients/step-studio.md) · [Amoo](docs/clients/amoo.md) |
+| [168个业务样本](benchmarks/field/README.md) | 普通复审 | CV辅助复审 | 正确率净增 | 纠正 / 改错 |
+|---|---:|---:|---:|---:|
+| **Step 5 · 两组都能编程复算** | 327/336（97.32%） | 331/336（98.51%） | **+1.19个百分点** | 5 / 1 |
+| Step 5 · 普通组自行推算 | 294/336（87.50%） | 329/336（97.92%） | +10.42个百分点 | 38 / 3 |
+| Amoo · 真机 | 165/168（98.21%） | 168/168（100%） | +1.79个百分点 | 3 / 0 |
+| Step Studio · 私有工作区 | 166/168（98.81%） | 168/168（100%） | +1.19个百分点 | 2 / 0 |
+| Grok Bot · 本机连接 | 167/168（99.40%） | 168/168（100%） | +0.60个百分点 | 1 / 0 |
 
-[七端接入教程](docs/clients/README.md) · [各端实测范围与安装后补测](benchmarks/quality/clients.md) · [v0.14.0 发布与下载](https://github.com/JiayuStudio/CodeVerify/releases/tag/v0.14.0)
+Step 5两组都能编程时，加入CV后**误放从2次降至0次**，全流程token增加4.20%。普通组不用外部工具时，加入CV后token增加25.67%。两种对照复用同一批初判，各跑两轮。其余三端的增分都来自3个缺证样本。数据来自真实客户端上的合成业务测试。[下载后逐题查看](benchmarks/field/report.html) · [实验设计与限制](benchmarks/field/README.md)
 
-v0.14.0在Mac上验证了Step Code及三个本机MCP入口，各通过12个样例，拦截37个预设错误。Amoo脚本和Step Studio技能包在Mac上离线复算各93/93，未重测线上会话。Codex核对了插件清单和MCP入口，未做交互验收。Windows x64保留预览标记，见[自动测试](https://github.com/JiayuStudio/CodeVerify/actions/workflows/windows.yml)。
+**Mac、Windows x64预览**　[Step Code](docs/clients/step-code.md) · [Codex](docs/clients/codex.md)　　**Mac本机服务**　[Grok Bot](docs/clients/grok-bot.md) · [MiniMax Code](docs/clients/minimax-code.md) · [DeepSeek Harness](docs/clients/deepseek-harness.md)
 
-桌面端只读检查已授权目录。手机端检查你指定的附件，发送前请确认资料适合交给相应平台处理。
+**手机与技能工作区**　[Step Studio](docs/clients/step-studio.md) · [Amoo](docs/clients/amoo.md)　　[七端接入教程](docs/clients/README.md) · [分端验证范围](benchmarks/field/README.md#七端验证范围)
 
-[下载七端预览套件 v0.14.3](./downloads/JIAYU-CodeVerify-0.14.3.zip) · [SHA-256 校验值](./downloads/SHA256.txt) · [Mac 正式版 v0.10.0](https://github.com/JiayuStudio/CodeVerify/releases/tag/v0.10.0)
+[下载七端预览套件 v0.15.0](./downloads/JIAYU-CodeVerify-0.15.0.zip) · [SHA-256 校验值](./downloads/SHA256.txt) · [已发布版本](https://github.com/JiayuStudio/CodeVerify/releases)
 
 [最近更新](#最近更新) · [实测结果](#实测结果) · [支持范围](#支持范围) · [Mac](#mac) · [Windows](#windows) · [Step Studio](#step-studio) · [Amoo](#amoo) · [首次验收](#首次验收)
 
 ## 最近更新
+
+**v0.15.0 · 从原始要求核对到交付文件**
+
+- **要求和证据**　将批准原文逐条映射到检查项，绑定独立读数，核对跨文件关联。按条件对比上版，区分问题修复与缺证补齐。
+- **实物回读**　Excel逐级复算引用和指定的求和公式，核对隐藏行列和缓存。Word核对指定付款义务，PowerPoint核对母版、图表值和文字框重叠。
+- **复杂业务**　可验浏览器实际操作记录、断线后持久化、任务重试、游戏死路与声画同步等证据。组合反例会在内存中叠加两到三个变化。详见[18项能力与边界](docs/field-audit.md)。
+- **接入验证**　[三份工作流样本](docs/clients/README.md#三件交付复验)可同时复现通过、未通过、待核及两处原判分歧。Windows本版仅做Wine兼容回归。手机CAD依赖需单独核实。
 
 **v0.14.3 · 条件核验范围**
 
@@ -97,6 +106,14 @@ CV 第3轮 · 游戏回放 · 游戏存档.json · 通过
 
 ## 实测结果
 
+### v0.15.0 七组业务验收
+
+Step 5在版本冻结后新建的48个样本上跑两轮。允许双方编程时，普通复审95/96，CV辅助96/96，净增1.04个百分点。普通组自行推算时为85/96到94/96。同期Amoo、Step Studio、Grok Bot各为48/48到48/48。三个界面的前120题使用第一候选版，最后48题使用修正后的版本。七端最新检查器分别回放168件，均与预先登记的答案相符。模型是否采纳另计。
+
+一次巡演试验包括8份结算表、8份付款条款和8份演示稿。某表的缓存金额与批准金额一致，逐行相加却多了1分。演示稿中1%的文字框重叠合格，1.005%超限。允许编程时，CV帮助Step 5纠正了一次对超限文件的误放。详见[每批样本、误放和改错明细](benchmarks/field/README.md)。
+
+桌面服务只读已授权目录，回执可能包含原始字段。手机工作区可能在云端处理附件，发送前请确认资料获准交给相应平台。
+
 ### v0.14.0 实际文件和项目复审
 
 | 样本 | Step 5独立复审 | 旧版辅助 | 新版辅助 |
@@ -142,6 +159,9 @@ Amoo 纠正了两处装配误判，一对分离的四面体被误拒，一对相
 
 | 文件或任务 | 可以核对什么 |
 |---|---|
+| 运行与交付 | [编译与退出、实际网页操作、交付文件、持久化、文件改动、工作流、性能](docs/field-audit.md) |
+| 跨文件与多轮任务 | 批准字段与多个来源关联、物料清单、统计和分组、引文、角色义务、指令变更 |
+| 文件与媒体 | 受限格式的Word付款条款、Excel公式和保存值、演示文稿、PDF版面记录、全片音视频质检与游戏流程 |
 | 明细与账表 | [复合键和列映射](docs/reconcile.md)、凭证、单元格差异、重复、遗漏、Excel汇总范围和合计缓存 |
 | 数据库与需求 | [原表及写后回读](docs/database.md)、重试、回滚、[逐条需求及批准路径](docs/requirements.md) |
 | 合同与文案 | [指定条款、名称、日期、金额和禁用内容](docs/writing.md)，需另核实语义和签署稿 |
@@ -170,7 +190,7 @@ mkdir -m 700 "$HOME/Documents/CodeVerify-Demo" &&
 python3 -IB codeverify-stepcode/prepare.py --project "$HOME/Documents/CodeVerify-Demo"
 ~~~
 
-- **Step Code**　在插件页导入套件内的 `codeverify-lab-0.14.3.zip`，保留内层 ZIP 的压缩状态。
+- **Step Code**　在插件页导入套件内的 `codeverify-lab-0.15.0.zip`，保留内层 ZIP 的压缩状态。
 - **Codex CLI**　在同一终端执行以下两行。
 
 ~~~sh
@@ -204,21 +224,23 @@ codex plugin add codeverify-lab@jiayu-studio
 
 ### Step Studio
 
-1. 下载[共用脚本 .py.txt](./downloads/CodeVerify-Amoo-0.14.3.py.txt)和[Step Studio 接入指令](./downloads/Step-Studio-接入.txt)。
+1. 下载[共用脚本 .py.txt](./downloads/CodeVerify-Amoo-0.15.0.py.txt)和[Step Studio 接入指令](./downloads/Step-Studio-接入.txt)。
 2. 手机端切换到「插件构建器」，点「＋ → 文件」附加脚本，粘贴指令中的手机段落，创建私有插件。实测版本 1.0.4 不接收 ZIP。
-3. 项目名可用 **JyCodeVerify**，插件显示名用 **JyVerify**。在「预览」中核对脚本哈希、自检和实际执行记录，无需上架。[Step Studio 详细教程](docs/clients/step-studio.md)
+3. 项目名可用 **JyCodeVerify**，插件显示名用 **JyVerify**。在私有工作区核验脚本的实际版本和SHA-256。需在手机安装时使用测试二维码。[Step Studio 详细教程](docs/clients/step-studio.md)
 
 ### Amoo
 
-1. 下载[共用脚本 .py.txt](./downloads/CodeVerify-Amoo-0.14.3.py.txt)和[Amoo 接入指令](./downloads/Amoo-接入.txt)。
-2. 在新对话点「＋ → 文件」，把脚本和首次安装指令一起发送。核对字节数、SHA-256 和自检结果。
-3. 另开对话发送「新会话」指令，要求调用已保存的脚本。[Amoo 详细教程](docs/clients/amoo.md)
+1. 下载[共用脚本 .py.txt](./downloads/CodeVerify-Amoo-0.15.0.py.txt)和[Amoo 接入指令](./downloads/Amoo-接入.txt)。
+2. 已有私有测试技能时，在Amoo安装 **JyVerify**。直接用脚本时在新会话先输入安装指令，再点「＋ → 文件」附一次脚本，核对字节数、SHA-256和自检结果。
+3. 另开会话，要求实际调用已安装技能或已保存的脚本，验证0.15.0。[Amoo 详细教程](docs/clients/amoo.md)
 
 手机两端需要可执行命令的 Python 3.11+ 工作区。附件可能由云端处理，只发送获准文件。实测工作区缺少 CAD 依赖，图纸和实体建议在桌面端验收。
 
 ## 首次验收
 
-桌面端按[对应教程](docs/clients/README.md)检查连接并新开会话，让助手调用 `verify_capabilities`。核对版本为 `0.14.3`。用 `--project` 指定项目时应显示 `approved_scope=project`，只授权独立收件箱时应显示 `approved_scope=inbox`。手机端先核对脚本的 `--self-test` 和 `--capabilities`。
+桌面端按[对应教程](docs/clients/README.md)检查连接并新开会话，让助手调用 `verify_capabilities`。核对版本为 `0.15.0`。用 `--project` 指定项目时应显示 `approved_scope=project`，只授权独立收件箱时应显示 `approved_scope=inbox`。手机端先核对脚本的 `--self-test` 和 `--capabilities`。
+
+建议先做[三件交付复验](docs/clients/README.md#三件交付复验)。观察实际回读顺序是否正确，故意重复一次并缺交一次。若只想检查连接，可用下方最小样例。
 
 在已授权的测试目录或收件箱中创建 `sample.json`，内容为 `{"count":37}`。手机端把文件与下列要求一起发送。
 

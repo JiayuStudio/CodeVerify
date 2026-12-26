@@ -2,7 +2,7 @@
 
 保持仓库根目录名为 CodeVerify。市场来源和 ZIP 导入共用 [codeverify-stepcode](codeverify-stepcode/) 下的代码。
 
-1. 核对 [插件清单](codeverify-stepcode/step.plugin.json) 的版本、市场索引和变更说明。用 [开发说明](codeverify-stepcode/README.md) 中的命令在独立测试环境执行全部测试，运行 `python3 -IB benchmarks/quality/replay.py` 核对本版逐件结果与记录，再分别运行 `python3 -IB benchmarks/replay.py` 和 `python3 -IB benchmarks/cad/replay.py`。确认安装包通信测试未跳过。
+1. 核对 [插件清单](codeverify-stepcode/step.plugin.json) 的版本、市场索引和变更说明。用 [开发说明](codeverify-stepcode/README.md) 中的命令在独立测试环境执行全部测试，运行 `python3 -IB benchmarks/field/replay.py` 核对本版逐件结果、原件回读与计分，再执行 `python3 -IB benchmarks/quality/replay.py` 核对历史结果，再分别运行 `python3 -IB benchmarks/replay.py` 和 `python3 -IB benchmarks/cad/replay.py`。确认安装包通信测试未跳过。
 2. 在仓库根目录执行下方命令。脚本使用标准库，按文件清单打包，拒绝覆盖已有的不同内容。产物在 `dist/`。
 3. 解压新套件，按 [首次安装](INSTALL.md) 验证安装、授权、真实工具调用和撤销。再用 [插件源](MARKETPLACE.md) 核对相同的版本与运行结果。
 4. 发布时附上套件和校验文件。视频和字幕须经单独审核授权。仅在附件已公开且链接核验成功后加入文档。
@@ -29,6 +29,12 @@ python3 -IB tools/build_release.py
 5. 仓库预览下载区随版本同步。先将上一版 downloads 目录移到仓库外保留，在源码仓库执行 `python3 -IB tools/preview.py --export`，同步首页、分端教程的版本链接。导出后用 `python3 -IB tools/preview.py` 检验下载件与源码，执行 `python3 -IB benchmarks/clients/replay.py` 重放移动端历史答卷。新版本实测应单独留档。公开前检查清单、压缩成员、提交身份、隐私与许可。
 
 6. 核对 Mac 共用入口的三份教程、命令、配置与技能。使用独立环境执行 `python3 -IB tools/test_macos_mcp.py`。客户端测试另查本机实际加载、版本、正反例、改进卡与授权外拒绝。更新后重新连接，检查是否仍有旧版服务。按实际覆盖记录原生界面、适配层、本地脚本和在线测试。
+
+## 30项专项与真实端验证
+
+- 完整套件和解压副本分别跑`benchmarks/field/replay.py`，查冻结要求、原件字段、判据、实测答卷与用量。每端再做[三件交付复验](docs/clients/README.md#三件交付复验)，核对原判保留、冲突重跑、重复回读和缺证。数据与脚本均须使用本次对应的清单。
+- 每次升级在真实连接重新探测版本。区分单文件脚本、平台封装和服务进程。Studio记录私有构建和脚本摘要，Amoo在新会话确认实际加载，桌面保留逐轮回读和拒绝越界的证据。Windows实机、兼容层、桌面客户端、工具回放分别列示。
+- 需要更新收益数据时，在模型测试前固定批准要求、样本和答案。两组使用同一份初判。先保存普通复审，再保留辅助复审中的纠正、改错、未决、新增开销和失败尝试。工具可用性和会话上下文有差异时分别报告，开发调试和正式统计分开。
 
 ## 四项业务回归
 

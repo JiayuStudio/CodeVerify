@@ -34,6 +34,44 @@ def execute(path, cwd, expected, *args):
     return result
 
 
+def probe_audit_set(entry, cwd, examples, plan, mobile):
+    """Preserve the initial opinion, distinguish a missing log from a duplicate."""
+    task = plan["files"]["workflow"]
+    rule = task["rules"]["audit"]
+    good = json.loads((examples / task["name"]).read_bytes())
+    duplicate = dict(good, readback=["pack", "review", "review"])
+    missing = {"events": good["events"]}
+    records = dict(A=good, B=duplicate, C=missing)
+    manifest = {key: rule for key in records}
+    raw = json.dumps(manifest, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
+    opinions = dict(A="fail", B="pass", C="review")
+    opts = dict(manifest_sha256=hashlib.sha256(raw).hexdigest(), independent=opinions)
+    tutorial = examples.parent / "field"
+    assert json.loads((tutorial / "rules.json").read_bytes()) == dict(audit_set=opts)
+    assert json.loads((tutorial / "workflow.json").read_bytes()) == dict(manifest=manifest, records=records)
+    f = cwd / "本轮回读.json"
+    payload = json.dumps(dict(manifest=manifest, records=records)).encode()
+    f.write_bytes(payload)
+    target = ["--file", f.name] if mobile else ["check", f.name, "--json"]
+    def review():
+        result = execute(entry, cwd, 1, *target, "--brief", "--rules", json.dumps(dict(audit_set=opts)))
+        assert f.read_bytes() == payload and result["report"]["card"]
+        return result["items"][0]
+    item = review()
+    index = item["case_index"]
+    assert index["pass"] == ["A"] and index["fail"] == ["B"] and index["review"] == ["C"]
+    assert index["conflicts"] == index["reproduced"] == ["A", "B"]
+    for key, row in item["verdicts"].items():
+        assert row["independent"] == opinions[key]
+        if key in index["conflicts"]:
+            assert row["secondary"]["method"] == "same_snapshot"
+            assert row["secondary"]["reproduced"] is True
+            assert row["secondary"]["status"] == row["status"]
+    opts["manifest_sha256"] = "0" * 64
+    assert "verdicts" not in review()
+    f.unlink()
+
+
 def probe_project(path, cwd, *, mobile=False):
     # Same plan across CLI, extracted scripts and Windows. One asset is shared.
     a, b = cwd / "routeA.json", cwd / "routeB.json"
@@ -168,6 +206,7 @@ def main():
 
         def probe_domains(entry,mobile):
             probe_reconcile(entry, mobile)
+            probe_audit_set(entry, work, audit_examples, plan, mobile)
             check = dict(op="unordered", path="/clips", value=["M2", "M1"])
             rules = dict(requirements=dict(source={"S":"两份成片各一份"}, checks={"S":check},
                          bindings={"S":dict(path="/clips", items=["M1", "M2"])}))
@@ -220,7 +259,7 @@ def main():
             assert card["round"]==2 and card["changes"]["fixed"]==1 and "3 → 6" in card["card"]
             changed.unlink()
             print(entry.name,"rounds, fix, timeline OK")
-            assert first["file_bits"]==repeat["file_bits"]=="1"*12
+            assert first["file_bits"]==repeat["file_bits"]=="1"*30
             for item in first["files"].values():
                 probes=item["audit"]["mutations"]
                 assert not item["audit"]["reused"] and probes["generated"]==probes["caught"]>=2
@@ -229,7 +268,7 @@ def main():
             wrong["files"]["game"]["rules"]["audit"]["expect"]["initial"]=3
             r=subprocess.run(cmd+["--brief"],cwd=audit_examples,input=json.dumps(wrong).encode(),capture_output=True)
             assert r.returncode==1 and json.loads(r.stdout)["files"]["game"]["status"]=="fail"
-            print(entry.name,"12 domains, wrong balance, incremental stream OK")
+            print(entry.name,"30 domains, wrong balance, incremental stream OK")
         probe_domains(plugin/"portable.py",False)
         probe_project(plugin / "portable.py", work)
         for entry in (skill, unpacked / "scripts/verify.py", phone):

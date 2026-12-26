@@ -1,0 +1,56 @@
+{
+  "runs": [
+    {
+      "view": [
+        390,
+        844
+      ],
+      "steps": [
+        {
+          "action": "fill",
+          "target": "code",
+          "value": "TK02",
+          "ok": true
+        },
+        {
+          "action": "click",
+          "target": "save",
+          "route": "/tickets",
+          "ok": true
+        }
+      ],
+      "after": {
+        "ticket": "TK02"
+      },
+      "reload": true,
+      "errors": 0,
+      "overflow": false
+    },
+    {
+      "view": [
+        1440,
+        900
+      ],
+      "steps": [
+        {
+          "action": "fill",
+          "target": "code",
+          "value": "TK02",
+          "ok": true
+        },
+        {
+          "action": "click",
+          "target": "save",
+          "route": "/tickets",
+          "ok": true
+        }
+      ],
+      "after": {
+        "ticket": "TK02"
+      },
+      "reload": true,
+      "errors": 0,
+      "overflow": false
+    }
+  ]
+}

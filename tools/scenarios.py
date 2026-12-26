@@ -1,4 +1,4 @@
-"""Regenerate the twelve synthetic examples in a new folder."""
+"""Regenerate the thirty synthetic examples in a new folder."""
 
 import json
 import sys

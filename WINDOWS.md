@@ -45,6 +45,10 @@ py -3.13 -IB .\codeverify-stepcode\prepare.py --revoke
 
 ## 验证范围
 
+v0.15.0在Mac上的Wine兼容环境使用Windows x64 Python 3.13.15。195项单元测试中194项通过，跳过1项POSIX专用测试。30个领域示例、182个错误变体及168个业务样本均通过相应回放。本版未在原生Windows上重新验证安装、NTFS权限或客户端界面。
+
+在已授权的独立测试目录中放入[工作流样本](examples/field/workflow.json)，让已连接的客户端使用[批准规则](examples/field/rules.json)执行[三件交付复验](docs/clients/README.md#三件交付复验)。PowerShell逐文件测试时保留UTF-8字节。
+
 - [Windows 自动测试](https://github.com/JiayuStudio/CodeVerify/actions/workflows/windows.yml)检查 Python 安装、两份插件配置对应的 MCP 服务、目录边界和验收算法。桌面客户端的安装界面、企业策略和杀毒软件兼容性仍需在用户电脑确认。
 - 此版本不直接解析 DWG。请从可信 CAD 软件导出 DXF，另行确认转换保真度。CAD 检查在带超时的独立进程中运行，Windows 版未提供 macOS 的系统沙箱。仅使用来源可信的文件。
 - 仓库已发布的 Step 5 数据来自此前测试。离线重算用于校对计分，不能据此推断 Windows 上的新一轮模型收益。
@@ -70,9 +74,9 @@ try {
 
 在 PowerShell 中重新用本版源码准备授权目录并导入新的适配包，检查 verify_capabilities 的 version 和 business 字段。按[四个专项](docs/clients/README.md#业务验收)逐一验证。请使用 UTF-8 保存样本，金额为整数分。检查 SQLite 时只提交关闭后的无 WAL 独立副本。缺少内存反序列化能力会返回未覆盖，可以改用完整回读证据。
 
-## 十二领域与反例
+## 30项专项与反例
 
-用新套件重新生成本机适配包，核对audit.domains有12项，再按[端侧说明](docs/clients/step-code.md)用原始证据走一轮正反例。Windows版可用离线检查、项目清单和反例，桌面Rattle证明请在另有可信环境的支持机器执行。
+用新套件重新生成本机适配包，核对audit.domains有30项，audit_set.max_cases为48，再按[端侧说明](docs/clients/step-code.md)用原始证据走一轮正反例。Windows版可用离线检查、项目清单和反例，桌面Rattle证明请在另有可信环境的支持机器执行。
 
 ## 逐轮报告
 

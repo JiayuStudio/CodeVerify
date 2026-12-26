@@ -1,12 +1,18 @@
-# 0.14.3 七端验收入口
+# 0.15.0 七端验收入口
+
+[本版分端范围、逐题记录与用量](benchmarks/field/README.md) · [三件交付复验](docs/clients/README.md#三件交付复验) · [30个专项](docs/field-audit.md)
+
+在套件根目录执行`python3 -IB benchmarks/field/replay.py`。该命令用独立读取器核实24件原生文件的输入，重跑168件检查、统计1,369个内存反例，并复核四端存档判定。它不会发起模型调用。本版使用的业务资料均为合成样本。实际客户端对话、离线回放和Windows兼容测试分开记录。
+
+以下为共用命令和历史入口。
 
 [三个 Mac 客户端的验证范围和逐项数据](benchmarks/desktop/README.md)。用已安装依赖的 Python 执行 `python3 -IB tools/test_macos_mcp.py`，在临时目录验证三份启动命令、逐轮结果和授权撤销。
 
-本版在codeverify-stepcode目录执行 `python3 -B -m unittest discover -v`。完整依赖环境应运行至少202项。重点见test_reconcile、test_domain_quality、test_cad_quality、test_records_quality。套件测试还会让每个脚本验收同一组[明细](docs/reconcile.md)，检查错误行号、冲突重算和正例反例。Mac MCP另验在同一连接内的修复与重复复查。
+本版在codeverify-stepcode目录执行 `python3 -B -m unittest discover -v`。本版在Mac的Python 3.11和3.13各通过235项。新增检查见`test_fields.py`。重点见test_reconcile、test_domain_quality、test_cad_quality、test_records_quality。套件测试还会让每个脚本验收同一组[明细](docs/reconcile.md)，检查错误行号、冲突重算和正例反例。Mac MCP另验在同一连接内的修复与重复复查。
 
 在codeverify-stepcode下执行 python3 -B -m unittest test_report -v 核对逐轮变化、冲突、缺证据和历史报告。工具测试另覆盖打包入口的实际复测。
 
-在套件根目录执行 python3 -IB tools/test_clients.py。该命令离线验证压缩包、独立重建、桌面及手机入口、十二领域示例、错误存档和逐行增量复验。实际登录的客户端、原生Windows和模型准确率需分开测量。
+在套件根目录执行 python3 -IB tools/test_clients.py。该命令离线验证压缩包、独立重建、桌面及手机入口、30个领域示例、三件工作流分歧及复验、错误存档和逐行增量复验。实际登录的客户端、原生Windows和模型准确率需分开测量。
 
 进入codeverify-stepcode运行 python3 -B -m unittest test_audit -v。覆盖单独构造的错误输入、缺失回读、来源摘要替换、计划与实绩、缓存失效、真实SQLite快照、二进制STL、PCM WAV、XLSX及ZIP。用test_project测试临时项目授权与MCP。可选证明和采集工具见[专项教程](docs/audit.md)。
 

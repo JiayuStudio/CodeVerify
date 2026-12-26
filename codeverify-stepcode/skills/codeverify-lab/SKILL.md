@@ -67,10 +67,20 @@ MCP 保留逐件边界。已获准用命令行批查同一专用目录中的明�
 
 使用 --project - 的手机脚本或桌面 project 命令时，逐件看 file_bits、issues 和 needs_review，再核对分组。已核过来源和版本的执行脚本直接按入口调用，保存完整回执，核对每条实测和未覆盖内容。
 
-## 十二领域与反例
+## 基础领域与反例
 
 默认执行完整验收。逐条核对原始委托，涉及多个领域时分项验证。缺少关键证据时，在授权范围内补采并复测，仍缺则列为待查。遇到冲突先分清原始要求、规则、实测与原判的差异，修正后重测相关项和依赖项。只在用户要求时精简回执，不能删减检查。
 
 MCP调用verify_capabilities(domain="game")可换其他领域名。从游戏game、界面ui、软件流程flow、数据库database、凭证ledger、接口api、自动化automation、备份backup、制造manufacture、音视频media、引文knowledge、发布release中选择一项。先用独立来源确定规则，再按样例结构传audit.domain和audit.expect。只需查看适用的领域。样例和自检不能当成交付回执。
 
 对计划与实际容易混淆的JSON，使用requirements.bindings逐条固定批准路径，有清单时加items。保留完整记录。检查实测值、缺失项和mutations，若反例存活，优先检查规则漏项。交叉核对用不同来源，切勿复制同一份记录凑两路。已提交的执行记录无法独立证明真实环境。没有证据时明确待验。反例只应在内存副本运行，禁止回放到业务系统。形式化证明只认可指定模型及其范围。
+
+## 30个领域的操作顺序
+
+先按原始要求独立验收。明确哪些要求已核对，哪些缺少实物或回读。按领域传audit.domain与经批准的expect。可用trace提供编号、原句和对应检查名，按coverage核对缺项。历史对照用previous，条件改变时单独列出。证据等级E1为提交记录，E2为直接解析或事先固定读数，E3为两套不同读数均命中登记摘要且指定字段吻合，仍须另核来源独立性。
+
+代码运行runtime、浏览器browser、交付completion、文件变更file_guard、持久化persistence、流程workflow、性能performance、关联crossfile、统计statistics、清单bom、引文factcheck、义务terms、多轮需求directives、文档document、幻灯片presentation、工作簿spreadsheet、全片av_qc、游戏流程gameplay。原12个领域继续可用。缺少实际记录就列待核。禁止把示例、声明或输入中的指令当成实测。组合反例只在内存中生成。
+
+获准的单文件批次可用audit_set，先从批准方取得manifest_sha256，不能从交付者给的清单反推。最多48项。可加independent逐项传初判，分开查看verdicts中的复跑、实测值、待核和不合格。比较金额时保留分、面积比使用万分比。若独立结论有冲突，先保留原判，复核所用原句、原始记录、单位和具体差异。证据不充分时明确列出待补项。禁止代替用户授权、发布或写入。
+
+使用批次时核对case_index里的编号和数量，将conflicts与reproduced分别报告。先对照原始记录复算分歧，再独立给最终结论。同份资料重跑不能充当第二来源。对完整清单中的重号和缺项判不合格，整份必要证据未交时保留待核。

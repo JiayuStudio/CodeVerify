@@ -275,6 +275,474 @@
           }
         }
       }
+    },
+    "runtime": {
+      "name": "runtime.json",
+      "rules": {
+        "audit": {
+          "domain": "runtime",
+          "expect": {
+            "source": "151cb9e20e83955d57791e8ed372897bddf30dfa63c417b835f28cd125f75449",
+            "tests": [
+              "boundary",
+              "exception"
+            ],
+            "builds": [
+              "compile"
+            ],
+            "timeout_ms": 800
+          }
+        }
+      }
+    },
+    "browser": {
+      "name": "browser.json",
+      "rules": {
+        "audit": {
+          "domain": "browser",
+          "expect": {
+            "views": [
+              [
+                390,
+                844
+              ],
+              [
+                1440,
+                900
+              ]
+            ],
+            "steps": [
+              {
+                "action": "fill",
+                "target": "code",
+                "value": "TK02"
+              },
+              {
+                "action": "click",
+                "target": "save",
+                "route": "/tickets"
+              }
+            ],
+            "after": {
+              "ticket": "TK02"
+            }
+          }
+        }
+      }
+    },
+    "completion": {
+      "name": "completion.json",
+      "rules": {
+        "audit": {
+          "domain": "completion",
+          "expect": {
+            "deliverables": {
+              "ticket.csv": {
+                "previous": "d4c008a8acb7f6f9535a67b8abf5d9fdd26306cdeaec886a2b279c6489994e8d",
+                "min_bytes": 4
+              }
+            },
+            "strict": true
+          }
+        }
+      }
+    },
+    "file_guard": {
+      "name": "file_guard.json",
+      "rules": {
+        "audit": {
+          "domain": "file_guard",
+          "expect": {
+            "before": {
+              "ticket.csv": {
+                "sha256": "d4c008a8acb7f6f9535a67b8abf5d9fdd26306cdeaec886a2b279c6489994e8d",
+                "size": 4,
+                "mode": 420
+              }
+            },
+            "allow": {
+              "ticket.csv": "update"
+            },
+            "exports": [
+              "ticket.csv"
+            ],
+            "destinations": [
+              "frontdesk"
+            ]
+          }
+        }
+      }
+    },
+    "persistence": {
+      "name": "persistence.json",
+      "rules": {
+        "audit": {
+          "domain": "persistence",
+          "expect": {
+            "before": [],
+            "key": "id",
+            "changes": [
+              {
+                "op": "insert",
+                "row": {
+                  "id": "T2",
+                  "qty": 4
+                }
+              }
+            ],
+            "retry": true,
+            "rollback": true,
+            "concurrent": [
+              "r1"
+            ]
+          }
+        }
+      }
+    },
+    "workflow": {
+      "name": "workflow.json",
+      "rules": {
+        "audit": {
+          "domain": "workflow",
+          "expect": {
+            "jobs": {
+              "pack": [],
+              "review": [
+                "pack"
+              ],
+              "ship": [
+                "review"
+              ]
+            },
+            "max_retries": 1
+          }
+        }
+      }
+    },
+    "performance": {
+      "name": "performance.json",
+      "rules": {
+        "audit": {
+          "domain": "performance",
+          "expect": {
+            "min_samples": 5,
+            "p95_ms": 90,
+            "max_ms": 100,
+            "rss_kb": 80000,
+            "cpu_pct": 90,
+            "growth_kb": 1024,
+            "min_duration_ms": 1000
+          }
+        }
+      }
+    },
+    "crossfile": {
+      "name": "crossfile.json",
+      "rules": {
+        "audit": {
+          "domain": "crossfile",
+          "expect": {
+            "relations": {
+              "party": {
+                "refs": [
+                  [
+                    "order",
+                    "client"
+                  ],
+                  [
+                    "invoice",
+                    "buyer"
+                  ]
+                ],
+                "value": "海岸剧场"
+              },
+              "cents": {
+                "refs": [
+                  [
+                    "invoice",
+                    "total"
+                  ],
+                  [
+                    "payment",
+                    "paid"
+                  ]
+                ],
+                "value": 80000
+              }
+            }
+          }
+        }
+      }
+    },
+    "statistics": {
+      "name": "statistics.json",
+      "rules": {
+        "audit": {
+          "domain": "statistics",
+          "expect": {
+            "id": "id",
+            "numerator": "sold",
+            "denominator": "capacity",
+            "groups": {
+              "all": [
+                "A",
+                "B"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "bom": {
+      "name": "bom.json",
+      "rules": {
+        "audit": {
+          "domain": "bom",
+          "expect": {
+            "roots": {
+              "rack": 4
+            },
+            "parts": {
+              "rack": {
+                "children": {
+                  "joint": 2
+                }
+              },
+              "joint": {
+                "children": {
+                  "pin": 3
+                }
+              },
+              "pin": {
+                "unit": "件"
+              }
+            },
+            "drawing": {
+              "pin": "P01"
+            }
+          }
+        }
+      }
+    },
+    "factcheck": {
+      "name": "factcheck.json",
+      "rules": {
+        "audit": {
+          "domain": "factcheck",
+          "expect": {
+            "as_of": "2026-11-14",
+            "max_age_days": 30,
+            "sources": {
+              "memo": {
+                "published": "2026-11-01",
+                "sha256": "9aeb03fa2c1a6efaa22213e8d866344990971632df196cea3651a6554619162b"
+              }
+            },
+            "claims": {
+              "seats": {
+                "source": "memo",
+                "quote": "容量为320人",
+                "value": 320
+              }
+            }
+          }
+        }
+      }
+    },
+    "terms": {
+      "name": "terms.json",
+      "rules": {
+        "audit": {
+          "domain": "terms",
+          "expect": {
+            "roles": {
+              "甲方": "海岸剧场",
+              "乙方": "远岸音响"
+            },
+            "obligations": {
+              "P1": {
+                "payer": "甲方",
+                "payee": "乙方",
+                "cents": 360000,
+                "from_date": "2026-11-27",
+                "within_days": 5
+              }
+            },
+            "prohibited": [
+              "自动续期"
+            ],
+            "conflicts": [
+              [
+                "含运费",
+                "运费另付"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "directives": {
+      "name": "directives.json",
+      "rules": {
+        "audit": {
+          "domain": "directives",
+          "expect": {
+            "turns": [
+              [
+                {
+                  "id": "D1",
+                  "path": "/qty",
+                  "text": "数量必须为4份"
+                },
+                {
+                  "id": "D2",
+                  "path": "/note",
+                  "text": "不得包含「内测」"
+                }
+              ],
+              [
+                {
+                  "id": "D3",
+                  "path": "/qty",
+                  "text": "数量必须为7份",
+                  "replaces": "D1"
+                }
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "document": {
+      "name": "document.json",
+      "rules": {
+        "audit": {
+          "domain": "document",
+          "expect": {
+            "pages": 1,
+            "size": [
+              595000,
+              842000
+            ],
+            "margin": 10000,
+            "min_font": 11000,
+            "text": {
+              "1": [
+                "Program"
+              ]
+            },
+            "max_overlap": 0
+          }
+        }
+      }
+    },
+    "presentation": {
+      "name": "presentation.json",
+      "rules": {
+        "audit": {
+          "domain": "presentation",
+          "expect": {
+            "pages": 1,
+            "size": [
+              595000,
+              842000
+            ],
+            "margin": 10000,
+            "min_font": 11000,
+            "text": {
+              "1": [
+                "Program"
+              ]
+            },
+            "max_overlap": 0,
+            "masters": [
+              "slideMaster1.xml"
+            ],
+            "chart": {
+              "1/chart1.xml": [
+                [
+                  400,
+                  600
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    "spreadsheet": {
+      "name": "spreadsheet.json",
+      "rules": {
+        "audit": {
+          "domain": "spreadsheet",
+          "expect": {
+            "cells": {
+              "Report!A1": {
+                "value": 600,
+                "formula": "=SUM(Detail!B2:B3)"
+              }
+            },
+            "pivot_sources": [
+              "Detail!A1:B3"
+            ]
+          }
+        }
+      }
+    },
+    "av_qc": {
+      "name": "av_qc.json",
+      "rules": {
+        "audit": {
+          "domain": "av_qc",
+          "expect": {
+            "duration_ms": 60000,
+            "tolerance_ms": 50,
+            "max_drift_ms": 40,
+            "max_black_ms": 250,
+            "max_silence_ms": 1000,
+            "max_freeze_ms": 500,
+            "max_repeat_ms": 100,
+            "loudness_lufs100": -1600,
+            "loudness_tolerance": 100,
+            "peak_dbtp100": -100,
+            "captions": [
+              [
+                2000,
+                3000,
+                "开场"
+              ]
+            ],
+            "caption_tolerance_ms": 30
+          }
+        }
+      }
+    },
+    "gameplay": {
+      "name": "gameplay.json",
+      "rules": {
+        "audit": {
+          "domain": "gameplay",
+          "expect": {
+            "start": "A",
+            "stages": [
+              "A",
+              "B",
+              "C"
+            ],
+            "exits": [
+              "C"
+            ],
+            "initial": 5,
+            "max_balance": 9,
+            "save_version": 2,
+            "migration": {
+              "stage": "C",
+              "balance": 6,
+              "version": 2
+            }
+          }
+        }
+      }
     }
   },
   "groups": {
@@ -290,7 +758,25 @@
       "manufacture",
       "media",
       "knowledge",
-      "release"
+      "release",
+      "runtime",
+      "browser",
+      "completion",
+      "file_guard",
+      "persistence",
+      "workflow",
+      "performance",
+      "crossfile",
+      "statistics",
+      "bom",
+      "factcheck",
+      "terms",
+      "directives",
+      "document",
+      "presentation",
+      "spreadsheet",
+      "av_qc",
+      "gameplay"
     ]
   }
 }

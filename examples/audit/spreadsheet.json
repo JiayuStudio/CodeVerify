@@ -1,0 +1,31 @@
+{
+  "sheets": {
+    "Detail": {
+      "hidden": false,
+      "rows": [],
+      "cols": [],
+      "cells": {
+        "B2": {
+          "value": 400
+        },
+        "B3": {
+          "value": 200
+        }
+      }
+    },
+    "Report": {
+      "hidden": false,
+      "rows": [],
+      "cols": [],
+      "cells": {
+        "A1": {
+          "value": 600,
+          "formula": "=SUM(Detail!B2:B3)"
+        }
+      }
+    }
+  },
+  "pivot_sources": [
+    "Detail!A1:B3"
+  ]
+}

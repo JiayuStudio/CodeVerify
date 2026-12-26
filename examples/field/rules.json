@@ -1,0 +1,10 @@
+{
+  "audit_set": {
+    "manifest_sha256": "9dad441057b807baa9a2453ed9931f29969b6a5280ca9a1d233a8a7ac126c2b8",
+    "independent": {
+      "A": "fail",
+      "B": "pass",
+      "C": "review"
+    }
+  }
+}

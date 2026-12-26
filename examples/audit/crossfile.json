@@ -1,0 +1,20 @@
+{
+  "documents": {
+    "order": {
+      "fields": {
+        "client": "海岸剧场"
+      }
+    },
+    "invoice": {
+      "fields": {
+        "buyer": "海岸剧场",
+        "total": 80000
+      }
+    },
+    "payment": {
+      "fields": {
+        "paid": 80000
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "after": {
+    "ticket.csv": {
+      "sha256": "631a024551c271dca768286c2c7e6b1dd4dff8eadf8db25d9f4c6618e8e8f0d2",
+      "size": 4,
+      "mode": 420
+    }
+  },
+  "events": [
+    {
+      "op": "update",
+      "path": "ticket.csv"
+    },
+    {
+      "op": "send",
+      "path": "ticket.csv",
+      "destination": "frontdesk"
+    }
+  ]
+}

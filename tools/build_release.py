@@ -18,8 +18,12 @@ GUIDES = ("docs/clients/README.md", "docs/clients/step-code.md", "docs/clients/c
           "docs/clients/step-studio.md", "docs/clients/amoo.md",
           "docs/clients/grok-bot.md", "docs/clients/minimax-code.md", "docs/clients/deepseek-harness.md")
 AUDIT_FILES = tuple("examples/audit/"+name+".json" for name in
-                    "plan ui flow database ledger api automation backup game manufacture media knowledge release".split())
+                    "plan ui flow database ledger api automation backup game manufacture media knowledge release runtime browser completion file_guard persistence workflow performance crossfile statistics bom factcheck terms directives document presentation spreadsheet av_qc gameplay".split())
 DOCS = GUIDES + AUDIT_FILES + (
+    "examples/field/workflow.json", "examples/field/rules.json",
+    "benchmarks/field/README.md", "benchmarks/field/cases.zip", "benchmarks/field/replay.py",
+    "benchmarks/field/decisions.csv", "benchmarks/field/usage.json", "benchmarks/field/summary.json",
+    "benchmarks/field/read_office.py", "benchmarks/field/report.html", "benchmarks/field/calculator.json",
     "integrations/macos/minimax-mcp.json", "integrations/macos/deepseek-desktop.yml",
     "integrations/macos/jiayu-codeverify/SKILL.md", "tools/test_macos_mcp.py",
     "benchmarks/quality/clients.md", "benchmarks/quality/clients.json",
@@ -27,7 +31,7 @@ DOCS = GUIDES + AUDIT_FILES + (
     "benchmarks/quality/results.json", "benchmarks/quality/decisions.csv", "benchmarks/quality/speed.json",
     "benchmarks/quality/holdout.py", "benchmarks/quality/extra_domains.py", "benchmarks/quality/paired_speed.py",
     "benchmarks/desktop/README.md", "benchmarks/desktop/results.json", "benchmarks/clients/studio-preview.json",
-    "docs/reports.md","docs/audit.md","tools/prove.py","tools/observe.mjs","tools/capture.py","tools/scenarios.py",
+    "docs/reports.md","docs/audit.md","tools/prove.py","tools/observe.mjs","tools/capture.py","tools/field_capture.py","tools/trusted_probe.py","tools/browser_capture.mjs","docs/field-audit.md","tools/scenarios.py",
     "docs/reconcile.md", "examples/reconcile/approved.json", "examples/reconcile/posted.json",
     "examples/reconcile/mapping.json", "examples/reconcile/wrong.json", "examples/reconcile/rules.json",
     "docs/writing.md", "docs/database.md", "docs/requirements.md",
@@ -46,7 +50,7 @@ DOCS = GUIDES + AUDIT_FILES + (
     "diagrams/distribution.svg", "diagrams/distribution.png",
 )
 DEVELOPMENT = (
-    "test_cad_quality.py", "test_domain_quality.py", "test_records_quality.py", "test_reconcile.py",
+    "test_fields.py", "test_cad_quality.py", "test_domain_quality.py", "test_records_quality.py", "test_reconcile.py",
     "test_report.py","test_audit.py","windows_scope.py", "windows_setup.py", "plugin.json", "mcp.json", "test_enhance.py", "test_review.py",
     ".gitignore", "PRINCIPLES.md", "README.md", "experiment.py", "pack.py",
     "prepare.py", "requirements.txt", "test_billing.py", "test_lab.py",

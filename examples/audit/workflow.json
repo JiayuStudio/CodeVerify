@@ -1,0 +1,25 @@
+{
+  "events": [
+    {
+      "job": "pack",
+      "result": "done"
+    },
+    {
+      "job": "review",
+      "result": "failed"
+    },
+    {
+      "job": "review",
+      "result": "done"
+    },
+    {
+      "job": "ship",
+      "result": "done"
+    }
+  ],
+  "readback": [
+    "pack",
+    "review",
+    "ship"
+  ]
+}

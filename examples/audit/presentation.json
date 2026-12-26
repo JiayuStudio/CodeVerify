@@ -1,0 +1,33 @@
+{
+  "pages": [
+    {
+      "size": [
+        595000,
+        842000
+      ],
+      "boxes": [
+        {
+          "text": "Program",
+          "box": [
+            20000,
+            20000,
+            200000,
+            50000
+          ],
+          "font_pt1000": 18000,
+          "font": "Liberation Sans"
+        }
+      ],
+      "master": "slideMaster1.xml",
+      "charts": {
+        "chart1.xml": [
+          [
+            400,
+            600
+          ]
+        ]
+      },
+      "hidden": false
+    }
+  ]
+}

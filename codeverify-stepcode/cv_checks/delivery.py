@@ -84,7 +84,7 @@ def measure(row, reviewer, inspect, recheck):
         report["dimensions"]=[item["details"]["width"],item["details"]["height"]]
     if cache:
         report["artifact_sha256"] = sha256(cache[0].data).hexdigest()
-    if row["rules"].keys() & {"audit", "requirements", "indexed_review", "reconcile"}:
+    if row["rules"].keys() & {"audit","audit_set", "requirements", "indexed_review", "reconcile"}:
         report["audit"]=item["details"]
     if item["issues"]:
         report["issues"] = item["issues"]

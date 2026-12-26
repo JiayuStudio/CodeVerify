@@ -9,6 +9,25 @@ from hashlib import sha256
 
 LABEL = {"pass": "通过", "fail": "未通过", "review": "待核", "unsupported": "未覆盖"}
 NAMES = dict(
+    audit_set="批量证据",
+    runtime="代码运行",
+    browser="浏览器操作",
+    completion="交付回读",
+    file_guard="文件操作",
+    persistence="持久化",
+    workflow="工作流",
+    performance="性能",
+    crossfile="跨文件核对",
+    statistics="统计口径",
+    bom="物料清单",
+    factcheck="引文核实",
+    terms="合同义务",
+    directives="多轮需求",
+    document="文档版面",
+    presentation="演示文稿",
+    spreadsheet="电子表格",
+    av_qc="成片复核",
+    gameplay="游戏流程",
     ui="界面布局",
     flow="功能流程",
     database="数据库写入",
@@ -34,6 +53,24 @@ NAMES = dict(
     pcm_wave="音频",
 )
 ISSUE_NAMES = dict(
+    runtime="代码运行",
+    browser="浏览器操作",
+    completion="交付回读",
+    file_guard="文件操作",
+    persistence="持久化",
+    workflow="工作流",
+    performance="性能",
+    crossfile="跨文件核对",
+    statistics="统计口径",
+    bom="物料清单",
+    factcheck="引文核实",
+    terms="合同义务",
+    directives="多轮需求",
+    document="文档版面",
+    presentation="演示文稿",
+    spreadsheet="电子表格",
+    av_qc="成片复核",
+    gameplay="游戏流程",
     width="图片宽度",
     height="图片高度",
     size_mm="模型尺寸",
@@ -289,13 +326,23 @@ def attach(result, *, root=None, paths=None, history=None, previous=None):
     seen = 0
     occurrences = Counter()
     mutations = Counter()
+    grades = Counter()
+    coverage = Counter()
+    regressions = Counter()
     multi = len(units) > 1 or project
     for tag, item, spec, path in units:
         details = item.get("details", item.get("audit", {}))
         content = details.get("artifact_sha256") or item.get("artifact_sha256") or ""
         probes = details.get("mutations") or {}
-        for k in ("caught", "generated", "survived", "unverified"):
+        for k in ("caught", "generated", "survived", "unverified", "combined"):
             mutations[k] += probes.get(k, 0)
+        if "evidence_grade" in details:
+            grades[details["evidence_grade"]["level"]] += 1
+        grades.update(details.get("grades",{}))
+        if "coverage" in details:
+            for k in ("linked","total","pass"):
+                coverage[k]+=details["coverage"][k]
+        regressions.update(details.get("regression",{}).get("counts",{}))
         hint = next(
             (ISSUE_NAMES[x["code"]] for x in item.get("issues", []) if x.get("code") in ISSUE_NAMES), ""
         )
@@ -354,6 +401,15 @@ def attach(result, *, root=None, paths=None, history=None, previous=None):
     elif result.get("independent") and result["independent"] != result.get("supplemental"):
         conflict = True
         warnings.append("原判" + LABEL[result["independent"]] + "，专项" + LABEL[result["supplemental"]])
+    for _, item, _, _ in units:
+        index = item.get("details", {}).get("case_index", {})
+        ids = index.get("conflicts", [])
+        if ids:
+            conflict = True
+            listed = "、".join(clean(v, 14) for v in ids[:3]) + ("等" if len(ids) > 3 else "")
+            warnings.append(
+                f"原判分歧 {len(ids)} 项（{listed}），同份证据重验一致 {len(index['reproduced'])} 项，保留原判"
+            )
     if mutations["survived"] or mutations["unverified"]:
         warnings.append(f"反例漏过 {mutations['survived']}，未验证 {mutations['unverified']}")
     retain = size <= MAX_ROWS and len(
@@ -429,6 +485,7 @@ def attach(result, *, root=None, paths=None, history=None, previous=None):
         conflict=conflict,
         source="provided" if previous is not None and old else "live",
         mutations=dict(mutations),
+        coverage=dict(coverage), evidence_grades=dict(grades), regression=dict(regressions),
         snapshot=snapshot,
     )
     report = dict(card=card(report), previous_checksum=old["checksum"] if old else None, **report)
@@ -463,6 +520,18 @@ def card(r):
     prior = f"{r['previous_passed']}/{r['previous_total']} → " if r["previous_total"] else ""
     caption = LABEL[r["status"]]
     lines = [f"CV 第{r['round']}轮 · {r['title']} · {caption}", f"{bar}  {prior}{ok}/{total} 项通过"]
+    extra=[]
+    coverage=r.get("coverage",{})
+    if coverage:
+        extra.append(f"需求覆盖 {coverage['linked']}/{coverage['total']}，满足 {coverage['pass']} 项")
+    g=r.get("evidence_grades",{})
+    if g:
+        extra.append("证据 " + "、".join(k+("×"+str(g[k]) if g[k]>1 else "") for k in sorted(g)))
+    if r.get("regression"):
+        a=r["regression"]
+        extra.append(f"历史回归 {a.get('regressed',0)}，缺项 {a.get('missing',0)}，转好 {a.get('recovered',0)}")
+    if extra:
+        lines.append(" / ".join(extra))
     c = r["changes"]
     metrics = []
     event_count = sum(c.values())

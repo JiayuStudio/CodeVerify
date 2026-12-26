@@ -1,0 +1,40 @@
+{
+  "edges": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "B",
+      "C"
+    ]
+  ],
+  "events": [
+    {
+      "to": "B",
+      "delta": 3,
+      "balance": 8,
+      "reward": "gem"
+    },
+    {
+      "to": "C",
+      "delta": -2,
+      "balance": 6
+    }
+  ],
+  "saved": {
+    "stage": "C",
+    "balance": 6,
+    "version": 2
+  },
+  "loaded": {
+    "stage": "C",
+    "balance": 6,
+    "version": 2
+  },
+  "migration": {
+    "stage": "C",
+    "balance": 6,
+    "version": 2
+  }
+}

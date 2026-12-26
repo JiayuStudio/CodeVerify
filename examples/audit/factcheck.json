@@ -1,0 +1,13 @@
+{
+  "sources": {
+    "memo": "现场核定容量为320人。"
+  },
+  "citations": {
+    "seats": {
+      "source": "memo",
+      "start": 4,
+      "quote": "容量为320人",
+      "value": 320
+    }
+  }
+}
