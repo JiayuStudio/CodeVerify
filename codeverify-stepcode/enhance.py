@@ -4,14 +4,15 @@ import subprocess
 import tempfile
 from cv_checks import contracts, indexed, second, small_mesh, solid
 
-ENHANCED = {"step-5", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna"}
+FOCUSED = {"step-5", "deepseek-v4.1-flash"}
+ENHANCED = FOCUSED | {"gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna"}
 REVIEWERS = ENHANCED | {"unknown", "gpt-6.3-astra"}
 
 
 def specialized(sample, rules, reviewer):
     if indexed.NAME in rules:
-        if reviewer != "step-5":
-            raise ValueError("按编号复验仅用于 Step 5 的独立原判")
+        if reviewer not in FOCUSED:
+            raise ValueError("按编号复验适用于 Step 5 和 DeepSeek V4.1 Flash 的独立原判")
         return indexed.inspect(sample, rules)
     if set(rules).intersection(contracts.FIELDS):
         contracts.validate(sample, rules)
@@ -34,7 +35,7 @@ def geometry(sample, item, reviewer):
     details["solid"] = report
     problem = report.get("bad_vertices") or report["strict_crossings"] == "detected"
     reason = "顶点连接异常或实体穿插" if problem else "尚未排除边界接触或包含"
-    if reviewer == "step-5":
+    if reviewer in FOCUSED:
         audit = small_mesh.audit(sample)
         details["geometry_check"] = audit
         if audit["certified"] is True and not problem:

@@ -1,6 +1,19 @@
-# 0.15.0 七端验收入口
+# 1.0.0 七端验收入口
 
-[本版分端范围、逐题记录与用量](benchmarks/field/README.md) · [三件交付复验](docs/clients/README.md#三件交付复验) · [30个专项](docs/field-audit.md)
+1. 在解压外层目录执行 `python3 -IB tools/quality_demo.py`。包含八个内置演示、精确取件和暂缓时禁止部分输出。对照[演示说明](docs/quality.md)。
+2. 执行 `python3 -IB tools/test_clients.py` 验证分发文件。对[实际使用的入口](docs/clients/README.md#100-候选复验)另做一轮。macOS本地MCP协议可用 `tools/test_macos_mcp.py` 进一步验证。
+3. 在 `codeverify-stepcode` 中用具备套件测试依赖的解释器执行 `python3 -B -m unittest discover -v`。重点关注 `test_quality`、`test_boundaries`、`test_decisions`、`test_contrast` 和 `test_handoff`。
+
+## 1.0.0 验证记录
+
+- macOS的Python 3.11和3.13分别通过319项回归，含CAD扩展。Windows x64 Python 3.13兼容环境通过278项，跳过1项只适用于POSIX的测试。Windows桌面客户端的每个界面流程需单独确认。
+- 七条入口均回放168份既有材料，逐项对上原先独立记录的预期结果。每条入口捕获1369个注入错误，其中605个为组合变化。另逐一实跑8种候选复验与交付操作，包括原稿失败、建议可用、保留待核、整组交付和暂缓。
+- Step Code检查已安装服务。Grok Bot、MiniMax Code、DeepSeek Harness检查各自本机适配入口。Codex在隔离环境验证MCP协议和安装包。Step Studio和Amoo回放各自的分发脚本。这些检查不统计在线模型回复。
+- 在Step Studio私有工作区与Amoo真机另行运行新版。核对1.0.0脚本的SHA-256，30个专项与8项复验自检。两个示例都定位到成本改派和单点计价差异。再用相同24项规则迁移分别完成三轮，两端每轮都达到24/24。同一任务上下文会延续，客户端未提供token。账单或建议金额均为合成案例。
+
+## 历史验收基准
+
+[0.15.0分端范围、逐题记录与用量](benchmarks/field/README.md) · [三件交付复验](docs/clients/README.md#三件交付复验) · [30个专项](docs/field-audit.md)
 
 在套件根目录执行`python3 -IB benchmarks/field/replay.py`。该命令用独立读取器核实24件原生文件的输入，重跑168件检查、统计1,369个内存反例，并复核四端存档判定。它不会发起模型调用。本版使用的业务资料均为合成样本。实际客户端对话、离线回放和Windows兼容测试分开记录。
 

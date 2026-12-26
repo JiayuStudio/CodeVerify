@@ -9,7 +9,10 @@ MEMBERS = ("step.plugin.json", "skills/codeverify-lab/SKILL.md", "start.sh", "po
            "cv_checks/small_mesh.py", "cv_checks/physics.py", "cv_checks/indexed.py", "cv_checks/second.py",
            "cv_checks/delivery.py", "cv_checks/writing.py", "cv_checks/db_audit.py",
            "cv_checks/requirements.py","cv_checks/assurance.py","cv_checks/audit_core.py","cv_checks/trace.py",
-           "cv_checks/office_readback.py","cv_checks/audit_set.py",
+           "cv_checks/office_readback.py","cv_checks/audit_set.py","cv_checks/contrast.py","cv_checks/decisions.py",
+           "cv_checks/quality.py","cv_checks/arithmetic.py","cv_checks/boundaries.py","cv_checks/search.py","cv_checks/allocation.py","cv_checks/handoff.py",
+           "cv_checks/dispatch.py","cv_checks/dispatch_proof.py",
+           "cv_checks/affine_bounds.py","cv_checks/equivalence.py",
            "cv_checks/field_ops.py","cv_checks/field_business.py","cv_checks/field_assets.py","cv_checks/field_samples.py",
            "cv_checks/reconcile.py","cv_checks/domains.py","cv_checks/artifacts.py","cv_checks/samples.py","cv_checks/report.py","cv_checks/timeline.py")
 

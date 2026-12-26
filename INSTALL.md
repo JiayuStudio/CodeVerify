@@ -1,5 +1,7 @@
 # macOS 桌面端安装
 
+安装后核对引擎版本为1.0.0，再按[候选与反例实测](docs/clients/README.md#100-候选复验)从目标客户端读取实际文件。外层套件的[离线演示](docs/quality.md)可先检查Python环境。
+
 使用其他平台时，先看[七端接入指南](docs/clients/README.md)。
 
 使用 Grok Bot、MiniMax Code 或 DeepSeek Harness 时，请按[本机 MCP 共用入口](docs/clients/README.md#mac-共用入口)准备。以下操作针对 Step Code 和 Codex。

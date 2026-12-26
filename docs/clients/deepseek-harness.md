@@ -13,7 +13,13 @@
 
 在输入框键入 `/jiayu-codeverify`，应显示验收技能候选。选择技能后要求调用 `verify_capabilities`，核对版本和授权范围。再用 `verify_check` 跑[正反例](README.md#正反例)并展示每轮 `report.card`。两个工具在桌面注册表中的名称以 `mcp__jiayu-codeverify__` 开头。多件交付物见[项目验收](README.md#项目验收)。
 
-## 0.15.0 工作流与复验
+## 1.0.0 候选复验
+
+在正在使用的桌面配置中调用 `verify_capabilities`，传 `domain="quality-boundary"`。用授权目录中的测试副本和示例规则调用 `verify_check`，核对返回的版本及 `scope`。运行模型和桌面程序分别记录，工作区验通不代表实测了特定模型。
+
+预期看到原稿不合格，数量12933增至12934时总价下降38772。建议还要核实。参见[逐项验证](README.md#100-候选复验)和[分配、计价、判定表与按编号交付](../quality.md)。
+
+## 1.0.0 工作流与复验
 
 在使用desktop配置的会话中执行。先核对Cordis中实际加载的工具名，再传工作流文件名和完整规则。若技能可见而工具不可见，先核查配置所属的运行主机及本地启动路径。
 
@@ -21,7 +27,7 @@
 
 ## 试验明细对账
 
-重新连接后调用verify_capabilities核实版本为0.15.0。将两份合成回读放进现有授权目录，用verify_check分别传入文件名和同一份规则。 参见[原始清单、映射规则和正反例](../reconcile.md)。posted.json应通过并拦截5个反例。wrong.json应未通过，实交第2、3行的net列有误。完整回执可查看locations，复测时展示report.card。不得用交付的回读反推审批数据。
+重新连接后调用verify_capabilities核实版本为1.0.0。将两份合成回读放进现有授权目录，用verify_check分别传入文件名和同一份规则。 参见[原始清单、映射规则和正反例](../reconcile.md)。posted.json应通过并拦截5个反例。wrong.json应未通过，实交第2、3行的net列有误。完整回执可查看locations，复测时展示report.card。不得用交付的回读反推审批数据。
 
 ## 更新与撤销
 

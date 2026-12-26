@@ -21,6 +21,12 @@ async def test_client(server, project, revoke):
         await client.initialize()
         caps = (await client.call_tool("verify_capabilities", {})).structuredContent
         assert caps["approved_scope"] == "project" and ".dwg" not in caps["formats"], caps
+        from test_macos_mcp import probe_quality_mcp
+        async def invoke(name, **args):
+            response = await client.call_tool(name,args)
+            assert not response.isError and response.structuredContent
+            return response.structuredContent
+        await probe_quality_mcp(invoke, project)
 
         async def verify(path, status, conditions=None):
             args = dict(paths=[str(path)], rules=conditions or {})
@@ -50,8 +56,9 @@ def probe():
     project = home / "Work/图块 1"
     import ezdxf
     sys.path.insert(0, str(ROOT / "tools"))
-    from test_clients import probe_project
+    from test_clients import probe_project, probe_quality
     probe_project(SRC / "portable.py", project)
+    probe_quality(SRC / "portable.py", project, False)
     from contextlib import chdir
     from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox
     from OCP.STEPControl import STEPControl_Writer, STEPControl_AsIs

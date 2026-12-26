@@ -107,7 +107,7 @@
 
 提供 `bindings` 时须覆盖全部原始编号。每个编号的 `path` 必须与条件路径一致，省略条件路径时按空路径处理。批准的路径优先，也可通过 `items` 提供独立明细。结果中的 `path_checked` 仅说明两处路径是否一致，无法证明批准材料的来源。
 
-未提供 `bindings` 时，0.15.0会检查同一对象中的对应字段。英文支持完整的计划词 `planned`、`plan`、`expected`、`requested`、`approved` 和实交词 `actual`、`delivered`、`observed`、`output`、`result`、`paid`。可按驼峰、下划线、短横线、点、空格分词。中文支持计划、应交、预计、预期、应收、应付，以及实交、实收、实际、实付、实测。两列只有角色词不同，前后的名称成分要能逐一对应，例如 `requested_qty` 与 `delivered_qty`、`计划数量` 与 `实交数量`。角色判断忽略英文大小写，JSON Pointer仍按原始键名精确查找。
+未提供 `bindings` 时，1.0.0会检查同一对象中的对应字段。英文支持完整的计划词 `planned`、`plan`、`expected`、`requested`、`approved` 和实交词 `actual`、`delivered`、`observed`、`output`、`result`、`paid`。可按驼峰、下划线、短横线、点、空格分词。中文支持计划、应交、预计、预期、应收、应付，以及实交、实收、实际、实付、实测。两列只有角色词不同，前后的名称成分要能逐一对应，例如 `requested_qty` 与 `delivered_qty`、`计划数量` 与 `实交数量`。角色判断忽略英文大小写，JSON Pointer仍按原始键名精确查找。
 
 - 路径为 `/planned/items/0/qty` 时，检查同层的 `actual` 等字段能否继续定位到 `/items/0/qty`。值为 `null` 也算该字段存在。同类型的空对象或空数组可能代表尚未填报，保留待核。
 - 单独的 `plannedQty`、同层的 `actualCost`、其他订单的 `actualQty`，以及只有无关字段的非空实交分支，都不会单凭名称触发待核。自定义字段名和不同层级的对应关系仍需通过批准路径确认。

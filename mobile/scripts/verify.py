@@ -59,7 +59,35 @@ def self_test():
             receipt=inspect(f.parent,f.name,example["rules"])
         probes=receipt.get("items",[{}])[0].get("details",{}).get("mutations",{})
         domains[domain]=receipt.get("status")=="pass" and probes.get("caught",0)>=2 and probes["generated"]==probes["caught"]
-    return dict(status="pass" if ok and all(domains.values()) else "fail", checks=results,domains=domains,scope="self-test")
+    quality = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        root=Path(tmp).resolve()
+        for kind in cv.samples.QUALITY:
+            sample=cv.samples.example(kind)
+            f=root/sample["filename"]
+            data=json.dumps(sample["input"]).encode()
+            f.write_bytes(data)
+            result=inspect(root,f.name,sample["rules"])
+            row=result["items"][0]["details"]["enhancement"]
+            expected="review" if kind=="quality-boundary" else "pass"
+            quality[kind]=(result["status"]=="fail" and row["action"]=="suggest" and
+                           row["proposal_status"]==expected and row["rechecked"] and data==f.read_bytes())
+            if kind=="quality-boundary":
+                quality[kind] &= row["assessments"]["initial"]["errors"][0]["actual_change"]==-38772
+        h=cv.samples.example("handoff")
+        f=root/h["filename"]
+        data=json.dumps(h["input"]).encode()
+        f.write_bytes(data)
+        original=inspect(root,f.name,h["rules"])
+        preview=original["items"][0]["details"]["handoff"]
+        rules=dict(handoff=dict(h["rules"]["handoff"],offer_sha256=preview["offer_sha256"],
+                                select=dict.fromkeys(preview["offers"],"proposal")))
+        selected=inspect(root,f.name,rules)
+        raw=cv.handoff.selected_bytes(selected)
+        quality["handoff"]=(not preview["ready"] and selected["status"]=="pass" and raw is not None and
+                            json.loads(raw).keys()==preview["offers"].keys() and data==f.read_bytes())
+    return dict(status="pass" if ok and all(domains.values()) and all(quality.values()) else "fail",
+                checks=results,domains=domains,quality=quality,scope="self-test")
 
 
 def conditions(raw):
@@ -80,9 +108,10 @@ def main():
     action.add_argument("--self-test", action="store_true")
     action.add_argument("--capabilities", action="store_true")
     action.add_argument("--file")
-    action.add_argument("--example",choices=cv.assurance.SPEC["domains"])
+    action.add_argument("--example",choices=cv.assurance.SPEC["domains"]+cv.samples.SPECIAL)
     action.add_argument("--project", choices=("-",), help="Read an approved project plan from stdin")
     cli.add_argument("--brief",action="store_true")
+    cli.add_argument("--emit-selected",action="store_true")
     cli.add_argument("--stream",action="store_true")
     cli.add_argument("--rules", default="{}")
     cli.add_argument("--independent", choices=("pass", "fail", "review"))
@@ -90,6 +119,8 @@ def main():
     cli.add_argument("--independent-scope", choices=("office_structure",))
     cli.add_argument("--previous", choices=("-",), help="Read the prior JSON receipt from stdin before the plan")
     args = cli.parse_args()
+    if args.emit_selected and not args.file:
+        cli.error("--emit-selected requires --file")
     if args.previous and not (args.file or args.project):
         cli.error("Use --previous - with an actual file or project check")
     previous=cv.report.read_previous(sys.stdin.buffer) if args.previous else None
@@ -113,7 +144,7 @@ def main():
             deps = {n: importlib.util.find_spec(n) is not None for n in ("PIL", "ezdxf", "OCP")}
             deps["dwg2dxf"] = any(os.access(p, os.X_OK) for p in cv.cad.CONVERTERS)
             result = dict(status="pass", scope="dependency-probe", detected=deps,
-                          reporting=cv.report.SPEC, business=cv.BUSINESS, audit=cv.assurance.SPEC, audit_set=cv.audit_set.SPEC, project_cli=cv.delivery.SPEC, max_bytes=cv.MAX_BYTES, max_rule_chars=cv.MAX_RULE_CHARS)
+                          reporting=cv.report.SPEC, business=cv.BUSINESS, audit=cv.assurance.SPEC, audit_set=cv.audit_set.SPEC, quality=cv.quality.SPEC, handoff=cv.handoff.SPEC, project_cli=cv.delivery.SPEC, max_bytes=cv.MAX_BYTES, max_rule_chars=cv.MAX_RULE_CHARS)
         else:
             result = inspect(Path.cwd(), args.file, conditions(args.rules),
                              independent=args.independent, reviewer=args.reviewer,
@@ -123,6 +154,8 @@ def main():
         result = {"status": "unsupported", "summary": "文件不可用或条件无效"}
     if (args.file or args.project) and "report" not in result:
         result=cv.report.attach(result)
+    if args.emit_selected:
+        return cv.emit_selected(result)
     if args.brief and (args.file or args.project):
         result=cv.assurance.brief(result)
     result["version"] = cv.VERSION

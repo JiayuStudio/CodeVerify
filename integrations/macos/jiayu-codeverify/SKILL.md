@@ -3,6 +3,14 @@ name: jiayu-codeverify
 description: 用户要求用CV验收或需要在交付前核对软件输出、合同、数据、图片、CAD与游戏存档时，使用本机CodeVerify只读复测授权目录内的成品。普通问答跳过。
 ---
 
+## 多方案复验与交付
+
+1. 先按委托方核准的要求和原件独立起草，记录原判。编号从批准清单逐字读回，保留前导零。不要照抄格式示例中的编号。只在获准的工作目录使用脱敏验收材料。
+2. 多约束任务优先结合实际工具复算。难题可以增加独立候选和复验轮次。调用 verify_capabilities 并将样例名作为 domain，查看 quality-allocation、quality-dispatch、quality-expression、quality-equivalence、quality-boundary、quality-audit、quality-decisions 或 handoff 的输入格式。样例只供看结构。真实输入的摘要要从已核实版本取得。
+3. 使用 rules.quality，复杂问题优先 budget=deep。临时改派用 dispatch，明确锁定项、旧表、分层配额及优先级，复核下界或容量矛盾，不得自行解锁。分配有明确整数约束时核实每个选项、互斥、成本及附加代价。有独立批准的整数基准时，用equivalence验证公式迁移。仅全域等价才可交付，未证明必须保留待核。计算规则用至少两个不同思路独立起草，让一个候选专查临界值。只有经批准的增量上下限或输出范围才写入 relations 或 output_range。只用确定无误的样本标注期望，候选有分歧时依据返回的 question 找独立的期望值，勿按票数定案。搜索中止仍待核。
+4. 批量审核用 rules.audit_set，分清批准值、实测值和批准值减实测值的差额，重点复核 case_index.recheck。missing_evidence 是缺失观测的两种假设，都不可写回原件或充当实测。确定的违规不能被其他缺失记录抵消。要核对模型所写判定表，按 quality-decisions 复核 missing、unknown、disagreements，错号须回到原清单，不得按行号猜配。报告 subject_status 区分原对象和判定表。
+5. status 评价原稿，建议另看 enhancement.proposal_status。选择已有结果交付时，先预览 rules.handoff，再由你逐项核实并明确用 initial、proposal 或 hold。带回 offer_sha256 和 select。选择阶段只评价所选内容。整组未通过就不输出。在回执 details.handoff 读 ready、content 和 content_sha256，精简回执看 items[].handoff。 取件不代表写入、审批或发送，需按任务授权另行落地并回读。
+
 保留原有独立验收和实测依据。先在jiayu-codeverify服务中调用名称以verify_capabilities结尾的工具，核对版本、授权和支持范围。按需传domain查看专项样例。
 
 用名称以verify_check结尾的工具检查本轮交付物。每次给paths传单个文件组成的数组，rules来自原始要求。缺失的条件不从成品反推。已有独立结论时传independent（pass、fail或review），未收录或不确定的型号用reviewer=unknown。无原判时两项同时省略。

@@ -20,3 +20,4 @@ jobs:
       - run: python -IB tools/preview.py
       - run: python -IB benchmarks/clients/replay.py
       - run: python -IB benchmarks/field/replay.py
+      - run: python -IB tools/quality_demo.py

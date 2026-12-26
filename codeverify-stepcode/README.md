@@ -1,5 +1,7 @@
 # JIAYU CodeVerify · Step Code / Codex
 
+1.0.0支持先独立产出，再用 `rules.quality` 复算多份候选、给出临界输入并核实判定表。多组选择用 `rules.handoff`。通过 `verify_capabilities` 取 `quality-boundary` 示例，或看外层套件的[完整指南](../docs/quality.md)。
+
 准备时指定一个独立的项目文件夹。之后在 Step Code 里照常描述要交付的文件。助手如果识别并采用了验收技能，就能在保存后直接读回成品，核对最初的要求。检查期间不需要复制文件、运行周转脚本或让用户另输检查指令。
 
 插件会把使用说明和只读工具提供给助手。能否主动使用、遇到问题是否修正，仍取决于实际会话。Step Code 自己的审批策略照常生效。

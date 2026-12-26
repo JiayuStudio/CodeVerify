@@ -10,6 +10,8 @@ from hashlib import sha256
 LABEL = {"pass": "通过", "fail": "未通过", "review": "待核", "unsupported": "未覆盖"}
 NAMES = dict(
     audit_set="批量证据",
+    quality="候选复验",
+    handoff="按编号取件",
     runtime="代码运行",
     browser="浏览器操作",
     completion="交付回读",
@@ -277,6 +279,55 @@ def path_key(root, raw):
     return digest(os.path.normcase(os.path.abspath(os.path.join(root, raw))))
 
 
+def candidate_note(rec):
+    """Bounded numbers only. The proposal may still be pending or never adopted."""
+    before = rec["assessments"]["initial"]
+    if rec["kind"] == "equivalence":
+        issue = before["errors"][0] if before["errors"] else {}
+        if issue.get("kind") in ("different", "undefined_candidate"):
+            inputs = ", ".join(f"{key}={v}" for key, v in sorted(issue["input"].items()))
+            actual = issue["actual"] if issue["actual"] is not None else "无法计算"
+            return f"公式差异 · {clean(inputs, 80)}，基准 {issue['expected']}，原稿 {actual}"
+        if before["status"] == "pass":
+            return f"公式迁移 · 已证明 {before['total_inputs']} 组允许输入的整数结果一致"
+        if issue:
+            return rec["next"]
+        return "公式迁移 · 仍有未覆盖区间，暂缓判定"
+    if rec["kind"] == "dispatch":
+        checked = rec["solver"].get("verification", {})
+        if checked.get("kind") == "capacity_cut":
+            return (f"配额矛盾 · 最少需要 {checked['required']}，容量 {checked['capacity']}，"
+                    f"缺口 {checked['deficit']}。未解除任何锁定")
+        if checked.get("kind") == "lower_bound":
+            cost = str(checked["cost"])
+            if before.get("feasible"):
+                cost = str(before["cost"]) + " → " + cost
+            return f"配额改派 · 成本 {cost}，相对旧表改派 {checked['changes']} 项，已核实最优下界"
+        return "配额改派 · 尚未证实最优或无解"
+    if rec["kind"] == "allocation":
+        if rec.get("cost_reduction",0)>0:
+            return f"建议方案成本 {before['cost']} → {rec['proposal']['cost']}，可减少 {rec['cost_reduction']}"
+        if rec.get("penalty_reduction",0)>0:
+            return f"成本相同 · 建议方案附加代价 {before['penalty']} → {rec['proposal'].get('penalty',0)}"
+        if rec["solver"]["state"]=="incomplete":
+            return "已达搜索上限，尚未证明最优或无解"
+    if rec["kind"] == "expression":
+        issue = next(iter(before["errors"]),None)
+        if type(issue) is dict and issue.get("rule")=="change":
+            var=issue["variable"]
+            return (f"增量反例 · {clean(var, 18)} {issue['input'][var]} → {issue['other_input'][var]}，"
+                    f"输出 {issue['actual']} → {issue['other_actual']}")
+        if "question" in rec:
+            return "候选在未标注输入上给出不同答案，请核对一条期望值"
+        total=rec["work"]["approved_rows"]
+        if rec.get("rechecked") and before["matched"] < total:
+            return f"批准样例 · 原稿 {before['matched']}/{total}，建议稿 {total}/{total}"
+    if rec["kind"]=="decisions":
+        return (f"原稿编号 · 缺少 {len(before['missing'])}，多出 {before['unknown_count']}，"
+                f"无效 {len(before['invalid'])}，判定冲突 {len(before['disagreements'])}")
+    return ""
+
+
 def attach(result, *, root=None, paths=None, history=None, previous=None):
     project = "files" in result
     items = result.get("items") or []
@@ -488,6 +539,44 @@ def attach(result, *, root=None, paths=None, history=None, previous=None):
         coverage=dict(coverage), evidence_grades=dict(grades), regression=dict(regressions),
         snapshot=snapshot,
     )
+    # A suggestion is not a change to a user's file. Show counts, never echo a candidate body.
+    gaps = []
+    for _, item, _, _ in units:
+        details = item.get("details", item.get("audit", {}))
+        gaps.extend(row["missing_evidence"] for row in [details, *details.get("verdicts", {}).values()]
+                    if row.get("missing_evidence"))
+    if gaps:
+        report["missing_evidence"] = dict(count=len(gaps), next=clean(gaps[0]["question"], 72))
+    choices = [item.get("details", item.get("audit", {})).get("enhancement")
+               for _, item, _, _ in units]
+    choices = [rec for rec in choices if rec]
+    if choices:
+        report["choices"] = dict(
+            compared=sum(len(rec["assessments"]) for rec in choices),
+            retained=sum(rec["action"] == "retain" for rec in choices),
+            proposed=sum(rec["action"] == "suggest" for rec in choices),
+            unresolved=sum(rec["proposal_status"] == "review" for rec in choices),
+        )
+        if len(choices)==1:
+            note = candidate_note(choices[0])
+            if note:
+                report["candidate_note"] = note
+    handoffs = [item.get("details", item.get("audit", {})).get("handoff") for _, item, _, _ in units]
+    subject_states = Counter()
+    for rec in choices:
+        subject_states.update(rec.get("subject_counts", {}))
+    for bundle in handoffs:
+        if bundle:
+            for offer in bundle["offers"].values():
+                subject_states.update(offer.get("subject_counts", {}))
+    if subject_states:
+        report["subject_states"] = dict(subject_states)
+    if any(handoffs):
+        report["handoff"] = dict(
+            bundles=sum(1 for x in handoffs if x),
+            ready=sum(1 for x in handoffs if x and x["ready"]),
+            replacements=sum(sum(v=="proposal" for v in x.get("decisions",{}).values()) for x in handoffs if x and x["ready"]),
+        )
     report = dict(card=card(report), previous_checksum=old["checksum"] if old else None, **report)
     report["receipt"] = digest(report)
     return dict(report=report, **result)
@@ -520,6 +609,20 @@ def card(r):
     prior = f"{r['previous_passed']}/{r['previous_total']} → " if r["previous_total"] else ""
     caption = LABEL[r["status"]]
     lines = [f"CV 第{r['round']}轮 · {r['title']} · {caption}", f"{bar}  {prior}{ok}/{total} 项通过"]
+    if "handoff" in r:
+        h = r["handoff"]
+        lines.append(f"按编号取件 · {h['ready']}/{h['bundles']} 组可用，选取建议 {h['replacements']} 项，未写入")
+    if "missing_evidence" in r:
+        gap = r["missing_evidence"]
+        lines.append(f"待核 {gap['count']} 项 · 缺失数据会改变结论。{gap['next']}")
+    if "subject_states" in r:
+        s = r["subject_states"]
+        lines.append(f"判定表单独计分 · 被审对象通过 {s.get('pass', 0)}，不合格 {s.get('fail', 0)}，待核 {s.get('review', 0)}")
+    if "choices" in r:
+        c = r["choices"]
+        lines.append(f"原稿计分 · 核对 {c['compared']} 份，保留 {c['retained']}，建议替换 {c['proposed']}，待核 {c['unresolved']}，未写入")
+        if r.get("candidate_note"):
+            lines.append(r["candidate_note"])
     extra=[]
     coverage=r.get("coverage",{})
     if coverage:

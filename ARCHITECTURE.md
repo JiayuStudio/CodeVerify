@@ -1,5 +1,15 @@
 # 从 Step 5 的一次工具调用到一份验收结果
 
+## 1.0.0 用可重放的验证改进交付
+
+- [quality](codeverify-stepcode/cv_checks/quality.py) 核对批准需求摘要与候选集合，分别返回原稿、建议与仍需核验的条件。检查与取件都沿用授权入口，无需联网、模型权重或新增数学库。
+- [allocation](codeverify-stepcode/cv_checks/allocation.py) 在整数约束内计算，先用支配消除、资源界与投影缩小搜索范围，再用整数下界剪枝。可行解、已证明最优与尚未完成区分报告。
+- [dispatch](codeverify-stepcode/cv_checks/dispatch.py) 求解带上下限的分层配额。用带势函数的最小费用流，整数权重严格分开主次目标。[dispatch_proof](codeverify-stepcode/cv_checks/dispatch_proof.py) 重新读取给定报价、旧表与上下限，直接复核可行解及全局下界，或核实容量割集。验证时无需访问求解图。
+- [arithmetic](codeverify-stepcode/cv_checks/arithmetic.py) 只解释受限整数表达式。[boundaries](codeverify-stepcode/cv_checks/boundaries.py) 定位组合分支和取整临界点。[search](codeverify-stepcode/cv_checks/search.py) 根据批准的样例、范围和增量筛选候选，标明覆盖边界。
+- [equivalence](codeverify-stepcode/cv_checks/equivalence.py) 仅在有获准计算基准时做全域对照。[affine_bounds](codeverify-stepcode/cv_checks/affine_bounds.py) 对每个子区间共享符号项，在确定分支和已定义运算上推导差值上下界。覆盖不全、基准错误均不会据此通过。
+- [contrast](codeverify-stepcode/cv_checks/contrast.py) 比较缺证下的两种假设，不改观测。[decisions](codeverify-stepcode/cv_checks/decisions.py) 重算原始判定表，按原编号核验。未知编号不猜映射。
+- [handoff](codeverify-stepcode/cv_checks/handoff.py) 先按批准清单预览，再按明确选择复算和读回。暂缓或冲突未解时禁止整批取件。回执不代替文件落地、对外发送或审批。参见[接口与示例](docs/quality.md)。
+
 ## 0.15.0 从原始要求到逐案回执
 
 [入口](codeverify-stepcode/portable.py)先按目录授权和文件类型读取。办公原件由[受限读取器](codeverify-stepcode/cv_checks/office_readback.py)解析，浏览器、运行时和全片质检等使用经授权另行采集的记录。MCP不执行被验附件。[专项分派](codeverify-stepcode/cv_checks/domains.py)区分[运行和交付](codeverify-stepcode/cv_checks/field_ops.py)、[业务关联](codeverify-stepcode/cv_checks/field_business.py)及[文档、媒体和游戏](codeverify-stepcode/cv_checks/field_assets.py)。

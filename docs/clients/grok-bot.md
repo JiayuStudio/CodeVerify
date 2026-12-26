@@ -21,7 +21,13 @@ exec /bin/sh "$HOME/.stepcode/plugins/codeverify-lab/start.sh"
 
 核对版本和授权范围，应能看到 `verify_capabilities` 与 `verify_check`。用[正反例](README.md#正反例)核对成品，每轮展示 `report.card`。多件交付物见[项目验收](README.md#项目验收)。若只有界面连接标记，没有检查回执，仍需核对实际调用。
 
-## 0.15.0 工作流与复验
+## 1.0.0 候选复验
+
+在连接器可用的新对话中，先读取 `verify_capabilities(domain="quality-boundary")`。用Mac上获准目录里的 `probe.json` 和原规则调用 `verify_check`。对照连接器实际回执，聊天附件不会自动成为Mac上的授权文件。
+
+预期看到原稿不合格，数量12933增至12934时总价下降38772。建议还要核实。参见[逐项验证](README.md#100-候选复验)和[分配、计价、判定表与按编号交付](../quality.md)。
+
+## 1.0.0 工作流与复验
 
 在工具详情确认允许调用这台电脑的只读服务。刷新工具后仍可能挂着旧进程。若返回旧版本，待进行中的任务完成后断开并重新连接该插件，再开新会话核对版本和上限。用原生`verify_check`回读实际文件并比对摘要。
 
@@ -29,7 +35,7 @@ exec /bin/sh "$HOME/.stepcode/plugins/codeverify-lab/start.sh"
 
 ## 试验明细对账
 
-重新连接后调用verify_capabilities核实版本为0.15.0。将两份合成回读放进现有授权目录，用verify_check分别传入文件名和同一份规则。 参见[原始清单、映射规则和正反例](../reconcile.md)。posted.json应通过并拦截5个反例。wrong.json应未通过，实交第2、3行的net列有误。完整回执可查看locations，复测时展示report.card。不得用交付的回读反推审批数据。
+重新连接后调用verify_capabilities核实版本为1.0.0。将两份合成回读放进现有授权目录，用verify_check分别传入文件名和同一份规则。 参见[原始清单、映射规则和正反例](../reconcile.md)。posted.json应通过并拦截5个反例。wrong.json应未通过，实交第2、3行的net列有误。完整回执可查看locations，复测时展示report.card。不得用交付的回读反推审批数据。
 
 ## 更新与撤销
 

@@ -20,6 +20,7 @@ GUIDES = ("docs/clients/README.md", "docs/clients/step-code.md", "docs/clients/c
 AUDIT_FILES = tuple("examples/audit/"+name+".json" for name in
                     "plan ui flow database ledger api automation backup game manufacture media knowledge release runtime browser completion file_guard persistence workflow performance crossfile statistics bom factcheck terms directives document presentation spreadsheet av_qc gameplay".split())
 DOCS = GUIDES + AUDIT_FILES + (
+    "docs/quality.md", "tools/quality_demo.py",
     "examples/field/workflow.json", "examples/field/rules.json",
     "benchmarks/field/README.md", "benchmarks/field/cases.zip", "benchmarks/field/replay.py",
     "benchmarks/field/decisions.csv", "benchmarks/field/usage.json", "benchmarks/field/summary.json",
@@ -50,6 +51,9 @@ DOCS = GUIDES + AUDIT_FILES + (
     "diagrams/distribution.svg", "diagrams/distribution.png",
 )
 DEVELOPMENT = (
+    "test_dispatch.py",
+    "test_equivalence.py",
+    "test_quality.py", "test_handoff.py", "test_contrast.py", "test_decisions.py", "test_boundaries.py",
     "test_fields.py", "test_cad_quality.py", "test_domain_quality.py", "test_records_quality.py", "test_reconcile.py",
     "test_report.py","test_audit.py","windows_scope.py", "windows_setup.py", "plugin.json", "mcp.json", "test_enhance.py", "test_review.py",
     ".gitignore", "PRINCIPLES.md", "README.md", "experiment.py", "pack.py",
@@ -84,7 +88,7 @@ def build():
     for page in ("README.md", *GUIDES):
         prefix = "./" if page == "README.md" else "../../"
         text = items[page].decode()
-        label = "七端预览套件 " + ("v" if page == "README.md" else "") + version
+        label = "七端套件 " + ("v" if page == "README.md" else "") + version
         text = text.replace(f"[下载{label}]({prefix}downloads/JIAYU-CodeVerify-{version}.zip)", label)
         items[page] = text.replace(prefix + "downloads/", prefix).encode()
     for name in pack.MEMBERS + DEVELOPMENT:

@@ -12,7 +12,7 @@ cd examples/audit
 python3 -IB ../../codeverify-stepcode/portable.py project --brief < plan.json
 ~~~
 
-确认版本为0.15.0。全套通过时file_bits包含30个1。单项条件和证据结构见[批准清单](../examples/audit/plan.json)。可以在副本中把runtime.json的exit从0改为1，再执行一次。观察退出码、runtime对应位、待核项和每轮的report.card。示例是合成数据，不能当成真实任务的运行证据。
+确认版本为1.0.0。全套通过时file_bits包含30个1。单项条件和证据结构见[批准清单](../examples/audit/plan.json)。可以在副本中把runtime.json的exit从0改为1，再执行一次。观察退出码、runtime对应位、待核项和每轮的report.card。示例是合成数据，不能当成真实任务的运行证据。
 
 ## 选用新专项
 

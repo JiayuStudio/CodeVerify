@@ -61,6 +61,11 @@ def probe_audit_set(entry, cwd, examples, plan, mobile):
     index = item["case_index"]
     assert index["pass"] == ["A"] and index["fail"] == ["B"] and index["review"] == ["C"]
     assert index["conflicts"] == index["reproduced"] == ["A", "B"]
+    assert index["missing_evidence"] == ["C"]
+    contrast = item["verdicts"]["C"]["missing_evidence"]
+    assert contrast["hypothetical"] and contrast["observed_status"] == "review"
+    assert [v["outcome"] for v in contrast["alternatives"]] == ["pass", "fail"]
+    assert item["verdicts"]["B"]["basis"]["confirmed_failures"] >= 1
     for key, row in item["verdicts"].items():
         assert row["independent"] == opinions[key]
         if key in index["conflicts"]:
@@ -70,6 +75,55 @@ def probe_audit_set(entry, cwd, examples, plan, mobile):
     opts["manifest_sha256"] = "0" * 64
     assert "verdicts" not in review()
     f.unlink()
+
+
+def probe_quality(entry, cwd, mobile):
+    """Exercise each shipping entry. Candidate identity and output bytes must survive."""
+    sample_action = "--example" if mobile else "example"
+    p = cwd / "review-quality.json"
+    target = ["--file", p.name] if mobile else ["check", p.name]
+    try:
+        for key in ("quality-allocation", "quality-dispatch", "quality-expression", "quality-equivalence", "quality-audit", "quality-decisions", "quality-boundary", "handoff"):
+            sample = execute(entry, cwd, 0, sample_action, key)
+            assert sample["scope"] == "synthetic_example"
+            data = json.dumps(sample["input"],ensure_ascii=False).encode()
+            p.write_bytes(data)
+            args = ["--rules", json.dumps(sample["rules"])]
+            out = execute(entry,cwd,1,*target,*args,"--brief")
+            assert p.read_bytes() == data and out["report"]["card"]
+            part = out["items"][0]
+            if key != "handoff":
+                row = part["enhancement"]
+                expected = "review" if key=="quality-boundary" else "pass"
+                assert (row["original_status"],row["action"],row["proposal_status"]) == ("fail","suggest",expected)
+                if key=="quality-boundary":
+                    assert row["assessments"]["initial"]["errors"][0]["actual_change"]==-38772
+                assert row["rechecked"] and not row["applied"]
+                if key == "quality-decisions":
+                    assert row["proposal"] == {"R17":"pass","R18":"fail","R21":"review"}
+                    assert out["report"]["subject_states"] == {"pass":1,"fail":1,"review":1}
+                continue
+            preview = part["handoff"]
+            assert not preview["ready"] and not preview["applied"]
+            choices=dict.fromkeys(preview["offers"],"proposal")
+            rules = dict(handoff=dict(sample["rules"]["handoff"],offer_sha256=preview["offer_sha256"],select=choices))
+            receipt = execute(entry,cwd,0,*target,"--rules",json.dumps(rules),"--brief")
+            h=receipt["items"][0]["handoff"]
+            def emit(rc):
+                cmd=[sys.executable,"-IB",str(entry),*target,"--rules",json.dumps(rules),"--emit-selected"]
+                result=subprocess.run(cmd,cwd=cwd,capture_output=True,stdin=subprocess.DEVNULL,timeout=60)
+                assert result.returncode==rc and p.read_bytes()==data and result.stderr
+                return result.stdout
+            raw=emit(0)
+            assert json.loads(raw)==h["content"] and hashlib.sha256(raw).hexdigest()==h["content_sha256"]
+            choices["staff"]="hold"
+            assert emit(2)==b""
+            choices["staff"]="proposal"
+            rules["handoff"]["offer_sha256"]="0"*64
+            assert emit(2)==b""
+    finally:
+        p.unlink(missing_ok=True)
+    print(entry.name, "quality, missing evidence, exact-byte handoff and refusal OK")
 
 
 def probe_project(path, cwd, *, mobile=False):
@@ -207,6 +261,7 @@ def main():
         def probe_domains(entry,mobile):
             probe_reconcile(entry, mobile)
             probe_audit_set(entry, work, audit_examples, plan, mobile)
+            probe_quality(entry, work, mobile)
             check = dict(op="unordered", path="/clips", value=["M2", "M1"])
             rules = dict(requirements=dict(source={"S":"两份成片各一份"}, checks={"S":check},
                          bindings={"S":dict(path="/clips", items=["M1", "M2"])}))

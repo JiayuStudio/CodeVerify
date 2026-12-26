@@ -84,7 +84,7 @@ def measure(row, reviewer, inspect, recheck):
         report["dimensions"]=[item["details"]["width"],item["details"]["height"]]
     if cache:
         report["artifact_sha256"] = sha256(cache[0].data).hexdigest()
-    if row["rules"].keys() & {"audit","audit_set", "requirements", "indexed_review", "reconcile"}:
+    if row["rules"].keys() & {"audit","audit_set", "requirements", "indexed_review", "reconcile", "quality", "handoff"}:
         report["audit"]=item["details"]
     if item["issues"]:
         report["issues"] = item["issues"]
@@ -111,6 +111,11 @@ def measure(row, reviewer, inspect, recheck):
             report.update(status="review", bit="?")
     report["needs_review"] = (report["conflict"] or report["status"] in ("review", "unsupported")
                               or "?" in prior or report["bit"] == "?" or bool(report.get("unanswered")))
+    if report["needs_review"] and "handoff" in details:
+        from .handoff import block_conflict
+        if block_conflict(details, "review"):
+            report.update(status="review",bit="?",summary="原判或证据仍有分歧，暂不输出")
+            report.pop("technical_pass",None)
     return report
 
 

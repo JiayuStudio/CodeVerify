@@ -1,5 +1,7 @@
 # Windows 安装与试用
 
+在外层解压目录执行 `py -3.13 -IB tools/quality_demo.py` 验证引擎。再从[Step Code](docs/clients/step-code.md)或[Codex](docs/clients/codex.md)创建会话，取 `quality-boundary` 并复算同一份测试文件。核对版本1.0.0及真实目录授权。Wine中的脚本验证不能代替原生Windows安装与权限验收。
+
 当前为 Windows 预览版。目标环境为 Windows x64、Python 3.13 x64、本地 NTFS 磁盘。Step Code 和 Codex 共用同一份授权，每次只开放一个文件夹。无需 WSL、Git Bash 或管理员权限。
 
 ## 安装
@@ -75,6 +77,8 @@ try {
 在 PowerShell 中重新用本版源码准备授权目录并导入新的适配包，检查 verify_capabilities 的 version 和 business 字段。按[四个专项](docs/clients/README.md#业务验收)逐一验证。请使用 UTF-8 保存样本，金额为整数分。检查 SQLite 时只提交关闭后的无 WAL 独立副本。缺少内存反序列化能力会返回未覆盖，可以改用完整回读证据。
 
 ## 30项专项与反例
+
+v1.0.0在Wine兼容环境使用Windows x64 Python 3.13.15，279项测试通过278项，1项POSIX专用测试跳过。中文路径、范围限制、30个专项与8项复验都已测试。实际Windows系统的自动测试与桌面应用内手动操作分开记录。
 
 用新套件重新生成本机适配包，核对audit.domains有30项，audit_set.max_cases为48，再按[端侧说明](docs/clients/step-code.md)用原始证据走一轮正反例。Windows版可用离线检查、项目清单和反例，桌面Rattle证明请在另有可信环境的支持机器执行。
 

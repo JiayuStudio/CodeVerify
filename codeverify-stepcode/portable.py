@@ -28,7 +28,7 @@ import project_scope as access
 import billing_check
 import puzzle_check
 import enhance
-from cv_checks import cad, delivery, writing, db_audit, requirements, assurance, samples, report, reconcile, audit_set
+from cv_checks import cad, delivery, writing, db_audit, requirements, assurance, samples, report, reconcile, audit_set, quality, handoff
 from types import SimpleNamespace
 
 
@@ -588,11 +588,11 @@ class Sample:
         return io.BytesIO(self.data)
 
 
-VERSION = "0.15.0"
+VERSION = "1.0.0"
 
 
 def capabilities():
-    return dict(version=VERSION, edition="portable", reporting=report.SPEC, project_cli=delivery.SPEC, business=BUSINESS, audit=assurance.SPEC, audit_set=audit_set.SPEC,
+    return dict(version=VERSION, edition="portable", reporting=report.SPEC, project_cli=delivery.SPEC, business=BUSINESS, audit=assurance.SPEC, audit_set=audit_set.SPEC, quality=quality.SPEC, handoff=handoff.SPEC,
                 reviewer_source="self_reported", max_rule_chars=MAX_RULE_CHARS,
                 reviewers=sorted(enhance.REVIEWERS), contracts=enhance.contracts.FIELDS,
                 indexed_review=enhance.indexed.SPEC, solid="二进制 STL 专项",
@@ -798,6 +798,14 @@ def inspect(raw, rules, scope, reviewer=None, snapshot_cache=None):
             if snapshot_cache is not None:
                 snapshot_cache.append(sample)
         try:
+            if "handoff" in rules:
+                if len(rules)!=1:
+                    raise Unavailable("按编号取件使用单独的handoff条件")
+                return handoff.check(sample,rules["handoff"],VERSION)
+            if "quality" in rules:
+                if len(rules)!=1:
+                    raise Unavailable("候选验证使用单独的quality条件")
+                return quality.check(sample,rules["quality"],VERSION)
             if "audit_set" in rules:
                 if len(rules)!=1:
                     raise Unavailable("批量核验仅接收一份audit_set清单")
@@ -885,6 +893,8 @@ def _check(paths, rules, scope, independent, reviewer, independent_scope):
     except (ValueError, TypeError, RecursionError):
         valid = False
     if not valid:
+        if reviewer is not None and independent is None:
+            return dict(status="unsupported", summary="reviewer需同时提供真实独立原判independent。尚无原判时请省略这两个字段。",items=[])
         return dict(status="unsupported", summary="请传 1 到 8 个文件，指定条件时逐个提交有效 JSON 对象，序列化后最多 4096 字符。", items=[])
     items = []
     for raw in paths:
@@ -925,12 +935,14 @@ def _check(paths, rules, scope, independent, reviewer, independent_scope):
             state = next(k for k in ("fail","unsupported","review","pass") if k in (independent,state))
     summary = LABELS[state]
     details = item["details"]
+    if handoff.block_conflict(details,state):
+        item["summary"] = "仍有独立验收分歧，暂不输出整组内容"
     if "indexed_review" in rules and "object_status" in details:
         result.update(enhance.indexed.verdict(details))
         summary = "综合：" + summary + " · " + enhance.indexed.describe(details)
         if details["object_status"] == "pass" and state != "pass":
             summary += " · 请核对原判或未决项，勿仅凭综合状态修改对象"
-    elif rules.keys() & {"audit","audit_set","reconcile"}:
+    elif rules.keys() & {"audit","audit_set","reconcile","quality","handoff"}:
         if independent is not None and independent != item["status"]:
             summary += " · 原判" + LABELS[independent] + " · 专项" + LABELS[item["status"]]
             summary += " · 请核对差异与证据"
@@ -1023,7 +1035,7 @@ def serve(root, anchor, current):
     @server.tool(annotations=hints)
     async def verify_check(paths: list[str], rules: dict | None = None, independent: str | None = None,
                            reviewer: str | None = None, independent_scope: str | None = None, brief: bool = False) -> dict[str, Any]:
-        """每次检查后在对话中展示report.card，保留原判和待查项。verify_capabilities(domain)可查对应样例。30个领域使用rules.audit；一份封装批次用rules.audit_set.manifest_sha256，核对逐案verdicts、证据等级和冲突。，默认返回逐项证据和反例，brief可精简。制作完成后、交付前，按用户原始要求只读验收已授权目录内的一份真实成品。直接传文件绝对路径或授权根内相对路径。DXF、DWG、STEP、STP 用 rules.cad，字段查 verify_capabilities 的 cad。无条件仅测量，DWG 需复核转换。图片用 width、height、aspect_ratio，模型用 unit、size_mm、tolerance_mm。推箱子关卡 JSON 自动逐关求解，或用 rules.kind=sokoban，可传 level_count。计费结果单 JSON 必须传 rules.kind=time_billing 以及原始 block_minutes、block_price、minimum_minutes、night_start、night_end、night_multiplier。可附 source_records 起止清单和 source_rates 六项原始费率。收到的规则原样返回，勿填秘密。明细对账用rules.reconcile，keys和fields映射原表到实交列，mapping_sha256可单独固定批准的映射，expect为批准的原表，附件为实交数组。普通 JSON 仅验格式。独立验收后传 independent，reviewer 由调用方声明，无法验证，未知填 unknown。Step 5 的装配及回放传 indexed_review。"""
+        """每次检查后在对话中展示report.card，保留原判和待查项。verify_capabilities(domain)可查对应样例。30个领域使用rules.audit；一份封装批次用rules.audit_set.manifest_sha256，核对逐案verdicts、证据等级和冲突。多候选使用rules.quality，样例quality-expression、quality-equivalence、quality-boundary、quality-allocation、quality-dispatch、quality-audit和quality-decisions。原稿看status，建议看details.enhancement。判定表与被审对象另报，缺证假设不可当实测。多份已验内容用rules.handoff，按编号选取并读回，样例handoff。默认返回逐项证据和反例，brief可精简。制作完成后、交付前，按用户原始要求只读验收已授权目录内的一份真实成品。直接传文件绝对路径或授权根内相对路径。DXF、DWG、STEP、STP 用 rules.cad，字段查 verify_capabilities 的 cad。无条件仅测量，DWG 需复核转换。图片用 width、height、aspect_ratio，模型用 unit、size_mm、tolerance_mm。推箱子关卡 JSON 自动逐关求解，或用 rules.kind=sokoban，可传 level_count。计费结果单 JSON 必须传 rules.kind=time_billing 以及原始 block_minutes、block_price、minimum_minutes、night_start、night_end、night_multiplier。可附 source_records 起止清单和 source_rates 六项原始费率。收到的规则原样返回，勿填秘密。明细对账用rules.reconcile，keys和fields映射原表到实交列，mapping_sha256可单独固定批准的映射，expect为批准的原表，附件为实交数组。普通 JSON 仅验格式。独立验收后传 independent，reviewer 由调用方声明，无法验证，未知填 unknown。Step 5 或 DeepSeek V4.1 Flash 的装配及回放传 indexed_review。"""
         result = authorized_run(paths, rules, root, anchor, current, independent=independent,
                                 reviewer=reviewer, independent_scope=independent_scope, history=history)
         if "report" not in result:
@@ -1095,11 +1107,12 @@ def main():
     checker.add_argument("--independent-scope")
     checker.add_argument("--rules", type=lambda raw: json.loads(raw, object_pairs_hook=delivery.unique), default={})
     checker.add_argument("--json", action="store_true")
+    checker.add_argument("--emit-selected", action="store_true", help="仅输出已选且复验通过的整组JSON")
     checker.add_argument("--brief", action="store_true")
     project_cmd=sub.add_parser("project", help="从标准输入读取明确授权的项目清单")
     project_cmd.add_argument("--brief",action="store_true")
     project_cmd.add_argument("--stream",action="store_true",help="逐行读取JSON清单，进程内按内容增量复核")
-    sub.add_parser("example",help="输出一个领域的合成样例，未执行任何检查").add_argument("domain",choices=assurance.SPEC["domains"])
+    sub.add_parser("example",help="输出专项或候选验证的合成样例，未执行检查").add_argument("domain",choices=assurance.SPEC["domains"]+samples.SPECIAL)
     sub.add_parser("timeline",help="按时间顺序从标准输入读取逐行JSON回执，输出离线HTML")
     sub.add_parser("demo", help="用临时文件运行离线演示")
     sub.add_parser("capabilities", help="查看支持范围")
@@ -1135,6 +1148,8 @@ def main():
         print(json.dumps(capabilities(), ensure_ascii=False))
         return 0
     result = run(args.paths, args.rules, independent=args.independent, reviewer=args.reviewer, independent_scope=args.independent_scope, previous=previous)
+    if args.emit_selected:
+        return emit_selected(result)
     if args.brief:
         result=assurance.brief(result)
     if args.json or args.brief:
@@ -1142,6 +1157,16 @@ def main():
     else:
         display(result)
     return EXITS[result["status"]]
+
+
+def emit_selected(result):
+    content = handoff.selected_bytes(result)
+    if content is None:
+        print("未选定整组通过项，未输出任何内容。请先查看完整回执。", file=sys.stderr)
+        return 2
+    print(result["report"]["card"], file=sys.stderr)
+    sys.stdout.buffer.write(content)
+    return 0
 
 
 if __name__ == "__main__":

@@ -26,7 +26,7 @@ jobs:
           import unittest
           suite = unittest.defaultTestLoader.discover(".")
           result = unittest.TextTestRunner(verbosity=2).run(suite)
-          if result.skipped or not result.wasSuccessful() or result.testsRun < 202:
+          if result.skipped or not result.wasSuccessful() or result.testsRun < 319:
               raise SystemExit(1)
           PY
       - run: python -IB tools/test_macos_mcp.py

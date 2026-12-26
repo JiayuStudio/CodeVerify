@@ -28,6 +28,45 @@ def templates():
     return {"Grok Bot": grok_args, "MiniMax Code": mini["args"], "DeepSeek Harness": deep_args}
 
 
+async def probe_quality_mcp(call, project):
+    """The consumer is a real MCP client using the installed service protocol."""
+    import hashlib
+    p = project / "quality-receipt.json"
+    for kind in ("quality-decisions", "quality-allocation", "quality-dispatch", "quality-expression", "quality-equivalence", "quality-audit", "quality-boundary", "handoff"):
+        demo = await call("verify_capabilities",domain=kind)
+        assert demo["scope"]=="synthetic_example"
+        body = json.dumps(demo["input"],ensure_ascii=False).encode()
+        p.write_bytes(body)
+        kwargs=dict(paths=[p.name],rules=demo["rules"],brief=True,independent="fail",reviewer="deepseek-v4.1-flash")
+        r = await call("verify_check",**kwargs)
+        assert r["status"]=="fail" and p.read_bytes()==body and r["report"]["card"], (kind,r["summary"])
+        item=r["items"][0]
+        if kind!="handoff":
+            row=item["enhancement"]
+            expected="review" if kind=="quality-boundary" else "pass"
+            assert row["proposal_status"]==expected and row["action"]=="suggest" and not row["applied"]
+            if kind=="quality-boundary":
+                assert row["assessments"]["initial"]["errors"][0]["actual_change"]==-38772
+            if kind=="quality-decisions":
+                assert row["proposal"]["R21"]=="review" and row["subject_status"]=="fail"
+            continue
+        prev=item["handoff"]
+        assert prev["phase"]=="preview" and not prev["ready"]
+        # The preview's assessment was about the original. Do not apply it to the selected output.
+        del kwargs["independent"], kwargs["reviewer"]
+        opts=kwargs["rules"]["handoff"]
+        opts.update(offer_sha256=prev["offer_sha256"],select=dict.fromkeys(prev["offers"],"proposal"))
+        result=await call("verify_check",**kwargs)
+        h=result["items"][0]["handoff"]
+        raw=json.dumps(h["content"],sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()
+        assert h["ready"] and hashlib.sha256(raw).hexdigest()==h["content_sha256"]
+        opts["select"]["staff"]="hold"
+        held=await call("verify_check",**kwargs)
+        assert held["status"]=="review" and "content" not in held["items"][0]["handoff"]
+        assert p.read_bytes()==body
+    p.unlink()
+
+
 async def probe(home, project, args, version, authorize):
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.stdio import stdio_client
@@ -45,6 +84,7 @@ async def probe(home, project, args, version, authorize):
 
         caps = await call("verify_capabilities")
         assert caps["version"] == version and caps["approved_scope"] == "project"
+        await probe_quality_mcp(call, project)
         examples = ROOT / "examples/audit"
         cases = json.loads((examples / "plan.json").read_bytes())["files"]
         assert set(cases) == set(caps["audit"]["domains"])

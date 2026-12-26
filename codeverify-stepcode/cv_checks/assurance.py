@@ -5,7 +5,7 @@ from collections import OrderedDict
 from copy import deepcopy
 from threading import Lock
 
-from . import artifacts, domains, requirements, trace
+from . import artifacts, contrast, domains, requirements, trace
 from .audit_core import Report, canon, digest, mapping, name, need, read, sha, shape
 
 LEVELS = {
@@ -17,6 +17,8 @@ LEVELS = {
 }
 SPEC = dict(
     domains=list(domains.CHECKS),
+    missing_evidence=dict(domains=list(contrast.SUPPORTED), max_bytes=contrast.MAX_BYTES,
+                          scope="仅内联条件和JSON观测。若补全同一缺口可得相反结论，给出取证请求，保留待核。"),
     native=artifacts.FORMATS,
     evidence_grades={
         "E1": "提交的记录",
@@ -151,6 +153,11 @@ def inspect(sample, rules, archive, xml, target):
         extras["regression"] = trace.regression(t, current, rules["previous"])
     if probes.get("survived") or probes.get("unverified"):
         t.more("反例未全部拦截", "核对验收条件、证据类型和范围")
+    if (t.status == "review" and sample.suffix == ".json" and inline
+            and rules.keys() <= {"domain", "expect", "stress"}):
+        pair = contrast.demonstrate(domain, e, x, evaluate, stress)
+        if pair:
+            extras["missing_evidence"] = pair
     issues = [
         dict(expected=r["expected"], actual=r["actual"], next="复核 " + r["check"])
         for r in t.records
@@ -221,6 +228,9 @@ def brief(result):
                     "evidence_grade",
                     "regression",
                     "verdicts",
+                    "missing_evidence",
+                    "enhancement",
+                    "handoff",
                     "case_index",
                     "case_counts",
                     "differences",

@@ -1,8 +1,8 @@
 # CodeVerify 分端接入
 
-[下载七端预览套件 0.15.0](../../downloads/JIAYU-CodeVerify-0.15.0.zip) · [校验值](../../downloads/SHA256.txt)
+[下载七端套件 1.0.0](../../downloads/JIAYU-CodeVerify-1.0.0.zip) · [校验值](../../downloads/SHA256.txt)
 
-[七端验证范围](../../benchmarks/field/README.md#七端验证范围) · [四端业务对照](../../benchmarks/field/README.md) · [试用逐笔对账](../reconcile.md)
+[上版七端验证范围](../../benchmarks/field/README.md#七端验证范围) · [四端业务对照](../../benchmarks/field/README.md) · [试用逐笔对账](../reconcile.md)
 
 | 入口 | 交付物 | 在哪里执行 |
 |---|---|---|
@@ -19,6 +19,18 @@ Step Code 和 Codex 支持 macOS 与 [Windows x64 预览](../../WINDOWS.md)。�
 已经解压套件的用户可直接使用根目录中的脚本和接入指令，下载链接供仓库浏览时使用。
 
 七个入口均可用[交付清单示例](../requirements.md)复核安装结果。把成品中的 M2 改成 M1，核对提示是否同时指出缺项和重复位置。恢复 M2 后再验一次，确认通过。
+
+## 1.0.0 候选复验
+
+检查助手能否找到跨档降价。授予临时测试目录的读取权限。先确认入口返回 `version=1.0.0`、`quality` 和 `handoff`，再按[完整指南](../quality.md)获取 `quality-boundary`。只将示例的 `input` 存为 `probe.json`，用示例的 `rules` 检查。测试可以在刚解压的外层套件中执行 `python3 -IB tools/quality_demo.py`，再从实际客户端运行一遍。
+
+实际回执应保留不合格原稿。数量从12933增至12934，总价从387990降至349218。建议稿仍待核。只看见示例、命令文本或助手复述，不能确认客户端已装好。
+
+在真实任务里，可把下列要求发给助手。
+
+> 请先依据我的原始要求独立完成和验收。核对原始编号、单位与约束后，用CV复算。发现冲突时给出可以重现的输入、实际值和依据。把原稿、建议与未验证项分开。需要最终交付时按编号取件并读回。每轮展示核验结果卡。
+
+跨多份文件的审核用 `audit_set`，多候选复验用 `quality`，选定交付内容用 `handoff`。工具只把委托给它的条件作为核对标准，须在调用前对照原文。
 
 ## Mac 共用入口
 
@@ -37,7 +49,7 @@ Grok Bot、MiniMax Code 和 DeepSeek Harness 均可通过同一份本地脚本�
 
 ## 只下载手机所需文件
 
-[两端共用脚本](../../downloads/CodeVerify-Amoo-0.15.0.py.txt) · [Step Studio 指令](../../downloads/Step-Studio-接入.txt) · [Amoo 指令](../../downloads/Amoo-接入.txt)
+[两端共用脚本](../../downloads/CodeVerify-Amoo-1.0.0.py.txt) · [Step Studio 指令](../../downloads/Step-Studio-接入.txt) · [Amoo 指令](../../downloads/Amoo-接入.txt)
 
 若浏览器直接显示源码，请使用下载文件功能保留原始字节，避免复制粘贴改变换行。文件名、哈希与接入文本须来自同一版。
 
@@ -45,7 +57,7 @@ Grok Bot、MiniMax Code 和 DeepSeek Harness 均可通过同一份本地脚本�
 
 在空的测试目录解压[工作流回读](../../examples/field/workflow.json)，将[批准规则](../../examples/field/rules.json)同时备好。此例模拟三个任务都报告了打包、复核、发货，只有一件有完整且正确的最终回读。样例特意在规则里放了两处错误原判，以检查冲突处理。
 
-1. 桌面端请实际调用`verify_capabilities`，移动端执行已校验的脚本加`--capabilities`。确认`version=0.15.0`、`audit.domains`共30项、`audit_set.max_cases=48`。桌面只将工作流文件放在授权目录内，规则可粘贴到对话里。手机端上传这两份合成附件。
+1. 桌面端请实际调用`verify_capabilities`，移动端执行已校验的脚本加`--capabilities`。确认`version=1.0.0`、`audit.domains`共30项、`audit_set.max_cases=48`。桌面只将工作流文件放在授权目录内，规则可粘贴到对话里。手机端上传这两份合成附件。
 2. 在已连接的客户端发送以下要求。工作流是被检文件，规则单独传入。真实任务的批准摘要应来自独立保管的原清单。
 3. 查看本次原始回执。A通过，B重复记录review且漏了ship，应失败，C没有最终回读，须补证。整批为fail。`case_index.conflicts`和`case_index.reproduced`都应为A、B。逐件`independent`仍为fail、pass、review。在业务副本补齐回读再验收，展示`report.card`，不要更改原始证据。
 
@@ -71,7 +83,7 @@ python3 -IB ../../codeverify-stepcode/portable.py check workflow.json --brief --
 
 ## 业务验收
 
-各端使用同一份规则对象。先按照原始委托独立审阅，再让助手调用已核实为 0.15.0 的入口，核对实际检查项和待审项。手机只传获准由平台处理的脱敏资料，真实客户资料优先在本地处理。
+各端使用同一份规则对象。先按照原始委托独立审阅，再让助手调用已核实为 1.0.0 的入口，核对实际检查项和待审项。手机只传获准由平台处理的脱敏资料，真实客户资料优先在本地处理。
 
 | 要验的内容 | 传给单件 rules 的对象 | 支持文件 |
 |---|---|---|
@@ -142,13 +154,13 @@ cd "$HOME/Documents/我的测试项目" &&
 | 查单边静音 | `{"pcm_wave":{"rate":48000,"channels":2,"bits":24,"frames":96000,"require_signal":true}}` | 每个声道都须有至少一个非静音样本。同样需要试听以确认响度、噪声和内容。 |
 | 核对半帧进位 | `{"python_signature":{"name":"cue_frame","args":["ms"],"kwonly":["rate"],"half_up_rates":[44100,48000]}}` | 支持的单一算术返回式按给定采样率核对 0 到 600000 的每个整数毫秒。5 毫秒在 44100 Hz 下应返回 221。遇到范围外代码保留未覆盖，不执行源码。 |
 
-## 0.15.0 专项验收
+## 1.0.0 专项验收
 
 新用户可先用[3行明细和两份回读](../reconcile.md)检验当前入口。正确件应报告通过并拦截5个反例，错误件应定位到第2、3行。
 
 [18个新增专项](../field-audit.md) · [原12个专项与可选证明工具](../audit.md) · [运行样例](../../examples/audit/plan.json)
 
-0.15.0优先保留逐项证据和所有异常。使用客户端时确认工具确实执行，示例返回与自检成功不代表检查过你的交付物。手机脚本和桌面共用核心，截图与媒体采集、Rattle证明另在桌面执行。
+1.0.0优先保留逐项证据和所有异常。使用客户端时确认工具确实执行，示例返回与自检成功不代表检查过你的交付物。手机脚本和桌面共用核心，截图与媒体采集、Rattle证明另在桌面执行。
 
 ## 每轮结果卡
 
