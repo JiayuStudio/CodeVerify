@@ -33,6 +33,14 @@ jobs:
       - run: python -IB benchmarks/replay.py
       - run: python -IB benchmarks/cad/replay.py
       - run: python -IB benchmarks/quality/replay.py
+      - run: python -IB benchmarks/assisted/replay.py
+      - run: python -IB benchmarks/upgrade/replay.py
+      - run: python -IB benchmarks/upgrade/engines.py
+      - run: python -IB benchmarks/upgrade/faults.py
+      - run: python -IB benchmarks/upgrade/compare.py
+      - run: python -IB benchmarks/domains/replay.py
+      - run: python -IB examples/first-check/run.py
+      - run: python -IB examples/first-check/run.py --cad
       - name: Build and check the kit
         run: |
           python -IB tools/build_release.py

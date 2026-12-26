@@ -3,13 +3,30 @@
 1. 在解压外层目录执行 `python3 -IB tools/quality_demo.py`。包含八个内置演示、精确取件和暂缓时禁止部分输出。对照[演示说明](docs/quality.md)。
 2. 执行 `python3 -IB tools/test_clients.py` 验证分发文件。对[实际使用的入口](docs/clients/README.md#100-候选复验)另做一轮。macOS本地MCP协议可用 `tools/test_macos_mcp.py` 进一步验证。
 3. 在 `codeverify-stepcode` 中用具备套件测试依赖的解释器执行 `python3 -B -m unittest discover -v`。重点关注 `test_quality`、`test_boundaries`、`test_decisions`、`test_contrast` 和 `test_handoff`。
+4. 回到套件根目录，先复现需求变更与20项成绩，再核对业务模拟、版本对照、三组计价交卷和30组专项正反例。下面的命令用随包材料，不需要模型账号。Windows可将`python3`换成`py -3.13 -Xutf8`。
+
+~~~sh
+python3 -IB examples/first-check/run.py
+python3 -IB benchmarks/domains/replay.py
+python3 -IB benchmarks/assisted/replay.py
+python3 -IB benchmarks/upgrade/engines.py
+python3 -IB benchmarks/upgrade/replay.py
+python3 -IB benchmarks/upgrade/compare.py
+python3 -IB benchmarks/upgrade/faults.py
+~~~
+
+装好CAD依赖后，可用同一环境运行`python3 -IB examples/first-check/run.py --cad`。详见[旋转图块复验](examples/first-check/README.md)。运行`python3 -IB benchmarks/domains/measure.py`可独立核对5760件样例的技术读数。
 
 ## 1.0.0 验证记录
 
-- macOS的Python 3.11和3.13分别通过319项回归，含CAD扩展。Windows x64 Python 3.13兼容环境通过278项，跳过1项只适用于POSIX的测试。Windows桌面客户端的每个界面流程需单独确认。
+- [20个领域](benchmarks/domains/README.md)使用同一批模拟材料，两种工作方式分别比较加CV与不加CV。每种方式480批。按整批所有不合格编号完全一致计分，工具要求未完成的批次也计入。公开交互报告可分别查询首次请求、首份完整回复和按工具约定完成三种结果。
+
+- macOS的Python 3.11和3.13分别通过319项回归，含CAD扩展。[macOS自动测试](https://github.com/JiayuStudio/CodeVerify/actions/runs/51936852727)和[七端分发检查](https://github.com/JiayuStudio/CodeVerify/actions/runs/51936852699)在1.0.0首个发布候选上也已通过。
+- [Windows Server 2025 x64](https://github.com/JiayuStudio/CodeVerify/actions/runs/51936852738)用Python 3.13验证独立用户目录、安装、中文路径授权、两种桌面服务配置、DXF与STEP、撤销和重新拒绝。首轮227项通过，跳过1项仅适用于POSIX的测试。另在Wine中通过278项，跳过1项。两轮用例有重叠。Windows桌面客户端界面未逐项实测。
 - 七条入口均回放168份既有材料，逐项对上原先独立记录的预期结果。每条入口捕获1369个注入错误，其中605个为组合变化。另逐一实跑8种候选复验与交付操作，包括原稿失败、建议可用、保留待核、整组交付和暂缓。
 - Step Code检查已安装服务。Grok Bot、MiniMax Code、DeepSeek Harness检查各自本机适配入口。Codex在隔离环境验证MCP协议和安装包。Step Studio和Amoo回放各自的分发脚本。这些检查不统计在线模型回复。
 - 在Step Studio私有工作区与Amoo真机另行运行新版。核对1.0.0脚本的SHA-256，30个专项与8项复验自检。两个示例都定位到成本改派和单点计价差异。再用相同24项规则迁移分别完成三轮，两端每轮都达到24/24。同一任务上下文会延续，客户端未提供token。账单或建议金额均为合成案例。
+- [业务对照](benchmarks/assisted/README.md)和[版本对照](benchmarks/upgrade/README.md)均按模型交付的终稿重新判分。离线重放只能验证给定输入、答卷与统计。模型下一次作答可能不同。
 
 ## 历史验收基准
 

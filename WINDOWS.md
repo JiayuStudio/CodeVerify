@@ -4,6 +4,8 @@
 
 当前为 Windows 预览版。目标环境为 Windows x64、Python 3.13 x64、本地 NTFS 磁盘。Step Code 和 Codex 共用同一份授权，每次只开放一个文件夹。无需 WSL、Git Bash 或管理员权限。
 
+[1.0.0首轮原生验证](https://github.com/JiayuStudio/CodeVerify/actions/runs/51936852738)在Windows Server 2025上实跑安装、中文路径、DXF与STEP、两种客户端的服务入口和撤销。桌面客户端界面、非NTFS磁盘与ARM64需单独验证。[分端范围与离线复算](TESTS.md)
+
 ## 安装
 
 1. 选择对应版本的源码或完整套件 ZIP，全部解压到本机可信目录。保留解压后的文件，客户端会从这里启动检查服务。

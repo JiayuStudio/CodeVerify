@@ -20,4 +20,11 @@ jobs:
       - run: python -IB tools/preview.py
       - run: python -IB benchmarks/clients/replay.py
       - run: python -IB benchmarks/field/replay.py
+      - run: python -IB benchmarks/assisted/replay.py
+      - run: python -IB benchmarks/upgrade/replay.py
+      - run: python -IB benchmarks/upgrade/engines.py
+      - run: python -IB benchmarks/upgrade/faults.py
+      - run: python -IB benchmarks/upgrade/compare.py
+      - run: python -IB benchmarks/domains/replay.py
+      - run: python -IB examples/first-check/run.py
       - run: python -IB tools/quality_demo.py

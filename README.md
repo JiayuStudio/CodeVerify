@@ -1,25 +1,25 @@
 # JIAYU CodeVerify
 
-**JIAYU CodeVerify（CV）给AI助手增加一轮可复查的交付验收。** 你给它原始要求、授权文件和初稿，它能逐项复算、给出具体反例、比较可选方案。每次汇报修好了什么、还有哪些错误、哪些地方缺证据。适用于代码、表格、合同、数据库变更、界面、CAD和游戏等[30个专项](docs/field-audit.md)。
+**CodeVerify（CV）是给AI助手用的交付验收插件。** 把原始要求和交付文件交给它，它能复算结果、定位差异，修订后再检查。可以核对CAD孔位、程序逻辑、合同条款、表格、游戏存档等。每轮都能看到改对了什么、哪里还有问题、哪些证据缺失。
 
-**v1.0.0**　增加[方案复验和按编号交付](docs/quality.md)。支持保留已锁定安排后重新分配资源，也能在整段合法输入范围内核对整数计价公式。可以保留原稿、采纳复验通过的候选，或暂停交付。
+**[下载完整套件 v1.0.0](https://github.com/JiayuStudio/CodeVerify/releases/download/v1.0.0/JIAYU-CodeVerify-1.0.0.zip)**　·　[七端接入](docs/clients/README.md)　·　[试跑图纸与需求变更](examples/first-check/README.md)　·　[20项交互报告](https://github.com/JiayuStudio/CodeVerify/releases/download/v1.0.0/CodeVerify-1.0.0-domains.html)
 
-| 同一批合成任务 | 普通复查 | CV辅助复查 | 正确率净增 |
-|---|---:|---:|---:|
-| Step 5 · 96份业务清单，按原编号作答 | 92/96 | 96/96 | +4.17个百分点 |
-| DeepSeek V4.1 Flash · 同批清单 | 96/96 | 96/96 | 0 |
-| Amoo真机 · 24项计价规则迁移 | 24/24 | 24/24 | 0 |
-| Step Studio私有工作区 · 同批迁移 | 24/24 | 24/24 | 0 |
+**Step 5使用CV前后的验收正确率**　20个领域，480批模拟交付，每批12件。漏掉一件或多报一件，整批都算错。两场分别使用同一批材料，分母各480批。
 
-前两行通过Step Code CLI实跑，两组都可以编程复算。后两行是同一客户端内连续复核。样本是模拟业务，未覆盖的任务不能按表中百分比推算。[数据口径](#实测结果) · [新版验证](TESTS.md)
+| 验收方式 | 不加CV | 加CV | 净变动（百分点） | 相对增幅 | token变动 |
+|---|---:|---:|---:|---:|---:|
+| 直接审查 | 377/480 · 78.54% | 442/480 · 92.08% | +13.54 | +17.24% | +80.95% |
+| 两边均可编程复核 | 460/480 · 95.83% | 480/480 · 100.00% | +4.17 | +4.35% | +6.96% |
 
-**Mac、Windows x64预览**　[Step Code](docs/clients/step-code.md) · [Codex](docs/clients/codex.md)　　**Mac本机服务**　[Grok Bot](docs/clients/grok-bot.md) · [MiniMax Code](docs/clients/minimax-code.md) · [DeepSeek Harness](docs/clients/deepseek-harness.md)
+直接审查中，17个领域的正确率提高，净多判对65批。编程复核多对的20批来自财务对账、合同和软件发布。题目给定了明确条件，辅助侧调用实测工具，按模型最终答卷计分。用量含缓存和重试。[查看各项增幅与限制](benchmarks/domains/README.md)
 
-**手机与技能工作区**　[Step Studio](docs/clients/step-studio.md) · [Amoo](docs/clients/amoo.md)　　[七端接入教程](docs/clients/README.md) · [分端验证范围](TESTS.md#100-验证记录)
+**v1.0.0更新**　新增[方案复验与按编号交付](docs/quality.md)，支持保留已锁定安排再改派，也能找出让两套计价公式算出不同结果的具体输入。[计价同题对照](benchmarks/upgrade/README.md)中，Step 5不加插件、加0.9和加1.0分别答对95、93、96次，共96次。换96份新题分别答对93、91、94次。
 
-[下载七端套件 v1.0.0](./downloads/JIAYU-CodeVerify-1.0.0.zip) · [SHA-256 校验值](./downloads/SHA256.txt) · [已发布版本](https://github.com/JiayuStudio/CodeVerify/releases)
+**Mac与Windows x64预览**　[Step Code](docs/clients/step-code.md) · [Codex](docs/clients/codex.md)　　**Mac本机服务**　[Grok Bot](docs/clients/grok-bot.md) · [MiniMax Code](docs/clients/minimax-code.md) · [DeepSeek Harness](docs/clients/deepseek-harness.md)
 
-[最近更新](#最近更新) · [实测结果](#实测结果) · [支持范围](#支持范围) · [Mac](#mac) · [Windows](#windows) · [Step Studio](#step-studio) · [Amoo](#amoo) · [首次验收](#首次验收)
+**手机与技能工作区**　[Step Studio](docs/clients/step-studio.md) · [Amoo](docs/clients/amoo.md)　　[30项专项](docs/field-audit.md) · [分端验证范围](TESTS.md#100-验证记录) · [下载七端套件 v1.0.0](./downloads/JIAYU-CodeVerify-1.0.0.zip) · [校验值](./downloads/SHA256.txt)
+
+[最近更新](#最近更新) · [实测结果](#实测结果) · [支持范围](#支持范围) · [Mac](#mac) · [Windows](#windows) · [Step Studio](#step-studio) · [Amoo](#amoo) · [首次验收](#首次验收) · [已发布版本](https://github.com/JiayuStudio/CodeVerify/releases)
 
 ## 最近更新
 
@@ -113,9 +113,42 @@ CV 第3轮 · 游戏回放 · 游戏存档.json · 通过
 
 ## 实测结果
 
+### v1.0.0 加CV前后
+
+**20项对照长图**　[直接审查](benchmarks/domains/direct.png) · [编程复核](benchmarks/domains/program.png)
+
+- **直接审查**　每次给两批材料，双方都不提供额外计算器。加CV后，89批由错转对，24批由对转错，净多对65批。示例中，Step 5原先放行了同批全部12张图，复查后指出第2张。图块旋转90°，一个孔的X偏差比允许值多0.01毫米。[复现这张图](examples/first-check/README.md)
+- **编程复核**　同样的480批，每次给八批。两边都要读入材料、用程序复算。辅助侧再取CV实测结果。两场测的是各自流程的差异。[逐项数据、材料和判据](benchmarks/domains/README.md) · [逐批答案](benchmarks/domains/decisions.csv)
+- **三组计价对照**　另取48份模拟计价规则各做两轮。相对不加插件，1.0正确率相对提高1.05%，相对0.9提高3.23%。换96份同类新题，分别提高1.08%和3.30%。不加插件的组在两版对照后补跑。[每轮计分和用量](benchmarks/upgrade/README.md)
+
+| 其他业务模拟 | 普通复查 | CV辅助复查 | 净变动（百分点） | 相对增幅 |
+|---|---:|---:|---:|---:|
+| Step 5 · 临时改派，按要求完整交付 | 10/24 | 16/24 | +25.00 | +60.00% |
+| DeepSeek V4.1 Flash · 同批改派 | 18/24 | 15/24 | −12.50 | −16.67% |
+| Step 5 · 业务清单，按原编号作答 | 92/96 | 96/96 | +4.17 | +4.35% |
+| DeepSeek V4.1 Flash · 同批清单 | 96/96 | 96/96 | 0 | 0% |
+| Amoo真机 · 计价规则迁移 | 24/24 | 24/24 | 0 | 0% |
+| Step Studio私有工作区 · 同批迁移 | 24/24 | 24/24 | 0 | 0% |
+
+前四行通过Step Code CLI实跑，两组都能编程。改派只看可复算的方案内容，两款模型分别为20→21、24→24。后两行是同一客户端内连续复核。不同任务的效果和用量差异较大。[逐题数据与用量](benchmarks/assisted/README.md)
+
 ### v1.0.0 多轮复查
 
-两款模型都使用强推理设置。清单任务要求逐项抄回原编号、状态和对应数值，写错编号也会影响交付。比较使用同一份初判，普通复查和辅助复查均可调用程序，后者还可以查询CV回执。手机与网页端按初答、普通复查、辅助复查的顺序操作，有上下文延续，未回报token。24份计价文件中10份等价，14份存在差异。必须给出能复算的具体反例，只有结论不能得分。
+**从0.9升级到1.0**　原有48项装配和48项游戏回放，两版检查器的测量均为96/96。1.0还能对30类业务证据做专项核验。用48份新计价任务测试，两版都能读入全部文件，0.9未提供全区间公式比对，1.0识别出24份等价和24份有差异的改写。以上衡量工具本身。[两版复测方法与模型成绩](benchmarks/upgrade/README.md)
+
+**0.9和1.0下Step 5的交付**　两路都能编程复算。首轮同为48/48，新版用量少45.11%。次轮45/48到48/48，新版用量多4.75%。两轮合计1,831,025到1,343,191个上报token。差异集中在第二轮的三项冷链整箱进位，样本专门覆盖新版功能，结果不能推及其他业务。
+
+**自己复现整箱多算一次**　冷链计价的5个样例全都正确。在区域24727下，2,855件或2,857件的两次报价相同，刚好2,856件时，改写稿却多收125。运行 `python3 -IB benchmarks/upgrade/box_case.py` 或下载[离线报告](benchmarks/assisted/report.html)切换数量。第一轮两版辅助下的Step 5都答对了。第二轮配0.9时误判等价，配1.0时提交了这个反例。
+
+**试一次专项验收**　在解压后的套件根目录运行 `python3 -IB benchmarks/upgrade/faults.py --case browser`。程序读入一份模拟操作记录，在副本中把手机页面刷新后的票号从TK02改成TK01，再恢复原记录。1.0依次给出通过、失败、通过。省略 `--case browser` 可逐项重放全部30组。[查看原始条件和每处改动](benchmarks/upgrade/faults.py)
+
+**同一模型增加CV复查**　两款模型均使用高推理强度，可以运行程序。已有初稿的题，两路共用同一份初稿。首页按双方完成的配对计分，含服务恢复后的补测。纠正数减去改错数，再除以配对数，得到正确率净增。开发期间分阶段固定各组测试版本。采购和两版同题对照使用最终封存版。
+
+- 临时改派保留锁定工单，再比较总价和改动次数。Step 5纠正9项、改错3项。DeepSeek纠正3项、改错6项。若接受能唯一定位到方案的引用和额外字段，按实际方案重新核算，净增分别为+4.17和0个百分点。
+- Step 5计价迁移从46/48到48/48，上报token增加30.20%。另一次中文规则生成从47/48到48/48，上报token增加436.36%。清单从92/96到96/96，上报token减少47.37%。这些计量包括缓存与对应重试，不能直接换算费用。
+- Amoo与Step Studio按初答、普通复查、辅助复查的顺序操作，有上下文延续，未回报token。24份计价文件中10份等价，14份存在差异。必须给出能复算的具体反例，只有结论不能得分。
+
+[多轮完整结果与限制](benchmarks/assisted/README.md) · [逐题表](benchmarks/assisted/decisions.csv) · [交互报告，下载后离线打开](benchmarks/assisted/report.html) · [本地复算](TESTS.md)
 
 ### v0.15.0 七组业务验收
 

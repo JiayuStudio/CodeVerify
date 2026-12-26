@@ -1,0 +1,20 @@
+{
+  "revision": "17f804e06197486b4e5ed1bc912abf7dddceee7a",
+  "files": {
+    "billing_check.py": "97d9ad3bbee9d02237d6d0459724b1a3b600be57677580afcc4d91a55491336b",
+    "cv_checks/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cv_checks/contracts.py": "4fca594d600936c9455d60221f7201a80fa20b71bd3daa2cfca160ad2537285f",
+    "cv_checks/indexed.py": "026f6490abd3aac38d061b8e3a1282610627f270e1542d6eb90edead0f8c181a",
+    "cv_checks/physics.py": "f71f21173a729de30acf0396f7297cfa343e5c197833abc8f638d7e53f18e5a2",
+    "cv_checks/second.py": "0deb87ddc30be4a709263dfa0a3e279a7308c7bfbe9acabedd04089f2a0efe76",
+    "cv_checks/small_mesh.py": "e15ad949bec480b9a47bbbc9e526b5f4d255fcbba10b2f45643eccaf07a30449",
+    "cv_checks/solid.py": "c407e78a84d615527739d30fe7e5bbe552773f0bac16a84fb884b15fc47a4a29",
+    "enhance.py": "dccd11c928233f9d7cadddb9ee48b03c99d12fd52158ac80f327cf5475ee2afd",
+    "experiment.py": "0d8aa17a4d8a0a63a38f9e5b45cf2075ea7b68b54d41fd391ac357133bf2d16e",
+    "pack.py": "2b34f8e305cd3e78d623c2a3686b0a2bde51dfd067cf419e7290c5cca121cecb",
+    "portable.py": "ffa3fe52fbdc74b4d89d136feb2d9f4f93adfcc180a59b4a8c56e3323a937200",
+    "prepare.py": "20cf3e1c5457cc1e31d766134de1988e8188f98f76e06f363e35d05a01cebce5",
+    "project_scope.py": "40d0390b4f22e49f20ac4d4f0be6bfff11674f3cd573274bdd61b925c85d4ebc",
+    "puzzle_check.py": "879d25b26dbf4840d566089b7e476b6a2b74459a688b0a693aef55651c2ee431"
+  }
+}

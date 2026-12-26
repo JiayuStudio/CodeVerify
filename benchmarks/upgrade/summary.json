@@ -1,0 +1,1265 @@
+{
+  "all": {
+    "versions": {
+      "0.9.0": {
+        "planned": 96,
+        "complete": 96,
+        "tool_used": 16,
+        "calculator_used": 16,
+        "batches": 16,
+        "all": {
+          "right": 93,
+          "false_approval": 3,
+          "pending": 0,
+          "not_replayable": 0,
+          "missing": 0,
+          "unsubmitted": 0,
+          "out_of_range": 0
+        },
+        "paired": {
+          "right": 93,
+          "false_approval": 3,
+          "pending": 0,
+          "not_replayable": 0,
+          "missing": 0,
+          "unsubmitted": 0,
+          "out_of_range": 0
+        },
+        "cost": {
+          "attempts": 16,
+          "reported": {
+            "input": 364291,
+            "output": 190062,
+            "cacheRead": 1276672,
+            "cacheWrite": 0,
+            "totalTokens": 1831025
+          },
+          "accepted_tokens": 1831025,
+          "unmetered": 0,
+          "states": {
+            "accepted": 16
+          },
+          "calculator_calls": 114,
+          "verification_calls": 16
+        },
+        "paired_cost": {
+          "attempts": 16,
+          "reported": {
+            "input": 364291,
+            "output": 190062,
+            "cacheRead": 1276672,
+            "cacheWrite": 0,
+            "totalTokens": 1831025
+          },
+          "accepted_tokens": 1831025,
+          "unmetered": 0,
+          "states": {
+            "accepted": 16
+          },
+          "calculator_calls": 114,
+          "verification_calls": 16
+        }
+      },
+      "1.0.0": {
+        "planned": 96,
+        "complete": 96,
+        "tool_used": 16,
+        "calculator_used": 16,
+        "batches": 16,
+        "all": {
+          "right": 96,
+          "false_approval": 0,
+          "pending": 0,
+          "not_replayable": 0,
+          "missing": 0,
+          "unsubmitted": 0,
+          "out_of_range": 0
+        },
+        "paired": {
+          "right": 96,
+          "false_approval": 0,
+          "pending": 0,
+          "not_replayable": 0,
+          "missing": 0,
+          "unsubmitted": 0,
+          "out_of_range": 0
+        },
+        "cost": {
+          "attempts": 16,
+          "reported": {
+            "input": 305405,
+            "output": 145114,
+            "cacheRead": 892672,
+            "cacheWrite": 0,
+            "totalTokens": 1343191
+          },
+          "accepted_tokens": 1343191,
+          "unmetered": 0,
+          "states": {
+            "accepted": 16
+          },
+          "calculator_calls": 108,
+          "verification_calls": 16
+        },
+        "paired_cost": {
+          "attempts": 16,
+          "reported": {
+            "input": 305405,
+            "output": 145114,
+            "cacheRead": 892672,
+            "cacheWrite": 0,
+            "totalTokens": 1343191
+          },
+          "accepted_tokens": 1343191,
+          "unmetered": 0,
+          "states": {
+            "accepted": 16
+          },
+          "calculator_calls": 108,
+          "verification_calls": 16
+        }
+      }
+    },
+    "pairs": 96,
+    "scheduled": 96,
+    "corrected": 3,
+    "regressed": 0,
+    "paired_gain_pp": 3.125,
+    "full_gain_pp": 3.125,
+    "reported_tokens_pct": -26.643,
+    "differences": [
+      [
+        "A2",
+        2,
+        1
+      ],
+      [
+        "B5",
+        2,
+        1
+      ],
+      [
+        "C4",
+        2,
+        1
+      ]
+    ]
+  },
+  "first_attempt": {
+    "versions": {
+      "0.9.0": {
+        "planned": 96,
+        "complete": 96,
+        "tool_used": 16,
+        "calculator_used": 16,
+        "batches": 16,
+        "all": {
+          "right": 93,
+          "false_approval": 3,
+          "pending": 0,
+          "not_replayable": 0,
+          "missing": 0,
+          "unsubmitted": 0,
+          "out_of_range": 0
+        },
+        "paired": {
+          "right": 93,
+          "false_approval": 3,
+          "pending": 0,
+          "not_replayable": 0,
+          "missing": 0,
+          "unsubmitted": 0,
+          "out_of_range": 0
+        },
+        "cost": {
+          "attempts": 16,
+          "reported": {
+            "input": 364291,
+            "output": 190062,
+            "cacheRead": 1276672,
+            "cacheWrite": 0,
+            "totalTokens": 1831025
+          },
+          "accepted_tokens": 1831025,
+          "unmetered": 0,
+          "states": {
+            "accepted": 16
+          },
+          "calculator_calls": 114,
+          "verification_calls": 16
+        },
+        "paired_cost": {
+          "attempts": 16,
+          "reported": {
+            "input": 364291,
+            "output": 190062,
+            "cacheRead": 1276672,
+            "cacheWrite": 0,
+            "totalTokens": 1831025
+          },
+          "accepted_tokens": 1831025,
+          "unmetered": 0,
+          "states": {
+            "accepted": 16
+          },
+          "calculator_calls": 114,
+          "verification_calls": 16
+        }
+      },
+      "1.0.0": {
+        "planned": 96,
+        "complete": 96,
+        "tool_used": 16,
+        "calculator_used": 16,
+        "batches": 16,
+        "all": {
+          "right": 96,
+          "false_approval": 0,
+          "pending": 0,
+          "not_replayable": 0,
+          "missing": 0,
+          "unsubmitted": 0,
+          "out_of_range": 0
+        },
+        "paired": {
+          "right": 96,
+          "false_approval": 0,
+          "pending": 0,
+          "not_replayable": 0,
+          "missing": 0,
+          "unsubmitted": 0,
+          "out_of_range": 0
+        },
+        "cost": {
+          "attempts": 16,
+          "reported": {
+            "input": 305405,
+            "output": 145114,
+            "cacheRead": 892672,
+            "cacheWrite": 0,
+            "totalTokens": 1343191
+          },
+          "accepted_tokens": 1343191,
+          "unmetered": 0,
+          "states": {
+            "accepted": 16
+          },
+          "calculator_calls": 108,
+          "verification_calls": 16
+        },
+        "paired_cost": {
+          "attempts": 16,
+          "reported": {
+            "input": 305405,
+            "output": 145114,
+            "cacheRead": 892672,
+            "cacheWrite": 0,
+            "totalTokens": 1343191
+          },
+          "accepted_tokens": 1343191,
+          "unmetered": 0,
+          "states": {
+            "accepted": 16
+          },
+          "calculator_calls": 108,
+          "verification_calls": 16
+        }
+      }
+    },
+    "pairs": 96,
+    "scheduled": 96,
+    "corrected": 3,
+    "regressed": 0,
+    "paired_gain_pp": 3.125,
+    "full_gain_pp": 3.125,
+    "reported_tokens_pct": -26.643,
+    "differences": [
+      [
+        "A2",
+        2,
+        1
+      ],
+      [
+        "B5",
+        2,
+        1
+      ],
+      [
+        "C4",
+        2,
+        1
+      ]
+    ]
+  },
+  "rounds": [
+    {
+      "versions": {
+        "0.9.0": {
+          "planned": 48,
+          "complete": 48,
+          "tool_used": 8,
+          "calculator_used": 8,
+          "batches": 8,
+          "all": {
+            "right": 48,
+            "false_approval": 0,
+            "pending": 0,
+            "not_replayable": 0,
+            "missing": 0,
+            "unsubmitted": 0,
+            "out_of_range": 0
+          },
+          "paired": {
+            "right": 48,
+            "false_approval": 0,
+            "pending": 0,
+            "not_replayable": 0,
+            "missing": 0,
+            "unsubmitted": 0,
+            "out_of_range": 0
+          },
+          "cost": {
+            "attempts": 8,
+            "reported": {
+              "input": 189240,
+              "output": 105647,
+              "cacheRead": 857856,
+              "cacheWrite": 0,
+              "totalTokens": 1152743
+            },
+            "accepted_tokens": 1152743,
+            "unmetered": 0,
+            "states": {
+              "accepted": 8
+            },
+            "calculator_calls": 73,
+            "verification_calls": 8
+          },
+          "paired_cost": {
+            "attempts": 8,
+            "reported": {
+              "input": 189240,
+              "output": 105647,
+              "cacheRead": 857856,
+              "cacheWrite": 0,
+              "totalTokens": 1152743
+            },
+            "accepted_tokens": 1152743,
+            "unmetered": 0,
+            "states": {
+              "accepted": 8
+            },
+            "calculator_calls": 73,
+            "verification_calls": 8
+          }
+        },
+        "1.0.0": {
+          "planned": 48,
+          "complete": 48,
+          "tool_used": 8,
+          "calculator_used": 8,
+          "batches": 8,
+          "all": {
+            "right": 48,
+            "false_approval": 0,
+            "pending": 0,
+            "not_replayable": 0,
+            "missing": 0,
+            "unsubmitted": 0,
+            "out_of_range": 0
+          },
+          "paired": {
+            "right": 48,
+            "false_approval": 0,
+            "pending": 0,
+            "not_replayable": 0,
+            "missing": 0,
+            "unsubmitted": 0,
+            "out_of_range": 0
+          },
+          "cost": {
+            "attempts": 8,
+            "reported": {
+              "input": 142005,
+              "output": 68313,
+              "cacheRead": 422400,
+              "cacheWrite": 0,
+              "totalTokens": 632718
+            },
+            "accepted_tokens": 632718,
+            "unmetered": 0,
+            "states": {
+              "accepted": 8
+            },
+            "calculator_calls": 51,
+            "verification_calls": 8
+          },
+          "paired_cost": {
+            "attempts": 8,
+            "reported": {
+              "input": 142005,
+              "output": 68313,
+              "cacheRead": 422400,
+              "cacheWrite": 0,
+              "totalTokens": 632718
+            },
+            "accepted_tokens": 632718,
+            "unmetered": 0,
+            "states": {
+              "accepted": 8
+            },
+            "calculator_calls": 51,
+            "verification_calls": 8
+          }
+        }
+      },
+      "pairs": 48,
+      "scheduled": 48,
+      "corrected": 0,
+      "regressed": 0,
+      "paired_gain_pp": 0.0,
+      "full_gain_pp": 0.0,
+      "reported_tokens_pct": -45.112,
+      "differences": []
+    },
+    {
+      "versions": {
+        "0.9.0": {
+          "planned": 48,
+          "complete": 48,
+          "tool_used": 8,
+          "calculator_used": 8,
+          "batches": 8,
+          "all": {
+            "right": 45,
+            "false_approval": 3,
+            "pending": 0,
+            "not_replayable": 0,
+            "missing": 0,
+            "unsubmitted": 0,
+            "out_of_range": 0
+          },
+          "paired": {
+            "right": 45,
+            "false_approval": 3,
+            "pending": 0,
+            "not_replayable": 0,
+            "missing": 0,
+            "unsubmitted": 0,
+            "out_of_range": 0
+          },
+          "cost": {
+            "attempts": 8,
+            "reported": {
+              "input": 175051,
+              "output": 84415,
+              "cacheRead": 418816,
+              "cacheWrite": 0,
+              "totalTokens": 678282
+            },
+            "accepted_tokens": 678282,
+            "unmetered": 0,
+            "states": {
+              "accepted": 8
+            },
+            "calculator_calls": 41,
+            "verification_calls": 8
+          },
+          "paired_cost": {
+            "attempts": 8,
+            "reported": {
+              "input": 175051,
+              "output": 84415,
+              "cacheRead": 418816,
+              "cacheWrite": 0,
+              "totalTokens": 678282
+            },
+            "accepted_tokens": 678282,
+            "unmetered": 0,
+            "states": {
+              "accepted": 8
+            },
+            "calculator_calls": 41,
+            "verification_calls": 8
+          }
+        },
+        "1.0.0": {
+          "planned": 48,
+          "complete": 48,
+          "tool_used": 8,
+          "calculator_used": 8,
+          "batches": 8,
+          "all": {
+            "right": 48,
+            "false_approval": 0,
+            "pending": 0,
+            "not_replayable": 0,
+            "missing": 0,
+            "unsubmitted": 0,
+            "out_of_range": 0
+          },
+          "paired": {
+            "right": 48,
+            "false_approval": 0,
+            "pending": 0,
+            "not_replayable": 0,
+            "missing": 0,
+            "unsubmitted": 0,
+            "out_of_range": 0
+          },
+          "cost": {
+            "attempts": 8,
+            "reported": {
+              "input": 163400,
+              "output": 76801,
+              "cacheRead": 470272,
+              "cacheWrite": 0,
+              "totalTokens": 710473
+            },
+            "accepted_tokens": 710473,
+            "unmetered": 0,
+            "states": {
+              "accepted": 8
+            },
+            "calculator_calls": 57,
+            "verification_calls": 8
+          },
+          "paired_cost": {
+            "attempts": 8,
+            "reported": {
+              "input": 163400,
+              "output": 76801,
+              "cacheRead": 470272,
+              "cacheWrite": 0,
+              "totalTokens": 710473
+            },
+            "accepted_tokens": 710473,
+            "unmetered": 0,
+            "states": {
+              "accepted": 8
+            },
+            "calculator_calls": 57,
+            "verification_calls": 8
+          }
+        }
+      },
+      "pairs": 48,
+      "scheduled": 48,
+      "corrected": 3,
+      "regressed": 0,
+      "paired_gain_pp": 6.25,
+      "full_gain_pp": 6.25,
+      "reported_tokens_pct": 4.746,
+      "differences": [
+        [
+          "A2",
+          2,
+          1
+        ],
+        [
+          "B5",
+          2,
+          1
+        ],
+        [
+          "C4",
+          2,
+          1
+        ]
+      ]
+    }
+  ],
+  "model": "step-5",
+  "thinking": "high",
+  "provider": "step",
+  "unique": 48,
+  "sha256": {
+    "pricing.json": "caddbbf5812dad45bfe08157a8e664f1767ef999dc3919c3b0880cf473a54c3c",
+    "engines.json": "864f8cae522e5c5d5809088a61008ed8f8cc0310de7f8c8eca5279667c75b977",
+    "submissions.json": "4fdf108efafef22ff003273473e203194c692ecdf85f2eed47c0948dc3592cb3",
+    "validation.json": "a8f4e4eb7fce8f08496d25c5727e0c575320aa08250ff0c73250d9208298efa5"
+  },
+  "box_example": {
+    "case": "A2",
+    "area": 24727,
+    "capacity": 2856,
+    "unit": 125,
+    "samples": 5,
+    "rounds": [
+      [
+        "right",
+        "right"
+      ],
+      [
+        "false_approval",
+        "right"
+      ]
+    ],
+    "points": [
+      {
+        "n": 2854,
+        "baseline": 24852,
+        "candidate": 24852,
+        "difference": 0
+      },
+      {
+        "n": 2855,
+        "baseline": 24852,
+        "candidate": 24852,
+        "difference": 0
+      },
+      {
+        "n": 2856,
+        "baseline": 24852,
+        "candidate": 24977,
+        "difference": 125
+      },
+      {
+        "n": 2857,
+        "baseline": 24977,
+        "candidate": 24977,
+        "difference": 0
+      },
+      {
+        "n": 2858,
+        "baseline": 24977,
+        "candidate": 24977,
+        "difference": 0
+      }
+    ]
+  },
+  "validation": {
+    "all": {
+      "versions": {
+        "0.9.0": {
+          "planned": 96,
+          "complete": 96,
+          "tool_used": 16,
+          "calculator_used": 16,
+          "batches": 16,
+          "all": {
+            "right": 91,
+            "false_approval": 2,
+            "pending": 0,
+            "not_replayable": 3,
+            "missing": 0,
+            "unsubmitted": 0,
+            "out_of_range": 0
+          },
+          "paired": {
+            "right": 91,
+            "false_approval": 2,
+            "pending": 0,
+            "not_replayable": 3,
+            "missing": 0,
+            "unsubmitted": 0,
+            "out_of_range": 0
+          },
+          "cost": {
+            "attempts": 16,
+            "reported": {
+              "input": 312744,
+              "output": 153332,
+              "cacheRead": 873472,
+              "cacheWrite": 0,
+              "totalTokens": 1339548
+            },
+            "accepted_tokens": 1339548,
+            "unmetered": 0,
+            "states": {
+              "accepted": 16
+            },
+            "calculator_calls": 97,
+            "verification_calls": 16
+          },
+          "paired_cost": {
+            "attempts": 16,
+            "reported": {
+              "input": 312744,
+              "output": 153332,
+              "cacheRead": 873472,
+              "cacheWrite": 0,
+              "totalTokens": 1339548
+            },
+            "accepted_tokens": 1339548,
+            "unmetered": 0,
+            "states": {
+              "accepted": 16
+            },
+            "calculator_calls": 97,
+            "verification_calls": 16
+          }
+        },
+        "1.0.0": {
+          "planned": 96,
+          "complete": 96,
+          "tool_used": 16,
+          "calculator_used": 16,
+          "batches": 16,
+          "all": {
+            "right": 94,
+            "false_approval": 0,
+            "pending": 0,
+            "not_replayable": 2,
+            "missing": 0,
+            "unsubmitted": 0,
+            "out_of_range": 0
+          },
+          "paired": {
+            "right": 94,
+            "false_approval": 0,
+            "pending": 0,
+            "not_replayable": 2,
+            "missing": 0,
+            "unsubmitted": 0,
+            "out_of_range": 0
+          },
+          "cost": {
+            "attempts": 16,
+            "reported": {
+              "input": 269713,
+              "output": 128974,
+              "cacheRead": 612352,
+              "cacheWrite": 0,
+              "totalTokens": 1011039
+            },
+            "accepted_tokens": 1011039,
+            "unmetered": 0,
+            "states": {
+              "accepted": 16
+            },
+            "calculator_calls": 73,
+            "verification_calls": 16
+          },
+          "paired_cost": {
+            "attempts": 16,
+            "reported": {
+              "input": 269713,
+              "output": 128974,
+              "cacheRead": 612352,
+              "cacheWrite": 0,
+              "totalTokens": 1011039
+            },
+            "accepted_tokens": 1011039,
+            "unmetered": 0,
+            "states": {
+              "accepted": 16
+            },
+            "calculator_calls": 73,
+            "verification_calls": 16
+          }
+        }
+      },
+      "pairs": 96,
+      "scheduled": 96,
+      "corrected": 5,
+      "regressed": 2,
+      "paired_gain_pp": 3.125,
+      "full_gain_pp": 3.125,
+      "reported_tokens_pct": -24.524,
+      "differences": [
+        [
+          "C1",
+          2,
+          1
+        ],
+        [
+          "C3",
+          1,
+          1
+        ],
+        [
+          "D2",
+          1,
+          -1
+        ],
+        [
+          "G2",
+          2,
+          1
+        ],
+        [
+          "G3",
+          2,
+          1
+        ],
+        [
+          "G6",
+          2,
+          1
+        ],
+        [
+          "H1",
+          1,
+          -1
+        ]
+      ]
+    },
+    "first_attempt": {
+      "versions": {
+        "0.9.0": {
+          "planned": 96,
+          "complete": 96,
+          "tool_used": 16,
+          "calculator_used": 16,
+          "batches": 16,
+          "all": {
+            "right": 91,
+            "false_approval": 2,
+            "pending": 0,
+            "not_replayable": 3,
+            "missing": 0,
+            "unsubmitted": 0,
+            "out_of_range": 0
+          },
+          "paired": {
+            "right": 91,
+            "false_approval": 2,
+            "pending": 0,
+            "not_replayable": 3,
+            "missing": 0,
+            "unsubmitted": 0,
+            "out_of_range": 0
+          },
+          "cost": {
+            "attempts": 16,
+            "reported": {
+              "input": 312744,
+              "output": 153332,
+              "cacheRead": 873472,
+              "cacheWrite": 0,
+              "totalTokens": 1339548
+            },
+            "accepted_tokens": 1339548,
+            "unmetered": 0,
+            "states": {
+              "accepted": 16
+            },
+            "calculator_calls": 97,
+            "verification_calls": 16
+          },
+          "paired_cost": {
+            "attempts": 16,
+            "reported": {
+              "input": 312744,
+              "output": 153332,
+              "cacheRead": 873472,
+              "cacheWrite": 0,
+              "totalTokens": 1339548
+            },
+            "accepted_tokens": 1339548,
+            "unmetered": 0,
+            "states": {
+              "accepted": 16
+            },
+            "calculator_calls": 97,
+            "verification_calls": 16
+          }
+        },
+        "1.0.0": {
+          "planned": 96,
+          "complete": 96,
+          "tool_used": 16,
+          "calculator_used": 16,
+          "batches": 16,
+          "all": {
+            "right": 94,
+            "false_approval": 0,
+            "pending": 0,
+            "not_replayable": 2,
+            "missing": 0,
+            "unsubmitted": 0,
+            "out_of_range": 0
+          },
+          "paired": {
+            "right": 94,
+            "false_approval": 0,
+            "pending": 0,
+            "not_replayable": 2,
+            "missing": 0,
+            "unsubmitted": 0,
+            "out_of_range": 0
+          },
+          "cost": {
+            "attempts": 16,
+            "reported": {
+              "input": 269713,
+              "output": 128974,
+              "cacheRead": 612352,
+              "cacheWrite": 0,
+              "totalTokens": 1011039
+            },
+            "accepted_tokens": 1011039,
+            "unmetered": 0,
+            "states": {
+              "accepted": 16
+            },
+            "calculator_calls": 73,
+            "verification_calls": 16
+          },
+          "paired_cost": {
+            "attempts": 16,
+            "reported": {
+              "input": 269713,
+              "output": 128974,
+              "cacheRead": 612352,
+              "cacheWrite": 0,
+              "totalTokens": 1011039
+            },
+            "accepted_tokens": 1011039,
+            "unmetered": 0,
+            "states": {
+              "accepted": 16
+            },
+            "calculator_calls": 73,
+            "verification_calls": 16
+          }
+        }
+      },
+      "pairs": 96,
+      "scheduled": 96,
+      "corrected": 5,
+      "regressed": 2,
+      "paired_gain_pp": 3.125,
+      "full_gain_pp": 3.125,
+      "reported_tokens_pct": -24.524,
+      "differences": [
+        [
+          "C1",
+          2,
+          1
+        ],
+        [
+          "C3",
+          1,
+          1
+        ],
+        [
+          "D2",
+          1,
+          -1
+        ],
+        [
+          "G2",
+          2,
+          1
+        ],
+        [
+          "G3",
+          2,
+          1
+        ],
+        [
+          "G6",
+          2,
+          1
+        ],
+        [
+          "H1",
+          1,
+          -1
+        ]
+      ]
+    },
+    "rounds": [
+      {
+        "versions": {
+          "0.9.0": {
+            "planned": 48,
+            "complete": 48,
+            "tool_used": 8,
+            "calculator_used": 8,
+            "batches": 8,
+            "all": {
+              "right": 47,
+              "false_approval": 1,
+              "pending": 0,
+              "not_replayable": 0,
+              "missing": 0,
+              "unsubmitted": 0,
+              "out_of_range": 0
+            },
+            "paired": {
+              "right": 47,
+              "false_approval": 1,
+              "pending": 0,
+              "not_replayable": 0,
+              "missing": 0,
+              "unsubmitted": 0,
+              "out_of_range": 0
+            },
+            "cost": {
+              "attempts": 8,
+              "reported": {
+                "input": 161325,
+                "output": 80928,
+                "cacheRead": 489728,
+                "cacheWrite": 0,
+                "totalTokens": 731981
+              },
+              "accepted_tokens": 731981,
+              "unmetered": 0,
+              "states": {
+                "accepted": 8
+              },
+              "calculator_calls": 52,
+              "verification_calls": 8
+            },
+            "paired_cost": {
+              "attempts": 8,
+              "reported": {
+                "input": 161325,
+                "output": 80928,
+                "cacheRead": 489728,
+                "cacheWrite": 0,
+                "totalTokens": 731981
+              },
+              "accepted_tokens": 731981,
+              "unmetered": 0,
+              "states": {
+                "accepted": 8
+              },
+              "calculator_calls": 52,
+              "verification_calls": 8
+            }
+          },
+          "1.0.0": {
+            "planned": 48,
+            "complete": 48,
+            "tool_used": 8,
+            "calculator_used": 8,
+            "batches": 8,
+            "all": {
+              "right": 46,
+              "false_approval": 0,
+              "pending": 0,
+              "not_replayable": 2,
+              "missing": 0,
+              "unsubmitted": 0,
+              "out_of_range": 0
+            },
+            "paired": {
+              "right": 46,
+              "false_approval": 0,
+              "pending": 0,
+              "not_replayable": 2,
+              "missing": 0,
+              "unsubmitted": 0,
+              "out_of_range": 0
+            },
+            "cost": {
+              "attempts": 8,
+              "reported": {
+                "input": 147634,
+                "output": 67373,
+                "cacheRead": 302848,
+                "cacheWrite": 0,
+                "totalTokens": 517855
+              },
+              "accepted_tokens": 517855,
+              "unmetered": 0,
+              "states": {
+                "accepted": 8
+              },
+              "calculator_calls": 37,
+              "verification_calls": 8
+            },
+            "paired_cost": {
+              "attempts": 8,
+              "reported": {
+                "input": 147634,
+                "output": 67373,
+                "cacheRead": 302848,
+                "cacheWrite": 0,
+                "totalTokens": 517855
+              },
+              "accepted_tokens": 517855,
+              "unmetered": 0,
+              "states": {
+                "accepted": 8
+              },
+              "calculator_calls": 37,
+              "verification_calls": 8
+            }
+          }
+        },
+        "pairs": 48,
+        "scheduled": 48,
+        "corrected": 1,
+        "regressed": 2,
+        "paired_gain_pp": -2.083,
+        "full_gain_pp": -2.083,
+        "reported_tokens_pct": -29.253,
+        "differences": [
+          [
+            "C3",
+            1,
+            1
+          ],
+          [
+            "D2",
+            1,
+            -1
+          ],
+          [
+            "H1",
+            1,
+            -1
+          ]
+        ]
+      },
+      {
+        "versions": {
+          "0.9.0": {
+            "planned": 48,
+            "complete": 48,
+            "tool_used": 8,
+            "calculator_used": 8,
+            "batches": 8,
+            "all": {
+              "right": 44,
+              "false_approval": 1,
+              "pending": 0,
+              "not_replayable": 3,
+              "missing": 0,
+              "unsubmitted": 0,
+              "out_of_range": 0
+            },
+            "paired": {
+              "right": 44,
+              "false_approval": 1,
+              "pending": 0,
+              "not_replayable": 3,
+              "missing": 0,
+              "unsubmitted": 0,
+              "out_of_range": 0
+            },
+            "cost": {
+              "attempts": 8,
+              "reported": {
+                "input": 151419,
+                "output": 72404,
+                "cacheRead": 383744,
+                "cacheWrite": 0,
+                "totalTokens": 607567
+              },
+              "accepted_tokens": 607567,
+              "unmetered": 0,
+              "states": {
+                "accepted": 8
+              },
+              "calculator_calls": 45,
+              "verification_calls": 8
+            },
+            "paired_cost": {
+              "attempts": 8,
+              "reported": {
+                "input": 151419,
+                "output": 72404,
+                "cacheRead": 383744,
+                "cacheWrite": 0,
+                "totalTokens": 607567
+              },
+              "accepted_tokens": 607567,
+              "unmetered": 0,
+              "states": {
+                "accepted": 8
+              },
+              "calculator_calls": 45,
+              "verification_calls": 8
+            }
+          },
+          "1.0.0": {
+            "planned": 48,
+            "complete": 48,
+            "tool_used": 8,
+            "calculator_used": 8,
+            "batches": 8,
+            "all": {
+              "right": 48,
+              "false_approval": 0,
+              "pending": 0,
+              "not_replayable": 0,
+              "missing": 0,
+              "unsubmitted": 0,
+              "out_of_range": 0
+            },
+            "paired": {
+              "right": 48,
+              "false_approval": 0,
+              "pending": 0,
+              "not_replayable": 0,
+              "missing": 0,
+              "unsubmitted": 0,
+              "out_of_range": 0
+            },
+            "cost": {
+              "attempts": 8,
+              "reported": {
+                "input": 122079,
+                "output": 61601,
+                "cacheRead": 309504,
+                "cacheWrite": 0,
+                "totalTokens": 493184
+              },
+              "accepted_tokens": 493184,
+              "unmetered": 0,
+              "states": {
+                "accepted": 8
+              },
+              "calculator_calls": 36,
+              "verification_calls": 8
+            },
+            "paired_cost": {
+              "attempts": 8,
+              "reported": {
+                "input": 122079,
+                "output": 61601,
+                "cacheRead": 309504,
+                "cacheWrite": 0,
+                "totalTokens": 493184
+              },
+              "accepted_tokens": 493184,
+              "unmetered": 0,
+              "states": {
+                "accepted": 8
+              },
+              "calculator_calls": 36,
+              "verification_calls": 8
+            }
+          }
+        },
+        "pairs": 48,
+        "scheduled": 48,
+        "corrected": 4,
+        "regressed": 0,
+        "paired_gain_pp": 8.333,
+        "full_gain_pp": 8.333,
+        "reported_tokens_pct": -18.826,
+        "differences": [
+          [
+            "C1",
+            2,
+            1
+          ],
+          [
+            "G2",
+            2,
+            1
+          ],
+          [
+            "G3",
+            2,
+            1
+          ],
+          [
+            "G6",
+            2,
+            1
+          ]
+        ]
+      }
+    ],
+    "unique": 96
+  }
+}

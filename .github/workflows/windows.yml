@@ -18,4 +18,11 @@ jobs:
           python-version: '3.13'
           architecture: x64
       - run: python -IB -Xutf8 tools/test_windows.py
+      - run: python -IB -Xutf8 benchmarks/assisted/replay.py
+      - run: python -IB -Xutf8 benchmarks/upgrade/replay.py
+      - run: python -IB -Xutf8 benchmarks/upgrade/engines.py
+      - run: python -IB -Xutf8 benchmarks/upgrade/faults.py
+      - run: python -IB -Xutf8 benchmarks/upgrade/compare.py
+      - run: python -IB -Xutf8 benchmarks/domains/replay.py
+      - run: python -IB -Xutf8 examples/first-check/run.py
       - run: python -IB -Xutf8 tools/build_release.py

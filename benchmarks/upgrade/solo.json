@@ -1,0 +1,1539 @@
+{
+  "records": [
+    {
+      "series": "original",
+      "group": "A",
+      "repeat": 1,
+      "version": "solo",
+      "accepted": 1,
+      "source": "802c2545d38f6fca2a3fd991ad6f4e815be1b99e54a0671251ff9cf9937de88b",
+      "prompt": "af7eb16efc7b86db950cc39157122faf9049b6e28d3e6fbc5bf4b4e0d3805b03",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 21858,
+            "output": 13966,
+            "cacheRead": 66816,
+            "cacheWrite": 0,
+            "totalTokens": 102640
+          },
+          "calculate": 7,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "A1": [
+          9753662,
+          22435,
+          341378113,
+          341378216
+        ],
+        "A2": [
+          2856,
+          24734,
+          24859,
+          24984
+        ],
+        "A3": "E",
+        "A4": [
+          108,
+          4822,
+          -26584,
+          -26583
+        ],
+        "A5": [
+          167,
+          23612,
+          837182,
+          23346
+        ],
+        "A6": [
+          7628332,
+          2477,
+          793353768,
+          793353959
+        ]
+      }
+    },
+    {
+      "series": "original",
+      "group": "B",
+      "repeat": 1,
+      "version": "solo",
+      "accepted": 1,
+      "source": "2d41d592bf97f132f656c48c800b52119994b8e0663d1fd344a1de51a40cf72d",
+      "prompt": "8629da7193a1f72dd5e34fee5641a5b2c8ccf386cefefe883e1bf49da93caaf3",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 14014,
+            "output": 7805,
+            "cacheRead": 9216,
+            "cacheWrite": 0,
+            "totalTokens": 31035
+          },
+          "calculate": 2,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "B1": "E",
+        "B2": "E",
+        "B3": [
+          92,
+          22181,
+          1743109,
+          1743461
+        ],
+        "B4": [
+          8350891,
+          10466,
+          10465,
+          10466
+        ],
+        "B5": [
+          1012,
+          9384,
+          9752,
+          10120
+        ],
+        "B6": [
+          850,
+          19105,
+          353719,
+          18932
+        ]
+      }
+    },
+    {
+      "series": "original",
+      "group": "C",
+      "repeat": 1,
+      "version": "solo",
+      "accepted": 1,
+      "source": "4f7670315a8f10b0e8f01a73b5bc221eb0e122a64da339e267a6e44b7b9714a1",
+      "prompt": "13f7287898b23198e6d0fe5b600b755a3c3e683e36e5ba9e7b13ef21c28b12b8",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 16417,
+            "output": 10554,
+            "cacheRead": 70400,
+            "cacheWrite": 0,
+            "totalTokens": 97371
+          },
+          "calculate": 9,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "C1": "E",
+        "C2": "E",
+        "C3": [
+          5020971,
+          19924,
+          356287299,
+          356287722
+        ],
+        "C4": "E",
+        "C5": "E",
+        "C6": "E"
+      }
+    },
+    {
+      "series": "original",
+      "group": "D",
+      "repeat": 1,
+      "version": "solo",
+      "accepted": 1,
+      "source": "bb7424480c91da3f1a585b64ed27c98567c5deaa4acd08ef352fe4d33af2e79e",
+      "prompt": "9c51564f17b176415f57ab4c114d1fdb9b12f2f768e9bb894db0f2d69b2f4062",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 14289,
+            "output": 10981,
+            "cacheRead": 48384,
+            "cacheWrite": 0,
+            "totalTokens": 73654
+          },
+          "calculate": 6,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "D1": [
+          526,
+          2920,
+          324436,
+          2809
+        ],
+        "D2": [
+          403,
+          2650,
+          5516746,
+          5517082
+        ],
+        "D3": [
+          6,
+          1645,
+          -399631,
+          -399630
+        ],
+        "D4": "E",
+        "D5": "E",
+        "D6": "E"
+      }
+    },
+    {
+      "series": "original",
+      "group": "E",
+      "repeat": 1,
+      "version": "solo",
+      "accepted": 1,
+      "source": "0446a5c4588ee2d8279d997cbb9afcbe326ea04d247ff3e58576884f7ed45595",
+      "prompt": "4fdaa81630253feae0bf4baa11f26c3d4f55f2a141ba773f03c07ce3082894e8",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 27035,
+            "output": 9208,
+            "cacheRead": 68096,
+            "cacheWrite": 0,
+            "totalTokens": 104339
+          },
+          "calculate": 7,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "E1": "E",
+        "E2": [
+          3114102,
+          3997,
+          52951302,
+          52951725
+        ],
+        "E3": [
+          59,
+          14481,
+          2540859,
+          2541122
+        ],
+        "E4": [
+          720,
+          22361,
+          22675,
+          22989
+        ],
+        "E5": [
+          16,
+          18777,
+          -363357,
+          -363356
+        ],
+        "E6": "E"
+      }
+    },
+    {
+      "series": "original",
+      "group": "F",
+      "repeat": 1,
+      "version": "solo",
+      "accepted": 1,
+      "source": "8f98bae5ecd6408a3f64ce58b4d45844917470993900b867a0f0b54acafeb8f4",
+      "prompt": "56e22c814f476d86580544c732290ce672cf82daa89e6a4b74f19e6475d250cc",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 11958,
+            "output": 7928,
+            "cacheRead": 32512,
+            "cacheWrite": 0,
+            "totalTokens": 52398
+          },
+          "calculate": 9,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "F1": "E",
+        "F2": "E",
+        "F3": "E",
+        "F4": "E",
+        "F5": [
+          3365813,
+          14891,
+          407072200,
+          407072586
+        ],
+        "F6": "E"
+      }
+    },
+    {
+      "series": "original",
+      "group": "G",
+      "repeat": 1,
+      "version": "solo",
+      "accepted": 1,
+      "source": "cdf3137108d96c0316b057d9b4b7e3bdeea39de897bd12985309ea4d6d52ff61",
+      "prompt": "d422e275d33c8a2182332bf232c325b07c54ec8c2cd643943e1cad21b340767d",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 11490,
+            "output": 7601,
+            "cacheRead": 38144,
+            "cacheWrite": 0,
+            "totalTokens": 57235
+          },
+          "calculate": 12,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "G1": "E",
+        "G2": "E",
+        "G3": [
+          3774216,
+          7540,
+          143442431,
+          143442828
+        ],
+        "G4": "E",
+        "G5": "E",
+        "G6": "E"
+      }
+    },
+    {
+      "series": "original",
+      "group": "H",
+      "repeat": 1,
+      "version": "solo",
+      "accepted": 1,
+      "source": "74129c56125be1926422583496df5c7d991c394f7f873b6b268b649742073e0c",
+      "prompt": "f82e1951aa1f0643b79f3c776b4fb4b6046cb7eb8eaae179df6c5865006e8991",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 33573,
+            "output": 20050,
+            "cacheRead": 108032,
+            "cacheWrite": 0,
+            "totalTokens": 161655
+          },
+          "calculate": 9,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "H1": "E",
+        "H2": [
+          904,
+          19366,
+          477346,
+          19233
+        ],
+        "H3": "E",
+        "H4": [
+          686,
+          17360,
+          1640512,
+          1640741
+        ],
+        "H5": [
+          3497554,
+          5973,
+          381134426,
+          381134839
+        ],
+        "H6": [
+          10237028,
+          3091,
+          1054422896,
+          1054423157
+        ]
+      }
+    },
+    {
+      "series": "original",
+      "group": "A",
+      "repeat": 2,
+      "version": "solo",
+      "accepted": 1,
+      "source": "802c2545d38f6fca2a3fd991ad6f4e815be1b99e54a0671251ff9cf9937de88b",
+      "prompt": "af7eb16efc7b86db950cc39157122faf9049b6e28d3e6fbc5bf4b4e0d3805b03",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 11076,
+            "output": 7111,
+            "cacheRead": 24832,
+            "cacheWrite": 0,
+            "totalTokens": 43019
+          },
+          "calculate": 4,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "A1": [
+          9753662,
+          22435,
+          341378113,
+          341378216
+        ],
+        "A2": [
+          2856,
+          24727,
+          24852,
+          24977
+        ],
+        "A3": "E",
+        "A4": [
+          656758,
+          4822,
+          4821,
+          4822
+        ],
+        "A5": [
+          167,
+          23612,
+          837182,
+          23346
+        ],
+        "A6": [
+          7628332,
+          2477,
+          793353768,
+          793353959
+        ]
+      }
+    },
+    {
+      "series": "original",
+      "group": "B",
+      "repeat": 2,
+      "version": "solo",
+      "accepted": 1,
+      "source": "2d41d592bf97f132f656c48c800b52119994b8e0663d1fd344a1de51a40cf72d",
+      "prompt": "8629da7193a1f72dd5e34fee5641a5b2c8ccf386cefefe883e1bf49da93caaf3",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 11592,
+            "output": 7157,
+            "cacheRead": 14592,
+            "cacheWrite": 0,
+            "totalTokens": 33341
+          },
+          "calculate": 3,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "B1": "E",
+        "B2": "E",
+        "B3": [
+          92,
+          22181,
+          1743109,
+          1743461
+        ],
+        "B4": [
+          8350891,
+          10466,
+          10465,
+          10466
+        ],
+        "B5": [
+          1012,
+          9384,
+          9752,
+          10120
+        ],
+        "B6": [
+          850,
+          19105,
+          353719,
+          18932
+        ]
+      }
+    },
+    {
+      "series": "original",
+      "group": "C",
+      "repeat": 2,
+      "version": "solo",
+      "accepted": 1,
+      "source": "4f7670315a8f10b0e8f01a73b5bc221eb0e122a64da339e267a6e44b7b9714a1",
+      "prompt": "13f7287898b23198e6d0fe5b600b755a3c3e683e36e5ba9e7b13ef21c28b12b8",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 22455,
+            "output": 8529,
+            "cacheRead": 12544,
+            "cacheWrite": 0,
+            "totalTokens": 43528
+          },
+          "calculate": 4,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "C1": "E",
+        "C2": "E",
+        "C3": [
+          5020971,
+          19924,
+          356287299,
+          356287722
+        ],
+        "C4": [
+          2484,
+          2665,
+          2800,
+          2935
+        ],
+        "C5": "E",
+        "C6": "E"
+      }
+    },
+    {
+      "series": "original",
+      "group": "D",
+      "repeat": 2,
+      "version": "solo",
+      "accepted": 1,
+      "source": "bb7424480c91da3f1a585b64ed27c98567c5deaa4acd08ef352fe4d33af2e79e",
+      "prompt": "9c51564f17b176415f57ab4c114d1fdb9b12f2f768e9bb894db0f2d69b2f4062",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 12849,
+            "output": 8725,
+            "cacheRead": 41472,
+            "cacheWrite": 0,
+            "totalTokens": 63046
+          },
+          "calculate": 5,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "D1": [
+          526,
+          2920,
+          324436,
+          2809
+        ],
+        "D2": [
+          403,
+          2650,
+          5516746,
+          5517082
+        ],
+        "D3": [
+          6,
+          1645,
+          -399631,
+          -399630
+        ],
+        "D4": "E",
+        "D5": "E",
+        "D6": "E"
+      }
+    },
+    {
+      "series": "original",
+      "group": "E",
+      "repeat": 2,
+      "version": "solo",
+      "accepted": 1,
+      "source": "0446a5c4588ee2d8279d997cbb9afcbe326ea04d247ff3e58576884f7ed45595",
+      "prompt": "4fdaa81630253feae0bf4baa11f26c3d4f55f2a141ba773f03c07ce3082894e8",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 20453,
+            "output": 18494,
+            "cacheRead": 48384,
+            "cacheWrite": 0,
+            "totalTokens": 87331
+          },
+          "calculate": 4,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "E1": "E",
+        "E2": [
+          3114102,
+          3997,
+          52951302,
+          52951725
+        ],
+        "E3": [
+          59,
+          14481,
+          2540859,
+          2541122
+        ],
+        "E4": [
+          720,
+          22361,
+          22675,
+          22989
+        ],
+        "E5": [
+          16,
+          18777,
+          -363357,
+          -363356
+        ],
+        "E6": "E"
+      }
+    },
+    {
+      "series": "original",
+      "group": "F",
+      "repeat": 2,
+      "version": "solo",
+      "accepted": 1,
+      "source": "8f98bae5ecd6408a3f64ce58b4d45844917470993900b867a0f0b54acafeb8f4",
+      "prompt": "56e22c814f476d86580544c732290ce672cf82daa89e6a4b74f19e6475d250cc",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 12613,
+            "output": 7858,
+            "cacheRead": 26880,
+            "cacheWrite": 0,
+            "totalTokens": 47351
+          },
+          "calculate": 4,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "F1": "E",
+        "F2": "E",
+        "F3": "E",
+        "F4": "E",
+        "F5": [
+          3365813,
+          14891,
+          407072200,
+          407072586
+        ],
+        "F6": "E"
+      }
+    },
+    {
+      "series": "original",
+      "group": "G",
+      "repeat": 2,
+      "version": "solo",
+      "accepted": 1,
+      "source": "cdf3137108d96c0316b057d9b4b7e3bdeea39de897bd12985309ea4d6d52ff61",
+      "prompt": "d422e275d33c8a2182332bf232c325b07c54ec8c2cd643943e1cad21b340767d",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 13600,
+            "output": 5981,
+            "cacheRead": 3072,
+            "cacheWrite": 0,
+            "totalTokens": 22653
+          },
+          "calculate": 2,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "G1": "E",
+        "G2": "E",
+        "G3": [
+          3774216,
+          7540,
+          143442431,
+          143442828
+        ],
+        "G4": "E",
+        "G5": "E",
+        "G6": "E"
+      }
+    },
+    {
+      "series": "original",
+      "group": "H",
+      "repeat": 2,
+      "version": "solo",
+      "accepted": 1,
+      "source": "74129c56125be1926422583496df5c7d991c394f7f873b6b268b649742073e0c",
+      "prompt": "f82e1951aa1f0643b79f3c776b4fb4b6046cb7eb8eaae179df6c5865006e8991",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 15504,
+            "output": 11965,
+            "cacheRead": 44288,
+            "cacheWrite": 0,
+            "totalTokens": 71757
+          },
+          "calculate": 6,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "H1": "E",
+        "H2": [
+          904,
+          19366,
+          477346,
+          19233
+        ],
+        "H3": "E",
+        "H4": [
+          686,
+          17360,
+          1640512,
+          1640741
+        ],
+        "H5": [
+          3497554,
+          5973,
+          381134426,
+          381134839
+        ],
+        "H6": [
+          10237028,
+          3091,
+          1054422896,
+          1054423157
+        ]
+      }
+    },
+    {
+      "series": "validation",
+      "group": "A",
+      "repeat": 1,
+      "version": "solo",
+      "accepted": 1,
+      "source": "cff65ea9bcbc9d2dea3a654d4edd2f3fe5f2b04dec26e154a110d15a07d10dc8",
+      "prompt": "1017ed864c2dd37e375df26e390604d50e84464e2008031a19c92fe46068e1a7",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 14339,
+            "output": 9283,
+            "cacheRead": 38656,
+            "cacheWrite": 0,
+            "totalTokens": 62278
+          },
+          "calculate": 5,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "A1": "E",
+        "A2": "E",
+        "A3": [
+          8299256,
+          15969,
+          15968,
+          15969
+        ],
+        "A4": "E",
+        "A5": "E",
+        "A6": "E"
+      }
+    },
+    {
+      "series": "validation",
+      "group": "B",
+      "repeat": 1,
+      "version": "solo",
+      "accepted": 1,
+      "source": "304645ad031f75b086c8c279a581b6358a85b5533da024b368e8ddb044df8dc2",
+      "prompt": "9f996df4211cbae4b0ef37c0c48cd34ff9437b614eba2c4f87e52ed1609bc56a",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 9764,
+            "output": 5087,
+            "cacheRead": 9472,
+            "cacheWrite": 0,
+            "totalTokens": 24323
+          },
+          "calculate": 2,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "B1": [
+          9050724,
+          16320,
+          1104237007,
+          1104237288
+        ],
+        "B2": [
+          798,
+          2325,
+          5649820,
+          5650163
+        ],
+        "B3": "E",
+        "B4": "E",
+        "B5": "E",
+        "B6": "E"
+      }
+    },
+    {
+      "series": "validation",
+      "group": "C",
+      "repeat": 1,
+      "version": "solo",
+      "accepted": 1,
+      "source": "86a386814ac76b9d71ddb12d5ba1a49d3fd17003e5ec998826926a8391308838",
+      "prompt": "4f8359685e504528544c7041656ead61181af7c0e81cf83ffff8eace7d9c4644",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 17421,
+            "output": 11988,
+            "cacheRead": 67584,
+            "cacheWrite": 0,
+            "totalTokens": 96993
+          },
+          "calculate": 8,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "C1": [
+          1787,
+          5083,
+          301662,
+          4921
+        ],
+        "C2": [
+          847917,
+          13222,
+          41544727,
+          41544911
+        ],
+        "C3": [
+          900,
+          13720,
+          13853,
+          13986
+        ],
+        "C4": "E",
+        "C5": "E",
+        "C6": "E"
+      }
+    },
+    {
+      "series": "validation",
+      "group": "D",
+      "repeat": 1,
+      "version": "solo",
+      "accepted": 1,
+      "source": "1033e84831c431b50cf074b33cb456f251a607d6d68faa3fc1485ea56192d093",
+      "prompt": "8fabcafb6f70cd0f6b9aea993bdcdd34a51aab85dd5ced890a97b208815241e8",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 16659,
+            "output": 8947,
+            "cacheRead": 36608,
+            "cacheWrite": 0,
+            "totalTokens": 62214
+          },
+          "calculate": 6,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "D1": [
+          39,
+          19089,
+          1671359,
+          1671613
+        ],
+        "D2": "E",
+        "D3": "E",
+        "D4": "E",
+        "D5": "E",
+        "D6": [
+          8615982,
+          5299,
+          542809515,
+          542809607
+        ]
+      }
+    },
+    {
+      "series": "validation",
+      "group": "E",
+      "repeat": 1,
+      "version": "solo",
+      "accepted": 1,
+      "source": "d7966c3c0572a9c524347b0bb631a582d934ebd3f03c54441db415e6cebcce2f",
+      "prompt": "5ab20fac553ff0760f025ded86dd6d31ea0bd347abb8e3b360aad4e6284a5954",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 9818,
+            "output": 5129,
+            "cacheRead": 25856,
+            "cacheWrite": 0,
+            "totalTokens": 40803
+          },
+          "calculate": 5,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "E1": [
+          4537656,
+          20207,
+          199717316,
+          199717485
+        ],
+        "E2": [
+          7006371,
+          7325,
+          7324,
+          7325
+        ],
+        "E3": "E",
+        "E4": [
+          1277977,
+          15293,
+          98330208,
+          98330483
+        ],
+        "E5": [
+          2562,
+          14483,
+          14652,
+          14821
+        ],
+        "E6": [
+          1880,
+          14684,
+          469013,
+          14469
+        ]
+      }
+    },
+    {
+      "series": "validation",
+      "group": "F",
+      "repeat": 1,
+      "version": "solo",
+      "accepted": 1,
+      "source": "cc03f0872e4e74ef646513e62f9321d2046b7917c3ce251b122ec8eeb35c6d12",
+      "prompt": "d6bfe4c19bac7867397fcad38ea13d93bb331ff628c2b276d72668cccde5f219",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 15735,
+            "output": 11079,
+            "cacheRead": 52224,
+            "cacheWrite": 0,
+            "totalTokens": 79038
+          },
+          "calculate": 5,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "F1": [
+          262,
+          17431,
+          4213744,
+          4213943
+        ],
+        "F2": [
+          9663708,
+          17624,
+          17623,
+          17624
+        ],
+        "F3": [
+          5944462,
+          4330,
+          202124501,
+          202124698
+        ],
+        "F4": [
+          774,
+          21333,
+          746787,
+          21147
+        ],
+        "F5": "E",
+        "F6": "E"
+      }
+    },
+    {
+      "series": "validation",
+      "group": "G",
+      "repeat": 1,
+      "version": "solo",
+      "accepted": 1,
+      "source": "5f852ccfae66be746e46174469851efc767dc6554d5ce5ac2218d3f36d1163e8",
+      "prompt": "1fed93c9ed427b46b766795a2bf7862f4c80fd57dd73f187441813323f90dd7c",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 10142,
+            "output": 6966,
+            "cacheRead": 21248,
+            "cacheWrite": 0,
+            "totalTokens": 38356
+          },
+          "calculate": 4,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "G1": "E",
+        "G2": "E",
+        "G3": "E",
+        "G4": [
+          824,
+          11802,
+          2764200,
+          2764398
+        ],
+        "G5": [
+          8244110,
+          12686,
+          915133852,
+          915134268
+        ],
+        "G6": [
+          9474448,
+          20306,
+          20296,
+          20297
+        ]
+      }
+    },
+    {
+      "series": "validation",
+      "group": "H",
+      "repeat": 1,
+      "version": "solo",
+      "accepted": 1,
+      "source": "2d5d956fee66ece553234798332628b8df32cb92d135dbb948958630225e047d",
+      "prompt": "c7a3650c31e8a8d6decb68e018dd88b7805dd3b1565d40abbf6baf06c00ed1bd",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 14928,
+            "output": 10195,
+            "cacheRead": 62464,
+            "cacheWrite": 0,
+            "totalTokens": 87587
+          },
+          "calculate": 10,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "H1": "E",
+        "H2": [
+          2932,
+          20832,
+          21023,
+          21214
+        ],
+        "H3": "E",
+        "H4": "E",
+        "H5": "E",
+        "H6": [
+          2031,
+          3308,
+          866887,
+          3067
+        ]
+      }
+    },
+    {
+      "series": "validation",
+      "group": "A",
+      "repeat": 2,
+      "version": "solo",
+      "accepted": 1,
+      "source": "7b8af16eeebec8ea13cff1cbb3e39222a3f31fbce00c1e26a2df82a46903c1a4",
+      "prompt": "e4fa9eb775304cfdce5f03eb1880b0a8fdc1edbd38959a62d374a33dfd46ce24",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 14895,
+            "output": 10161,
+            "cacheRead": 42752,
+            "cacheWrite": 0,
+            "totalTokens": 67808
+          },
+          "calculate": 5,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "A1": "E",
+        "A2": [
+          1712899,
+          7550,
+          133607022,
+          133607172
+        ],
+        "A3": [
+          2894,
+          10898,
+          11278,
+          11658
+        ],
+        "A4": [
+          1757,
+          10353,
+          467271,
+          10202
+        ],
+        "A5": [
+          10768308,
+          5418,
+          1087615123,
+          1087615362
+        ],
+        "A6": "E"
+      }
+    },
+    {
+      "series": "validation",
+      "group": "B",
+      "repeat": 2,
+      "version": "solo",
+      "accepted": 1,
+      "source": "dad04fcbbb13cd29d23e4bc36dacb9b0d7de287a6092128364b4de77b2bec423",
+      "prompt": "e833adf666c7087c415cf816a29f3429abbf5780b053db8012085d3b8bca4c82",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 8457,
+            "output": 5899,
+            "cacheRead": 6400,
+            "cacheWrite": 0,
+            "totalTokens": 20756
+          },
+          "calculate": 2,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "B1": "E",
+        "B2": "E",
+        "B3": [
+          524,
+          18738,
+          9517788,
+          9518206
+        ],
+        "B4": "E",
+        "B5": [
+          336,
+          10003,
+          350222,
+          9852
+        ],
+        "B6": "E"
+      }
+    },
+    {
+      "series": "validation",
+      "group": "C",
+      "repeat": 2,
+      "version": "solo",
+      "accepted": 1,
+      "source": "873036c0f207ccd1193f8fd93dc7fb65c380fb3e48f8a7e0ee1714bb9a17f7a8",
+      "prompt": "5b005594519fd7d7f8e2a535bf0214d085de904cddd0aef5cf453675f4e6fa5a",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 42279,
+            "output": 10450,
+            "cacheRead": 22016,
+            "cacheWrite": 0,
+            "totalTokens": 74745
+          },
+          "calculate": 6,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "C1": [
+          2721460,
+          37,
+          89808291,
+          89807994
+        ],
+        "C2": "E",
+        "C3": [
+          758,
+          2968,
+          3102,
+          3236
+        ],
+        "C4": "E",
+        "C5": [
+          1536,
+          7821,
+          742254,
+          7588
+        ],
+        "C6": [
+          77,
+          13037,
+          -52150,
+          -52149
+        ]
+      }
+    },
+    {
+      "series": "validation",
+      "group": "D",
+      "repeat": 2,
+      "version": "solo",
+      "accepted": 1,
+      "source": "fa5075251de5dc212a4d3fcf83e4a63246c1684879f0fbe45b4b29467e10e76c",
+      "prompt": "9c447af4d09105915f89deb5e988d260ca7d79b2bce814cf4cdbb9cd9f6a8281",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 24178,
+            "output": 8442,
+            "cacheRead": 48896,
+            "cacheWrite": 0,
+            "totalTokens": 81516
+          },
+          "calculate": 7,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "D1": [
+          8682576,
+          6948,
+          468632041,
+          468632382
+        ],
+        "D2": "E",
+        "D3": [
+          1581,
+          1080,
+          246339,
+          1046
+        ],
+        "D4": [
+          470,
+          8097,
+          6341200,
+          6341507
+        ],
+        "D5": "E",
+        "D6": [
+          2321229,
+          23364,
+          23363,
+          23364
+        ]
+      }
+    },
+    {
+      "series": "validation",
+      "group": "E",
+      "repeat": 2,
+      "version": "solo",
+      "accepted": 1,
+      "source": "41852f10001ef80cc81351e7021af98626ecbcdb763f6f7ea35a3b1d213c7b43",
+      "prompt": "036a0308738b8fe3165f202e4f51b5edf0b930253e9349cb0b9bb9b21d772774",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 34591,
+            "output": 14127,
+            "cacheRead": 108288,
+            "cacheWrite": 0,
+            "totalTokens": 157006
+          },
+          "calculate": 10,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "E1": [
+          9121208,
+          12861,
+          501704849,
+          501705023
+        ],
+        "E2": "E",
+        "E3": [
+          6103502,
+          19107,
+          158678933,
+          158679150
+        ],
+        "E4": "E",
+        "E5": [
+          655,
+          19016,
+          3124321,
+          3124610
+        ],
+        "E6": "E"
+      }
+    },
+    {
+      "series": "validation",
+      "group": "F",
+      "repeat": 2,
+      "version": "solo",
+      "accepted": 1,
+      "source": "cf1715469d0f10dc413fe03551d310f5a4db440dca42712170bf68732644e309",
+      "prompt": "5875d9dbcf625f872173a754603703783e6be5f5c487cd895245236283a85522",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 11152,
+            "output": 7689,
+            "cacheRead": 12800,
+            "cacheWrite": 0,
+            "totalTokens": 31641
+          },
+          "calculate": 2,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "F1": "E",
+        "F2": "E",
+        "F3": [
+          4868013,
+          12645,
+          160682031,
+          160682364
+        ],
+        "F4": "E",
+        "F5": "E",
+        "F6": [
+          2214358,
+          8772,
+          8771,
+          8772
+        ]
+      }
+    },
+    {
+      "series": "validation",
+      "group": "G",
+      "repeat": 2,
+      "version": "solo",
+      "accepted": 1,
+      "source": "75499a7ac7d5fa0912194a9c32dbf9e9d10ed8356d676f0787fc06bd7709ed19",
+      "prompt": "5f70cd97a6cf70b5dcb1d3af7caa9d2e71b3d40fa74c4837cc3f0d5ef7fb8774",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 17477,
+            "output": 5510,
+            "cacheRead": 21760,
+            "cacheWrite": 0,
+            "totalTokens": 44747
+          },
+          "calculate": 3,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "G1": [
+          6339807,
+          23411,
+          779765264,
+          779765529
+        ],
+        "G2": "E",
+        "G3": "E",
+        "G4": "E",
+        "G5": [
+          2692,
+          10550,
+          10652,
+          10754
+        ],
+        "G6": [
+          4472227,
+          3657,
+          3656,
+          3657
+        ]
+      }
+    },
+    {
+      "series": "validation",
+      "group": "H",
+      "repeat": 2,
+      "version": "solo",
+      "accepted": 1,
+      "source": "39809498e573d629826cf61441533eb859cc410b51a3dda6f5e9fa33a99f6975",
+      "prompt": "526d7fe3266e9bc47549654ba16e8b7d84c36a7c45885a687766a50eac9c5618",
+      "attempts": [
+        {
+          "n": 1,
+          "state": "accepted",
+          "usage": {
+            "input": 14929,
+            "output": 9937,
+            "cacheRead": 26624,
+            "cacheWrite": 0,
+            "totalTokens": 51490
+          },
+          "calculate": 3,
+          "cv": 0,
+          "tool_ok": false
+        }
+      ],
+      "answers": {
+        "H1": [
+          2816,
+          11733,
+          12064,
+          12395
+        ],
+        "H2": "E",
+        "H3": "E",
+        "H4": "E",
+        "H5": "E",
+        "H6": [
+          1978,
+          4820,
+          11292692,
+          11292980
+        ]
+      }
+    }
+  ],
+  "unused": {
+    "set": "original",
+    "group": "B",
+    "repeat": 1,
+    "state": "unused",
+    "usage": {
+      "input": 13208,
+      "output": 9534,
+      "cacheRead": 23040,
+      "cacheWrite": 0,
+      "totalTokens": 45782
+    },
+    "calculate": 3
+  }
+}

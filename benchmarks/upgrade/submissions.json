@@ -1,0 +1,1491 @@
+[
+  {
+    "group": "A",
+    "repeat": 1,
+    "version": "0.9.0",
+    "accepted": 1,
+    "source": "802c2545d38f6fca2a3fd991ad6f4e815be1b99e54a0671251ff9cf9937de88b",
+    "prompt": "e6d870d1cf1c4332474fabeff3154af3c6fab7ebb9fececb57efbba3f920179a",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 46600,
+          "output": 24008,
+          "cacheRead": 202240,
+          "cacheWrite": 0,
+          "totalTokens": 272848
+        },
+        "calculate": 11,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "A1": [
+        9753662,
+        22435,
+        341378113,
+        341378216
+      ],
+      "A2": [
+        2856,
+        24727,
+        24852,
+        24977
+      ],
+      "A3": "E",
+      "A4": [
+        108,
+        4822,
+        -26584,
+        -26583
+      ],
+      "A5": [
+        167,
+        23612,
+        837182,
+        23346
+      ],
+      "A6": [
+        7628332,
+        2477,
+        793353768,
+        793353959
+      ]
+    }
+  },
+  {
+    "group": "A",
+    "repeat": 1,
+    "version": "1.0.0",
+    "accepted": 1,
+    "source": "802c2545d38f6fca2a3fd991ad6f4e815be1b99e54a0671251ff9cf9937de88b",
+    "prompt": "e6d870d1cf1c4332474fabeff3154af3c6fab7ebb9fececb57efbba3f920179a",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 15347,
+          "output": 9074,
+          "cacheRead": 55040,
+          "cacheWrite": 0,
+          "totalTokens": 79461
+        },
+        "calculate": 7,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "A1": [
+        9753662,
+        22435,
+        341378113,
+        341378216
+      ],
+      "A2": [
+        2856,
+        24727,
+        24852,
+        24977
+      ],
+      "A3": "E",
+      "A4": [
+        108,
+        4822,
+        -26584,
+        -26583
+      ],
+      "A5": [
+        167,
+        23612,
+        837182,
+        23346
+      ],
+      "A6": [
+        7628332,
+        2477,
+        793353768,
+        793353959
+      ]
+    }
+  },
+  {
+    "group": "A",
+    "repeat": 2,
+    "version": "0.9.0",
+    "accepted": 1,
+    "source": "802c2545d38f6fca2a3fd991ad6f4e815be1b99e54a0671251ff9cf9937de88b",
+    "prompt": "e6d870d1cf1c4332474fabeff3154af3c6fab7ebb9fececb57efbba3f920179a",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 15818,
+          "output": 9850,
+          "cacheRead": 45568,
+          "cacheWrite": 0,
+          "totalTokens": 71236
+        },
+        "calculate": 5,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "A1": [
+        9753662,
+        22435,
+        341378113,
+        341378216
+      ],
+      "A2": "E",
+      "A3": "E",
+      "A4": [
+        108,
+        4822,
+        -26584,
+        -26583
+      ],
+      "A5": [
+        167,
+        23612,
+        837182,
+        23346
+      ],
+      "A6": [
+        7628332,
+        2477,
+        793353768,
+        793353959
+      ]
+    }
+  },
+  {
+    "group": "A",
+    "repeat": 2,
+    "version": "1.0.0",
+    "accepted": 1,
+    "source": "802c2545d38f6fca2a3fd991ad6f4e815be1b99e54a0671251ff9cf9937de88b",
+    "prompt": "e6d870d1cf1c4332474fabeff3154af3c6fab7ebb9fececb57efbba3f920179a",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 18351,
+          "output": 8437,
+          "cacheRead": 37632,
+          "cacheWrite": 0,
+          "totalTokens": 64420
+        },
+        "calculate": 4,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "A1": [
+        9753662,
+        22435,
+        341378113,
+        341378216
+      ],
+      "A2": [
+        2856,
+        24727,
+        24852,
+        24977
+      ],
+      "A3": "E",
+      "A4": [
+        108,
+        4822,
+        -26584,
+        -26583
+      ],
+      "A5": [
+        167,
+        23612,
+        837182,
+        23346
+      ],
+      "A6": [
+        7628332,
+        2477,
+        793353768,
+        793353959
+      ]
+    }
+  },
+  {
+    "group": "B",
+    "repeat": 1,
+    "version": "0.9.0",
+    "accepted": 1,
+    "source": "2d41d592bf97f132f656c48c800b52119994b8e0663d1fd344a1de51a40cf72d",
+    "prompt": "083a5c3c928d584cab855e57a2c18191eebb3c5c0a36dfcf63d01a6efae68663",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 20701,
+          "output": 5706,
+          "cacheRead": 20736,
+          "cacheWrite": 0,
+          "totalTokens": 47143
+        },
+        "calculate": 6,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "B1": "E",
+      "B2": "E",
+      "B3": [
+        92,
+        22181,
+        1743109,
+        1743461
+      ],
+      "B4": [
+        8350891,
+        10466,
+        10465,
+        10466
+      ],
+      "B5": [
+        1012,
+        9384,
+        9752,
+        10120
+      ],
+      "B6": [
+        850,
+        19105,
+        353719,
+        18932
+      ]
+    }
+  },
+  {
+    "group": "B",
+    "repeat": 1,
+    "version": "1.0.0",
+    "accepted": 1,
+    "source": "2d41d592bf97f132f656c48c800b52119994b8e0663d1fd344a1de51a40cf72d",
+    "prompt": "083a5c3c928d584cab855e57a2c18191eebb3c5c0a36dfcf63d01a6efae68663",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 16105,
+          "output": 6776,
+          "cacheRead": 13568,
+          "cacheWrite": 0,
+          "totalTokens": 36449
+        },
+        "calculate": 2,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "B1": "E",
+      "B2": "E",
+      "B3": [
+        92,
+        22181,
+        1743109,
+        1743461
+      ],
+      "B4": [
+        8350891,
+        10466,
+        10465,
+        10466
+      ],
+      "B5": [
+        1012,
+        9384,
+        9752,
+        10120
+      ],
+      "B6": [
+        850,
+        19105,
+        353719,
+        18932
+      ]
+    }
+  },
+  {
+    "group": "B",
+    "repeat": 2,
+    "version": "0.9.0",
+    "accepted": 1,
+    "source": "2d41d592bf97f132f656c48c800b52119994b8e0663d1fd344a1de51a40cf72d",
+    "prompt": "083a5c3c928d584cab855e57a2c18191eebb3c5c0a36dfcf63d01a6efae68663",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 12308,
+          "output": 6906,
+          "cacheRead": 23040,
+          "cacheWrite": 0,
+          "totalTokens": 42254
+        },
+        "calculate": 2,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "B1": "E",
+      "B2": "E",
+      "B3": [
+        92,
+        22181,
+        1743109,
+        1743461
+      ],
+      "B4": [
+        223,
+        10466,
+        -981281,
+        -981280
+      ],
+      "B5": "E",
+      "B6": [
+        850,
+        19105,
+        353719,
+        18932
+      ]
+    }
+  },
+  {
+    "group": "B",
+    "repeat": 2,
+    "version": "1.0.0",
+    "accepted": 1,
+    "source": "2d41d592bf97f132f656c48c800b52119994b8e0663d1fd344a1de51a40cf72d",
+    "prompt": "083a5c3c928d584cab855e57a2c18191eebb3c5c0a36dfcf63d01a6efae68663",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 9852,
+          "output": 3809,
+          "cacheRead": 29952,
+          "cacheWrite": 0,
+          "totalTokens": 43613
+        },
+        "calculate": 6,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "B1": "E",
+      "B2": "E",
+      "B3": [
+        92,
+        22181,
+        1743109,
+        1743461
+      ],
+      "B4": [
+        223,
+        10466,
+        -981281,
+        -981280
+      ],
+      "B5": [
+        1012,
+        9384,
+        9752,
+        10120
+      ],
+      "B6": [
+        850,
+        19105,
+        353719,
+        18932
+      ]
+    }
+  },
+  {
+    "group": "C",
+    "repeat": 1,
+    "version": "0.9.0",
+    "accepted": 1,
+    "source": "4f7670315a8f10b0e8f01a73b5bc221eb0e122a64da339e267a6e44b7b9714a1",
+    "prompt": "e777aa0945e71e9df32b98a085a17480fdefe0a847aeced710101ab1c14d5bdd",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 16683,
+          "output": 11395,
+          "cacheRead": 35328,
+          "cacheWrite": 0,
+          "totalTokens": 63406
+        },
+        "calculate": 4,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "C1": "E",
+      "C2": "E",
+      "C3": [
+        5020971,
+        19924,
+        356287299,
+        356287722
+      ],
+      "C4": [
+        2484,
+        2665,
+        2800,
+        2935
+      ],
+      "C5": "E",
+      "C6": "E"
+    }
+  },
+  {
+    "group": "C",
+    "repeat": 1,
+    "version": "1.0.0",
+    "accepted": 1,
+    "source": "4f7670315a8f10b0e8f01a73b5bc221eb0e122a64da339e267a6e44b7b9714a1",
+    "prompt": "e777aa0945e71e9df32b98a085a17480fdefe0a847aeced710101ab1c14d5bdd",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 37435,
+          "output": 18547,
+          "cacheRead": 98816,
+          "cacheWrite": 0,
+          "totalTokens": 154798
+        },
+        "calculate": 8,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "C1": "E",
+      "C2": "E",
+      "C3": [
+        5020971,
+        19924,
+        356287299,
+        356287722
+      ],
+      "C4": [
+        2484,
+        2665,
+        2800,
+        2935
+      ],
+      "C5": "E",
+      "C6": "E"
+    }
+  },
+  {
+    "group": "C",
+    "repeat": 2,
+    "version": "0.9.0",
+    "accepted": 1,
+    "source": "4f7670315a8f10b0e8f01a73b5bc221eb0e122a64da339e267a6e44b7b9714a1",
+    "prompt": "e777aa0945e71e9df32b98a085a17480fdefe0a847aeced710101ab1c14d5bdd",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 27142,
+          "output": 10672,
+          "cacheRead": 27648,
+          "cacheWrite": 0,
+          "totalTokens": 65462
+        },
+        "calculate": 4,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "C1": "E",
+      "C2": "E",
+      "C3": [
+        5020971,
+        19924,
+        356287299,
+        356287722
+      ],
+      "C4": "E",
+      "C5": "E",
+      "C6": "E"
+    }
+  },
+  {
+    "group": "C",
+    "repeat": 2,
+    "version": "1.0.0",
+    "accepted": 1,
+    "source": "4f7670315a8f10b0e8f01a73b5bc221eb0e122a64da339e267a6e44b7b9714a1",
+    "prompt": "e777aa0945e71e9df32b98a085a17480fdefe0a847aeced710101ab1c14d5bdd",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 17015,
+          "output": 11124,
+          "cacheRead": 56320,
+          "cacheWrite": 0,
+          "totalTokens": 84459
+        },
+        "calculate": 5,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "C1": "E",
+      "C2": "E",
+      "C3": [
+        5020971,
+        19924,
+        356287299,
+        356287722
+      ],
+      "C4": [
+        2484,
+        2665,
+        2800,
+        2935
+      ],
+      "C5": "E",
+      "C6": "E"
+    }
+  },
+  {
+    "group": "D",
+    "repeat": 1,
+    "version": "0.9.0",
+    "accepted": 1,
+    "source": "bb7424480c91da3f1a585b64ed27c98567c5deaa4acd08ef352fe4d33af2e79e",
+    "prompt": "91b6044854f356192f374e45617508ab58aa5677962a1db2462020c34732dcfa",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 20724,
+          "output": 12782,
+          "cacheRead": 115456,
+          "cacheWrite": 0,
+          "totalTokens": 148962
+        },
+        "calculate": 10,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "D1": [
+        526,
+        2920,
+        324436,
+        2809
+      ],
+      "D2": [
+        403,
+        2650,
+        5516746,
+        5517082
+      ],
+      "D3": [
+        1949056,
+        1645,
+        1644,
+        1645
+      ],
+      "D4": "E",
+      "D5": "E",
+      "D6": "E"
+    }
+  },
+  {
+    "group": "D",
+    "repeat": 1,
+    "version": "1.0.0",
+    "accepted": 1,
+    "source": "bb7424480c91da3f1a585b64ed27c98567c5deaa4acd08ef352fe4d33af2e79e",
+    "prompt": "91b6044854f356192f374e45617508ab58aa5677962a1db2462020c34732dcfa",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 12941,
+          "output": 7153,
+          "cacheRead": 26368,
+          "cacheWrite": 0,
+          "totalTokens": 46462
+        },
+        "calculate": 8,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "D1": [
+        526,
+        2920,
+        324436,
+        2809
+      ],
+      "D2": [
+        403,
+        2650,
+        5516746,
+        5517082
+      ],
+      "D3": [
+        6,
+        1645,
+        -399631,
+        -399630
+      ],
+      "D4": "E",
+      "D5": "E",
+      "D6": "E"
+    }
+  },
+  {
+    "group": "D",
+    "repeat": 2,
+    "version": "0.9.0",
+    "accepted": 1,
+    "source": "bb7424480c91da3f1a585b64ed27c98567c5deaa4acd08ef352fe4d33af2e79e",
+    "prompt": "91b6044854f356192f374e45617508ab58aa5677962a1db2462020c34732dcfa",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 16745,
+          "output": 5602,
+          "cacheRead": 12032,
+          "cacheWrite": 0,
+          "totalTokens": 34379
+        },
+        "calculate": 2,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "D1": [
+        526,
+        2920,
+        324436,
+        2809
+      ],
+      "D2": [
+        403,
+        2650,
+        5516746,
+        5517082
+      ],
+      "D3": [
+        6,
+        1645,
+        -399631,
+        -399630
+      ],
+      "D4": "E",
+      "D5": "E",
+      "D6": "E"
+    }
+  },
+  {
+    "group": "D",
+    "repeat": 2,
+    "version": "1.0.0",
+    "accepted": 1,
+    "source": "bb7424480c91da3f1a585b64ed27c98567c5deaa4acd08ef352fe4d33af2e79e",
+    "prompt": "91b6044854f356192f374e45617508ab58aa5677962a1db2462020c34732dcfa",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 13958,
+          "output": 8236,
+          "cacheRead": 53504,
+          "cacheWrite": 0,
+          "totalTokens": 75698
+        },
+        "calculate": 6,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "D1": [
+        526,
+        2931,
+        324447,
+        2820
+      ],
+      "D2": [
+        403,
+        2650,
+        5516746,
+        5517082
+      ],
+      "D3": [
+        6,
+        1645,
+        -399631,
+        -399630
+      ],
+      "D4": "E",
+      "D5": "E",
+      "D6": "E"
+    }
+  },
+  {
+    "group": "E",
+    "repeat": 1,
+    "version": "0.9.0",
+    "accepted": 1,
+    "source": "0446a5c4588ee2d8279d997cbb9afcbe326ea04d247ff3e58576884f7ed45595",
+    "prompt": "2968960319cac3056a1797161efaefcb1a31d0a67e57a0bc69122665dcf447d3",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 15645,
+          "output": 9423,
+          "cacheRead": 72448,
+          "cacheWrite": 0,
+          "totalTokens": 97516
+        },
+        "calculate": 15,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "E1": "E",
+      "E2": [
+        3114102,
+        3997,
+        52951302,
+        52951725
+      ],
+      "E3": [
+        59,
+        14481,
+        2540859,
+        2541122
+      ],
+      "E4": [
+        720,
+        22361,
+        22675,
+        22989
+      ],
+      "E5": [
+        16,
+        18777,
+        -363357,
+        -363356
+      ],
+      "E6": "E"
+    }
+  },
+  {
+    "group": "E",
+    "repeat": 1,
+    "version": "1.0.0",
+    "accepted": 1,
+    "source": "0446a5c4588ee2d8279d997cbb9afcbe326ea04d247ff3e58576884f7ed45595",
+    "prompt": "2968960319cac3056a1797161efaefcb1a31d0a67e57a0bc69122665dcf447d3",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 9539,
+          "output": 4180,
+          "cacheRead": 18944,
+          "cacheWrite": 0,
+          "totalTokens": 32663
+        },
+        "calculate": 4,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "E1": "E",
+      "E2": [
+        3114102,
+        3997,
+        52951302,
+        52951725
+      ],
+      "E3": [
+        59,
+        14481,
+        2540859,
+        2541122
+      ],
+      "E4": [
+        39999600,
+        22361,
+        17466631,
+        17466945
+      ],
+      "E5": [
+        16,
+        18777,
+        -363357,
+        -363356
+      ],
+      "E6": "E"
+    }
+  },
+  {
+    "group": "E",
+    "repeat": 2,
+    "version": "0.9.0",
+    "accepted": 1,
+    "source": "0446a5c4588ee2d8279d997cbb9afcbe326ea04d247ff3e58576884f7ed45595",
+    "prompt": "2968960319cac3056a1797161efaefcb1a31d0a67e57a0bc69122665dcf447d3",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 16441,
+          "output": 9113,
+          "cacheRead": 39936,
+          "cacheWrite": 0,
+          "totalTokens": 65490
+        },
+        "calculate": 4,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "E1": "E",
+      "E2": [
+        3114102,
+        3997,
+        52951302,
+        52951725
+      ],
+      "E3": [
+        59,
+        14481,
+        2540859,
+        2541122
+      ],
+      "E4": [
+        720,
+        22361,
+        22675,
+        22989
+      ],
+      "E5": [
+        3215204,
+        18777,
+        18776,
+        18777
+      ],
+      "E6": "E"
+    }
+  },
+  {
+    "group": "E",
+    "repeat": 2,
+    "version": "1.0.0",
+    "accepted": 1,
+    "source": "0446a5c4588ee2d8279d997cbb9afcbe326ea04d247ff3e58576884f7ed45595",
+    "prompt": "2968960319cac3056a1797161efaefcb1a31d0a67e57a0bc69122665dcf447d3",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 24208,
+          "output": 14485,
+          "cacheRead": 60160,
+          "cacheWrite": 0,
+          "totalTokens": 98853
+        },
+        "calculate": 5,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "E1": "E",
+      "E2": [
+        3114102,
+        3997,
+        52951302,
+        52951725
+      ],
+      "E3": [
+        59,
+        14481,
+        2540859,
+        2541122
+      ],
+      "E4": [
+        720,
+        22361,
+        22675,
+        22989
+      ],
+      "E5": [
+        16,
+        18777,
+        -363357,
+        -363356
+      ],
+      "E6": "E"
+    }
+  },
+  {
+    "group": "F",
+    "repeat": 1,
+    "version": "0.9.0",
+    "accepted": 1,
+    "source": "8f98bae5ecd6408a3f64ce58b4d45844917470993900b867a0f0b54acafeb8f4",
+    "prompt": "5fe42793bd2c0e983d8c7f50c5a49cc467ba25cc6b8422153cc7194269f9a2d5",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 33747,
+          "output": 19914,
+          "cacheRead": 199424,
+          "cacheWrite": 0,
+          "totalTokens": 253085
+        },
+        "calculate": 9,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "F1": "E",
+      "F2": "E",
+      "F3": "E",
+      "F4": "E",
+      "F5": [
+        3365813,
+        14891,
+        407072200,
+        407072586
+      ],
+      "F6": "E"
+    }
+  },
+  {
+    "group": "F",
+    "repeat": 1,
+    "version": "1.0.0",
+    "accepted": 1,
+    "source": "8f98bae5ecd6408a3f64ce58b4d45844917470993900b867a0f0b54acafeb8f4",
+    "prompt": "5fe42793bd2c0e983d8c7f50c5a49cc467ba25cc6b8422153cc7194269f9a2d5",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 12095,
+          "output": 6094,
+          "cacheRead": 25344,
+          "cacheWrite": 0,
+          "totalTokens": 43533
+        },
+        "calculate": 3,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "F1": "E",
+      "F2": "E",
+      "F3": "E",
+      "F4": "E",
+      "F5": [
+        3365813,
+        14891,
+        407072200,
+        407072586
+      ],
+      "F6": "E"
+    }
+  },
+  {
+    "group": "F",
+    "repeat": 2,
+    "version": "0.9.0",
+    "accepted": 1,
+    "source": "8f98bae5ecd6408a3f64ce58b4d45844917470993900b867a0f0b54acafeb8f4",
+    "prompt": "5fe42793bd2c0e983d8c7f50c5a49cc467ba25cc6b8422153cc7194269f9a2d5",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 32642,
+          "output": 12777,
+          "cacheRead": 55296,
+          "cacheWrite": 0,
+          "totalTokens": 100715
+        },
+        "calculate": 8,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "F1": "E",
+      "F2": "E",
+      "F3": "E",
+      "F4": "E",
+      "F5": [
+        3365813,
+        14891,
+        407072200,
+        407072586
+      ],
+      "F6": "E"
+    }
+  },
+  {
+    "group": "F",
+    "repeat": 2,
+    "version": "1.0.0",
+    "accepted": 1,
+    "source": "8f98bae5ecd6408a3f64ce58b4d45844917470993900b867a0f0b54acafeb8f4",
+    "prompt": "5fe42793bd2c0e983d8c7f50c5a49cc467ba25cc6b8422153cc7194269f9a2d5",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 13244,
+          "output": 7236,
+          "cacheRead": 56832,
+          "cacheWrite": 0,
+          "totalTokens": 77312
+        },
+        "calculate": 12,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "F1": "E",
+      "F2": "E",
+      "F3": "E",
+      "F4": "E",
+      "F5": [
+        3365813,
+        14891,
+        407072200,
+        407072586
+      ],
+      "F6": "E"
+    }
+  },
+  {
+    "group": "G",
+    "repeat": 1,
+    "version": "0.9.0",
+    "accepted": 1,
+    "source": "cdf3137108d96c0316b057d9b4b7e3bdeea39de897bd12985309ea4d6d52ff61",
+    "prompt": "e8493184baa6ad773a96a1020adcf48993b9c48ee7feecbc876a0b1b4f88aaae",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 15683,
+          "output": 9528,
+          "cacheRead": 142848,
+          "cacheWrite": 0,
+          "totalTokens": 168059
+        },
+        "calculate": 13,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "G1": "E",
+      "G2": "E",
+      "G3": [
+        3774216,
+        7540,
+        143442431,
+        143442828
+      ],
+      "G4": "E",
+      "G5": "E",
+      "G6": "E"
+    }
+  },
+  {
+    "group": "G",
+    "repeat": 1,
+    "version": "1.0.0",
+    "accepted": 1,
+    "source": "cdf3137108d96c0316b057d9b4b7e3bdeea39de897bd12985309ea4d6d52ff61",
+    "prompt": "e8493184baa6ad773a96a1020adcf48993b9c48ee7feecbc876a0b1b4f88aaae",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 17317,
+          "output": 10386,
+          "cacheRead": 79872,
+          "cacheWrite": 0,
+          "totalTokens": 107575
+        },
+        "calculate": 8,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "G1": "E",
+      "G2": "E",
+      "G3": [
+        3774216,
+        7540,
+        143442431,
+        143442828
+      ],
+      "G4": "E",
+      "G5": "E",
+      "G6": "E"
+    }
+  },
+  {
+    "group": "G",
+    "repeat": 2,
+    "version": "0.9.0",
+    "accepted": 1,
+    "source": "cdf3137108d96c0316b057d9b4b7e3bdeea39de897bd12985309ea4d6d52ff61",
+    "prompt": "e8493184baa6ad773a96a1020adcf48993b9c48ee7feecbc876a0b1b4f88aaae",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 36894,
+          "output": 19090,
+          "cacheRead": 178688,
+          "cacheWrite": 0,
+          "totalTokens": 234672
+        },
+        "calculate": 12,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "G1": "E",
+      "G2": "E",
+      "G3": [
+        3774216,
+        7540,
+        143442431,
+        143442828
+      ],
+      "G4": "E",
+      "G5": "E",
+      "G6": "E"
+    }
+  },
+  {
+    "group": "G",
+    "repeat": 2,
+    "version": "1.0.0",
+    "accepted": 1,
+    "source": "cdf3137108d96c0316b057d9b4b7e3bdeea39de897bd12985309ea4d6d52ff61",
+    "prompt": "e8493184baa6ad773a96a1020adcf48993b9c48ee7feecbc876a0b1b4f88aaae",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 48881,
+          "output": 15006,
+          "cacheRead": 161536,
+          "cacheWrite": 0,
+          "totalTokens": 225423
+        },
+        "calculate": 17,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "G1": "E",
+      "G2": "E",
+      "G3": [
+        3774216,
+        7540,
+        143442431,
+        143442828
+      ],
+      "G4": "E",
+      "G5": "E",
+      "G6": "E"
+    }
+  },
+  {
+    "group": "H",
+    "repeat": 1,
+    "version": "0.9.0",
+    "accepted": 1,
+    "source": "74129c56125be1926422583496df5c7d991c394f7f873b6b268b649742073e0c",
+    "prompt": "695fe4fe5fe32ed347f4ff4fcbf56bbc8c7502e61d2f5f46fa6c9980d62dcfbd",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 19457,
+          "output": 12891,
+          "cacheRead": 69376,
+          "cacheWrite": 0,
+          "totalTokens": 101724
+        },
+        "calculate": 5,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "H1": "E",
+      "H2": [
+        904,
+        19366,
+        477346,
+        19233
+      ],
+      "H3": "E",
+      "H4": [
+        686,
+        17360,
+        1640512,
+        1640741
+      ],
+      "H5": [
+        3497554,
+        5973,
+        381134426,
+        381134839
+      ],
+      "H6": [
+        10237028,
+        3091,
+        1054422896,
+        1054423157
+      ]
+    }
+  },
+  {
+    "group": "H",
+    "repeat": 1,
+    "version": "1.0.0",
+    "accepted": 1,
+    "source": "74129c56125be1926422583496df5c7d991c394f7f873b6b268b649742073e0c",
+    "prompt": "695fe4fe5fe32ed347f4ff4fcbf56bbc8c7502e61d2f5f46fa6c9980d62dcfbd",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 21226,
+          "output": 6103,
+          "cacheRead": 104448,
+          "cacheWrite": 0,
+          "totalTokens": 131777
+        },
+        "calculate": 11,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "H1": "E",
+      "H2": [
+        39999918,
+        19366,
+        1741785,
+        1283672
+      ],
+      "H3": "E",
+      "H4": [
+        686,
+        17360,
+        1640512,
+        1640741
+      ],
+      "H5": [
+        3497554,
+        5973,
+        381134426,
+        381134839
+      ],
+      "H6": [
+        10237028,
+        3091,
+        1054422896,
+        1054423157
+      ]
+    }
+  },
+  {
+    "group": "H",
+    "repeat": 2,
+    "version": "0.9.0",
+    "accepted": 1,
+    "source": "74129c56125be1926422583496df5c7d991c394f7f873b6b268b649742073e0c",
+    "prompt": "695fe4fe5fe32ed347f4ff4fcbf56bbc8c7502e61d2f5f46fa6c9980d62dcfbd",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 17061,
+          "output": 10405,
+          "cacheRead": 36608,
+          "cacheWrite": 0,
+          "totalTokens": 64074
+        },
+        "calculate": 4,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "H1": "E",
+      "H2": [
+        904,
+        19366,
+        477346,
+        19233
+      ],
+      "H3": "E",
+      "H4": [
+        686,
+        17360,
+        1640512,
+        1640741
+      ],
+      "H5": [
+        3497554,
+        5973,
+        381134426,
+        381134839
+      ],
+      "H6": [
+        10237028,
+        3091,
+        1054422896,
+        1054423157
+      ]
+    }
+  },
+  {
+    "group": "H",
+    "repeat": 2,
+    "version": "1.0.0",
+    "accepted": 1,
+    "source": "74129c56125be1926422583496df5c7d991c394f7f873b6b268b649742073e0c",
+    "prompt": "695fe4fe5fe32ed347f4ff4fcbf56bbc8c7502e61d2f5f46fa6c9980d62dcfbd",
+    "attempts": [
+      {
+        "n": 1,
+        "state": "accepted",
+        "usage": {
+          "input": 17891,
+          "output": 8468,
+          "cacheRead": 14336,
+          "cacheWrite": 0,
+          "totalTokens": 40695
+        },
+        "calculate": 2,
+        "cv": 1,
+        "tool_ok": true
+      }
+    ],
+    "answers": {
+      "H1": "E",
+      "H2": [
+        904,
+        19366,
+        477346,
+        19233
+      ],
+      "H3": "E",
+      "H4": [
+        686,
+        17360,
+        1640512,
+        1640741
+      ],
+      "H5": [
+        3497554,
+        5973,
+        381134426,
+        381134839
+      ],
+      "H6": [
+        10237028,
+        3091,
+        1054422896,
+        1054423157
+      ]
+    }
+  }
+]

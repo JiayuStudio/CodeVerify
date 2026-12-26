@@ -20,6 +20,10 @@ python3 -IB tools/build_release.py
 
 ## 每个版本的七端适配与接入教程
 
+在仓库和解压后的完整套件各跑一次[验收命令](TESTS.md)。`benchmarks/domains/replay.py`逐题核对两种工作方式、三种计分、两张CSV和离线网页。`benchmarks/upgrade/compare.py`重放不加插件、0.9与1.0三组计价答卷。核对逐项增幅的分母。直接审查和编程复核不能合算成两倍题量。
+
+更新实测报告时，在新打包的套件中依次运行 `python3 -IB benchmarks/assisted/replay.py`、`python3 -IB benchmarks/upgrade/engines.py`、`python3 -IB benchmarks/upgrade/replay.py`。前者核对各阶段交付、逐题表和离线报告，后两项分别核对内核结果和两版模型交付。新成绩需要独立记录原始输入、版本与实际答卷，标签和首屏说明须对应同一套结果。
+
 每次升级都要同步维护 Step Code、Codex、Step Studio、手机 Amoo、Grok Bot、MiniMax Code 和 DeepSeek Harness。前两个桌面入口覆盖 macOS 与 Windows，新增三个本机 MCP 入口目前覆盖 macOS。每次修改核心后从源码重新打包，禁止沿用旧手机脚本或旧附件校验值。
 
 1. 同步两个插件清单、portable.VERSION 和版本断言。运行 `python3 -IB tools/test_clients.py`，检查七份教程、包内版本、两个移动端入口的内容与哈希、单文件正反例、项目依赖清单、拒绝路径及独立重建。macOS 与 Windows 另跑各自工作流。

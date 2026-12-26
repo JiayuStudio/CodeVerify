@@ -118,7 +118,9 @@ def main():
             "test_review", "test_lab", "test_enhance", "test_cad",
             "test_fields", "test_contract_plus", "test_image_plus", "test_delivery", "test_audit", "test_report",
             "test_cad_quality", "test_domain_quality", "test_records_quality", "test_reconcile",
-            "test_business", "test_requirements", "test_writing", "test_db_audit")
+            "test_business", "test_requirements", "test_writing", "test_db_audit",
+            "test_quality", "test_boundaries", "test_decisions", "test_contrast",
+            "test_handoff", "test_dispatch", "test_equivalence")
         for script in ("benchmarks/replay.py", "benchmarks/cad/replay.py"):
             run(py, "-I", str(ROOT / script))
 

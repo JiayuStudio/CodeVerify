@@ -1,0 +1,672 @@
+{
+  "0.9.0": {
+    "version": "0.9.0",
+    "common": {
+      "mesh1": {
+        "M01": false,
+        "M02": true,
+        "M03": true,
+        "M04": false,
+        "M05": false,
+        "M06": true,
+        "M07": true,
+        "M08": false,
+        "M09": true,
+        "M10": false,
+        "M11": false,
+        "M12": false,
+        "M13": true,
+        "M14": false,
+        "M15": false,
+        "M16": true,
+        "M17": true,
+        "M18": false,
+        "M19": false,
+        "M20": true,
+        "M21": true,
+        "M22": true,
+        "M23": false,
+        "M24": true
+      },
+      "game1": {
+        "G01": false,
+        "G02": true,
+        "G03": true,
+        "G04": false,
+        "G05": false,
+        "G06": false,
+        "G07": false,
+        "G08": true,
+        "G09": true,
+        "G10": false,
+        "G11": false,
+        "G12": true,
+        "G13": true,
+        "G14": true,
+        "G15": false,
+        "G16": true,
+        "G17": false,
+        "G18": false,
+        "G19": false,
+        "G20": false,
+        "G21": true,
+        "G22": true,
+        "G23": false,
+        "G24": true
+      },
+      "mesh2": {
+        "M01": false,
+        "M02": true,
+        "M03": false,
+        "M04": true,
+        "M05": true,
+        "M06": true,
+        "M07": true,
+        "M08": false,
+        "M09": false,
+        "M10": false,
+        "M11": false,
+        "M12": false,
+        "M13": false,
+        "M14": true,
+        "M15": false,
+        "M16": true,
+        "M17": false,
+        "M18": true,
+        "M19": true,
+        "M20": true,
+        "M21": false,
+        "M22": true,
+        "M23": true,
+        "M24": false
+      },
+      "game2": {
+        "G01": false,
+        "G02": false,
+        "G03": true,
+        "G04": false,
+        "G05": false,
+        "G06": false,
+        "G07": false,
+        "G08": true,
+        "G09": false,
+        "G10": true,
+        "G11": false,
+        "G12": true,
+        "G13": true,
+        "G14": true,
+        "G15": false,
+        "G16": false,
+        "G17": false,
+        "G18": true,
+        "G19": false,
+        "G20": false,
+        "G21": true,
+        "G22": false,
+        "G23": true,
+        "G24": false
+      }
+    },
+    "audit": {
+      "ui": "unsupported",
+      "flow": "unsupported",
+      "database": "unsupported",
+      "ledger": "unsupported",
+      "api": "unsupported",
+      "automation": "unsupported",
+      "backup": "unsupported",
+      "game": "unsupported",
+      "manufacture": "unsupported",
+      "media": "unsupported",
+      "knowledge": "unsupported",
+      "release": "unsupported",
+      "runtime": "unsupported",
+      "browser": "unsupported",
+      "completion": "unsupported",
+      "file_guard": "unsupported",
+      "persistence": "unsupported",
+      "workflow": "unsupported",
+      "performance": "unsupported",
+      "crossfile": "unsupported",
+      "statistics": "unsupported",
+      "bom": "unsupported",
+      "factcheck": "unsupported",
+      "terms": "unsupported",
+      "directives": "unsupported",
+      "document": "unsupported",
+      "presentation": "unsupported",
+      "spreadsheet": "unsupported",
+      "av_qc": "unsupported",
+      "gameplay": "unsupported"
+    },
+    "pricing": {
+      "A1": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "A2": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "A3": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "A4": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "A5": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "A6": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "B1": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "B2": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "B3": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "B4": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "B5": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "B6": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "C1": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "C2": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "C3": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "C4": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "C5": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "C6": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "D1": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "D2": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "D3": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "D4": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "D5": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "D6": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "E1": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "E2": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "E3": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "E4": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "E5": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "E6": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "F1": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "F2": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "F3": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "F4": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "F5": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "F6": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "G1": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "G2": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "G3": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "G4": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "G5": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "G6": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "H1": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "H2": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "H3": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "H4": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "H5": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      },
+      "H6": {
+        "json_format": "pass",
+        "comparison": "unsupported"
+      }
+    }
+  },
+  "1.0.0": {
+    "version": "1.0.0",
+    "common": {
+      "mesh1": {
+        "M01": false,
+        "M02": true,
+        "M03": true,
+        "M04": false,
+        "M05": false,
+        "M06": true,
+        "M07": true,
+        "M08": false,
+        "M09": true,
+        "M10": false,
+        "M11": false,
+        "M12": false,
+        "M13": true,
+        "M14": false,
+        "M15": false,
+        "M16": true,
+        "M17": true,
+        "M18": false,
+        "M19": false,
+        "M20": true,
+        "M21": true,
+        "M22": true,
+        "M23": false,
+        "M24": true
+      },
+      "game1": {
+        "G01": false,
+        "G02": true,
+        "G03": true,
+        "G04": false,
+        "G05": false,
+        "G06": false,
+        "G07": false,
+        "G08": true,
+        "G09": true,
+        "G10": false,
+        "G11": false,
+        "G12": true,
+        "G13": true,
+        "G14": true,
+        "G15": false,
+        "G16": true,
+        "G17": false,
+        "G18": false,
+        "G19": false,
+        "G20": false,
+        "G21": true,
+        "G22": true,
+        "G23": false,
+        "G24": true
+      },
+      "mesh2": {
+        "M01": false,
+        "M02": true,
+        "M03": false,
+        "M04": true,
+        "M05": true,
+        "M06": true,
+        "M07": true,
+        "M08": false,
+        "M09": false,
+        "M10": false,
+        "M11": false,
+        "M12": false,
+        "M13": false,
+        "M14": true,
+        "M15": false,
+        "M16": true,
+        "M17": false,
+        "M18": true,
+        "M19": true,
+        "M20": true,
+        "M21": false,
+        "M22": true,
+        "M23": true,
+        "M24": false
+      },
+      "game2": {
+        "G01": false,
+        "G02": false,
+        "G03": true,
+        "G04": false,
+        "G05": false,
+        "G06": false,
+        "G07": false,
+        "G08": true,
+        "G09": false,
+        "G10": true,
+        "G11": false,
+        "G12": true,
+        "G13": true,
+        "G14": true,
+        "G15": false,
+        "G16": false,
+        "G17": false,
+        "G18": true,
+        "G19": false,
+        "G20": false,
+        "G21": true,
+        "G22": false,
+        "G23": true,
+        "G24": false
+      }
+    },
+    "audit": {
+      "ui": "pass",
+      "flow": "pass",
+      "database": "pass",
+      "ledger": "pass",
+      "api": "pass",
+      "automation": "pass",
+      "backup": "pass",
+      "game": "pass",
+      "manufacture": "pass",
+      "media": "pass",
+      "knowledge": "pass",
+      "release": "pass",
+      "runtime": "pass",
+      "browser": "pass",
+      "completion": "pass",
+      "file_guard": "pass",
+      "persistence": "pass",
+      "workflow": "pass",
+      "performance": "pass",
+      "crossfile": "pass",
+      "statistics": "pass",
+      "bom": "pass",
+      "factcheck": "pass",
+      "terms": "pass",
+      "directives": "pass",
+      "document": "pass",
+      "presentation": "pass",
+      "spreadsheet": "pass",
+      "av_qc": "pass",
+      "gameplay": "pass"
+    },
+    "pricing": {
+      "A1": {
+        "json_format": "pass",
+        "comparison": "fail"
+      },
+      "A2": {
+        "json_format": "pass",
+        "comparison": "fail"
+      },
+      "A3": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "A4": {
+        "json_format": "pass",
+        "comparison": "fail"
+      },
+      "A5": {
+        "json_format": "pass",
+        "comparison": "fail"
+      },
+      "A6": {
+        "json_format": "pass",
+        "comparison": "fail"
+      },
+      "B1": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "B2": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "B3": {
+        "json_format": "pass",
+        "comparison": "fail"
+      },
+      "B4": {
+        "json_format": "pass",
+        "comparison": "fail"
+      },
+      "B5": {
+        "json_format": "pass",
+        "comparison": "fail"
+      },
+      "B6": {
+        "json_format": "pass",
+        "comparison": "fail"
+      },
+      "C1": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "C2": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "C3": {
+        "json_format": "pass",
+        "comparison": "fail"
+      },
+      "C4": {
+        "json_format": "pass",
+        "comparison": "fail"
+      },
+      "C5": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "C6": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "D1": {
+        "json_format": "pass",
+        "comparison": "fail"
+      },
+      "D2": {
+        "json_format": "pass",
+        "comparison": "fail"
+      },
+      "D3": {
+        "json_format": "pass",
+        "comparison": "fail"
+      },
+      "D4": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "D5": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "D6": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "E1": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "E2": {
+        "json_format": "pass",
+        "comparison": "fail"
+      },
+      "E3": {
+        "json_format": "pass",
+        "comparison": "fail"
+      },
+      "E4": {
+        "json_format": "pass",
+        "comparison": "fail"
+      },
+      "E5": {
+        "json_format": "pass",
+        "comparison": "fail"
+      },
+      "E6": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "F1": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "F2": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "F3": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "F4": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "F5": {
+        "json_format": "pass",
+        "comparison": "fail"
+      },
+      "F6": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "G1": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "G2": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "G3": {
+        "json_format": "pass",
+        "comparison": "fail"
+      },
+      "G4": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "G5": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "G6": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "H1": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "H2": {
+        "json_format": "pass",
+        "comparison": "fail"
+      },
+      "H3": {
+        "json_format": "pass",
+        "comparison": "pass"
+      },
+      "H4": {
+        "json_format": "pass",
+        "comparison": "fail"
+      },
+      "H5": {
+        "json_format": "pass",
+        "comparison": "fail"
+      },
+      "H6": {
+        "json_format": "pass",
+        "comparison": "fail"
+      }
+    }
+  }
+}

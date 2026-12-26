@@ -1,0 +1,53 @@
+{
+  "audit": {
+    "domain": "directives",
+    "expect": {
+      "turns": [
+        [
+          {
+            "id": "D1",
+            "path": "/qty",
+            "text": "数量必须为27份"
+          },
+          {
+            "id": "D2",
+            "path": "/allow",
+            "text": "必须为真"
+          },
+          {
+            "id": "D3",
+            "path": "/note",
+            "text": "不得包含「待审」"
+          },
+          {
+            "id": "D4",
+            "path": "/note",
+            "text": "「交付」出现1次"
+          }
+        ],
+        [
+          {
+            "id": "D5",
+            "path": "/qty",
+            "text": "数量必须为28份",
+            "replaces": "D1"
+          },
+          {
+            "id": "D6",
+            "path": "/allow",
+            "text": "必须为假",
+            "replaces": "D2"
+          }
+        ],
+        [
+          {
+            "id": "D7",
+            "path": "/qty",
+            "text": "数量必须为30份",
+            "replaces": "D5"
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,1011 @@
+{
+  "unused": {
+    "set": "original",
+    "group": "B",
+    "repeat": 1,
+    "state": "unused",
+    "usage": {
+      "input": 13208,
+      "output": 9534,
+      "cacheRead": 23040,
+      "cacheWrite": 0,
+      "totalTokens": 45782
+    },
+    "calculate": 3
+  },
+  "original": {
+    "all": {
+      "versions": {
+        "solo": {
+          "total": 96,
+          "counts": {
+            "right": 95,
+            "false_approval": 1,
+            "pending": 0,
+            "not_replayable": 0,
+            "missing": 0,
+            "unsubmitted": 0,
+            "out_of_range": 0
+          },
+          "tokens": 1092353,
+          "receipts": 16,
+          "calculator": 16,
+          "cv": 0,
+          "meter": {
+            "attempts": 16,
+            "reported": {
+              "input": 270776,
+              "output": 163913,
+              "cacheRead": 657664,
+              "cacheWrite": 0,
+              "totalTokens": 1092353
+            },
+            "accepted_tokens": 1092353,
+            "unmetered": 0,
+            "states": {
+              "accepted": 16
+            },
+            "calculator_calls": 93,
+            "verification_calls": 0
+          }
+        },
+        "0.9.0": {
+          "total": 96,
+          "counts": {
+            "right": 93,
+            "false_approval": 3,
+            "pending": 0,
+            "not_replayable": 0,
+            "missing": 0,
+            "unsubmitted": 0,
+            "out_of_range": 0
+          },
+          "tokens": 1831025,
+          "receipts": 16,
+          "calculator": 16,
+          "cv": 16,
+          "meter": {
+            "attempts": 16,
+            "reported": {
+              "input": 364291,
+              "output": 190062,
+              "cacheRead": 1276672,
+              "cacheWrite": 0,
+              "totalTokens": 1831025
+            },
+            "accepted_tokens": 1831025,
+            "unmetered": 0,
+            "states": {
+              "accepted": 16
+            },
+            "calculator_calls": 114,
+            "verification_calls": 16
+          }
+        },
+        "1.0.0": {
+          "total": 96,
+          "counts": {
+            "right": 96,
+            "false_approval": 0,
+            "pending": 0,
+            "not_replayable": 0,
+            "missing": 0,
+            "unsubmitted": 0,
+            "out_of_range": 0
+          },
+          "tokens": 1343191,
+          "receipts": 16,
+          "calculator": 16,
+          "cv": 16,
+          "meter": {
+            "attempts": 16,
+            "reported": {
+              "input": 305405,
+              "output": 145114,
+              "cacheRead": 892672,
+              "cacheWrite": 0,
+              "totalTokens": 1343191
+            },
+            "accepted_tokens": 1343191,
+            "unmetered": 0,
+            "states": {
+              "accepted": 16
+            },
+            "calculator_calls": 108,
+            "verification_calls": 16
+          }
+        }
+      },
+      "changes": {
+        "solo_to_1.0.0": {
+          "change_pp": 1.0417,
+          "relative_pct": 1.0526,
+          "tokens_pct": 22.9631,
+          "corrected": [
+            [
+              1,
+              "C4"
+            ]
+          ],
+          "regressed": []
+        },
+        "0.9.0_to_1.0.0": {
+          "change_pp": 3.125,
+          "relative_pct": 3.2258,
+          "tokens_pct": -26.6427,
+          "corrected": [
+            [
+              2,
+              "A2"
+            ],
+            [
+              2,
+              "B5"
+            ],
+            [
+              2,
+              "C4"
+            ]
+          ],
+          "regressed": []
+        },
+        "solo_to_0.9.0": {
+          "change_pp": -2.0833,
+          "relative_pct": -2.1053,
+          "tokens_pct": 67.6221,
+          "corrected": [
+            [
+              1,
+              "C4"
+            ]
+          ],
+          "regressed": [
+            [
+              2,
+              "A2"
+            ],
+            [
+              2,
+              "B5"
+            ],
+            [
+              2,
+              "C4"
+            ]
+          ]
+        }
+      }
+    },
+    "rounds": [
+      {
+        "versions": {
+          "solo": {
+            "total": 48,
+            "counts": {
+              "right": 47,
+              "false_approval": 1,
+              "pending": 0,
+              "not_replayable": 0,
+              "missing": 0,
+              "unsubmitted": 0,
+              "out_of_range": 0
+            },
+            "tokens": 680327,
+            "receipts": 8,
+            "calculator": 8,
+            "cv": 0,
+            "meter": {
+              "attempts": 8,
+              "reported": {
+                "input": 150634,
+                "output": 88093,
+                "cacheRead": 441600,
+                "cacheWrite": 0,
+                "totalTokens": 680327
+              },
+              "accepted_tokens": 680327,
+              "unmetered": 0,
+              "states": {
+                "accepted": 8
+              },
+              "calculator_calls": 61,
+              "verification_calls": 0
+            }
+          },
+          "0.9.0": {
+            "total": 48,
+            "counts": {
+              "right": 48,
+              "false_approval": 0,
+              "pending": 0,
+              "not_replayable": 0,
+              "missing": 0,
+              "unsubmitted": 0,
+              "out_of_range": 0
+            },
+            "tokens": 1152743,
+            "receipts": 8,
+            "calculator": 8,
+            "cv": 8,
+            "meter": {
+              "attempts": 8,
+              "reported": {
+                "input": 189240,
+                "output": 105647,
+                "cacheRead": 857856,
+                "cacheWrite": 0,
+                "totalTokens": 1152743
+              },
+              "accepted_tokens": 1152743,
+              "unmetered": 0,
+              "states": {
+                "accepted": 8
+              },
+              "calculator_calls": 73,
+              "verification_calls": 8
+            }
+          },
+          "1.0.0": {
+            "total": 48,
+            "counts": {
+              "right": 48,
+              "false_approval": 0,
+              "pending": 0,
+              "not_replayable": 0,
+              "missing": 0,
+              "unsubmitted": 0,
+              "out_of_range": 0
+            },
+            "tokens": 632718,
+            "receipts": 8,
+            "calculator": 8,
+            "cv": 8,
+            "meter": {
+              "attempts": 8,
+              "reported": {
+                "input": 142005,
+                "output": 68313,
+                "cacheRead": 422400,
+                "cacheWrite": 0,
+                "totalTokens": 632718
+              },
+              "accepted_tokens": 632718,
+              "unmetered": 0,
+              "states": {
+                "accepted": 8
+              },
+              "calculator_calls": 51,
+              "verification_calls": 8
+            }
+          }
+        },
+        "changes": {
+          "solo_to_1.0.0": {
+            "change_pp": 2.0833,
+            "relative_pct": 2.1277,
+            "tokens_pct": -6.998,
+            "corrected": [
+              [
+                1,
+                "C4"
+              ]
+            ],
+            "regressed": []
+          },
+          "0.9.0_to_1.0.0": {
+            "change_pp": 0.0,
+            "relative_pct": 0.0,
+            "tokens_pct": -45.112,
+            "corrected": [],
+            "regressed": []
+          },
+          "solo_to_0.9.0": {
+            "change_pp": 2.0833,
+            "relative_pct": 2.1277,
+            "tokens_pct": 69.4395,
+            "corrected": [
+              [
+                1,
+                "C4"
+              ]
+            ],
+            "regressed": []
+          }
+        }
+      },
+      {
+        "versions": {
+          "solo": {
+            "total": 48,
+            "counts": {
+              "right": 48,
+              "false_approval": 0,
+              "pending": 0,
+              "not_replayable": 0,
+              "missing": 0,
+              "unsubmitted": 0,
+              "out_of_range": 0
+            },
+            "tokens": 412026,
+            "receipts": 8,
+            "calculator": 8,
+            "cv": 0,
+            "meter": {
+              "attempts": 8,
+              "reported": {
+                "input": 120142,
+                "output": 75820,
+                "cacheRead": 216064,
+                "cacheWrite": 0,
+                "totalTokens": 412026
+              },
+              "accepted_tokens": 412026,
+              "unmetered": 0,
+              "states": {
+                "accepted": 8
+              },
+              "calculator_calls": 32,
+              "verification_calls": 0
+            }
+          },
+          "0.9.0": {
+            "total": 48,
+            "counts": {
+              "right": 45,
+              "false_approval": 3,
+              "pending": 0,
+              "not_replayable": 0,
+              "missing": 0,
+              "unsubmitted": 0,
+              "out_of_range": 0
+            },
+            "tokens": 678282,
+            "receipts": 8,
+            "calculator": 8,
+            "cv": 8,
+            "meter": {
+              "attempts": 8,
+              "reported": {
+                "input": 175051,
+                "output": 84415,
+                "cacheRead": 418816,
+                "cacheWrite": 0,
+                "totalTokens": 678282
+              },
+              "accepted_tokens": 678282,
+              "unmetered": 0,
+              "states": {
+                "accepted": 8
+              },
+              "calculator_calls": 41,
+              "verification_calls": 8
+            }
+          },
+          "1.0.0": {
+            "total": 48,
+            "counts": {
+              "right": 48,
+              "false_approval": 0,
+              "pending": 0,
+              "not_replayable": 0,
+              "missing": 0,
+              "unsubmitted": 0,
+              "out_of_range": 0
+            },
+            "tokens": 710473,
+            "receipts": 8,
+            "calculator": 8,
+            "cv": 8,
+            "meter": {
+              "attempts": 8,
+              "reported": {
+                "input": 163400,
+                "output": 76801,
+                "cacheRead": 470272,
+                "cacheWrite": 0,
+                "totalTokens": 710473
+              },
+              "accepted_tokens": 710473,
+              "unmetered": 0,
+              "states": {
+                "accepted": 8
+              },
+              "calculator_calls": 57,
+              "verification_calls": 8
+            }
+          }
+        },
+        "changes": {
+          "solo_to_1.0.0": {
+            "change_pp": 0.0,
+            "relative_pct": 0.0,
+            "tokens_pct": 72.434,
+            "corrected": [],
+            "regressed": []
+          },
+          "0.9.0_to_1.0.0": {
+            "change_pp": 6.25,
+            "relative_pct": 6.6667,
+            "tokens_pct": 4.746,
+            "corrected": [
+              [
+                2,
+                "A2"
+              ],
+              [
+                2,
+                "B5"
+              ],
+              [
+                2,
+                "C4"
+              ]
+            ],
+            "regressed": []
+          },
+          "solo_to_0.9.0": {
+            "change_pp": -6.25,
+            "relative_pct": -6.25,
+            "tokens_pct": 64.6212,
+            "corrected": [],
+            "regressed": [
+              [
+                2,
+                "A2"
+              ],
+              [
+                2,
+                "B5"
+              ],
+              [
+                2,
+                "C4"
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "validation": {
+    "all": {
+      "versions": {
+        "solo": {
+          "total": 96,
+          "counts": {
+            "right": 93,
+            "false_approval": 2,
+            "pending": 0,
+            "not_replayable": 1,
+            "missing": 0,
+            "unsubmitted": 0,
+            "out_of_range": 0
+          },
+          "tokens": 1021301,
+          "receipts": 16,
+          "calculator": 16,
+          "cv": 0,
+          "meter": {
+            "attempts": 16,
+            "reported": {
+              "input": 276764,
+              "output": 140889,
+              "cacheRead": 603648,
+              "cacheWrite": 0,
+              "totalTokens": 1021301
+            },
+            "accepted_tokens": 1021301,
+            "unmetered": 0,
+            "states": {
+              "accepted": 16
+            },
+            "calculator_calls": 83,
+            "verification_calls": 0
+          }
+        },
+        "0.9.0": {
+          "total": 96,
+          "counts": {
+            "right": 91,
+            "false_approval": 2,
+            "pending": 0,
+            "not_replayable": 3,
+            "missing": 0,
+            "unsubmitted": 0,
+            "out_of_range": 0
+          },
+          "tokens": 1339548,
+          "receipts": 16,
+          "calculator": 16,
+          "cv": 16,
+          "meter": {
+            "attempts": 16,
+            "reported": {
+              "input": 312744,
+              "output": 153332,
+              "cacheRead": 873472,
+              "cacheWrite": 0,
+              "totalTokens": 1339548
+            },
+            "accepted_tokens": 1339548,
+            "unmetered": 0,
+            "states": {
+              "accepted": 16
+            },
+            "calculator_calls": 97,
+            "verification_calls": 16
+          }
+        },
+        "1.0.0": {
+          "total": 96,
+          "counts": {
+            "right": 94,
+            "false_approval": 0,
+            "pending": 0,
+            "not_replayable": 2,
+            "missing": 0,
+            "unsubmitted": 0,
+            "out_of_range": 0
+          },
+          "tokens": 1011039,
+          "receipts": 16,
+          "calculator": 16,
+          "cv": 16,
+          "meter": {
+            "attempts": 16,
+            "reported": {
+              "input": 269713,
+              "output": 128974,
+              "cacheRead": 612352,
+              "cacheWrite": 0,
+              "totalTokens": 1011039
+            },
+            "accepted_tokens": 1011039,
+            "unmetered": 0,
+            "states": {
+              "accepted": 16
+            },
+            "calculator_calls": 73,
+            "verification_calls": 16
+          }
+        }
+      },
+      "changes": {
+        "solo_to_1.0.0": {
+          "change_pp": 1.0417,
+          "relative_pct": 1.0753,
+          "tokens_pct": -1.0048,
+          "corrected": [
+            [
+              1,
+              "B3"
+            ],
+            [
+              1,
+              "B4"
+            ],
+            [
+              2,
+              "C1"
+            ]
+          ],
+          "regressed": [
+            [
+              1,
+              "D2"
+            ],
+            [
+              1,
+              "H1"
+            ]
+          ]
+        },
+        "0.9.0_to_1.0.0": {
+          "change_pp": 3.125,
+          "relative_pct": 3.2967,
+          "tokens_pct": -24.5239,
+          "corrected": [
+            [
+              1,
+              "C3"
+            ],
+            [
+              2,
+              "C1"
+            ],
+            [
+              2,
+              "G2"
+            ],
+            [
+              2,
+              "G3"
+            ],
+            [
+              2,
+              "G6"
+            ]
+          ],
+          "regressed": [
+            [
+              1,
+              "D2"
+            ],
+            [
+              1,
+              "H1"
+            ]
+          ]
+        },
+        "solo_to_0.9.0": {
+          "change_pp": -2.0833,
+          "relative_pct": -2.1505,
+          "tokens_pct": 31.1609,
+          "corrected": [
+            [
+              1,
+              "B3"
+            ],
+            [
+              1,
+              "B4"
+            ]
+          ],
+          "regressed": [
+            [
+              1,
+              "C3"
+            ],
+            [
+              2,
+              "G2"
+            ],
+            [
+              2,
+              "G3"
+            ],
+            [
+              2,
+              "G6"
+            ]
+          ]
+        }
+      }
+    },
+    "rounds": [
+      {
+        "versions": {
+          "solo": {
+            "total": 48,
+            "counts": {
+              "right": 46,
+              "false_approval": 2,
+              "pending": 0,
+              "not_replayable": 0,
+              "missing": 0,
+              "unsubmitted": 0,
+              "out_of_range": 0
+            },
+            "tokens": 491592,
+            "receipts": 8,
+            "calculator": 8,
+            "cv": 0,
+            "meter": {
+              "attempts": 8,
+              "reported": {
+                "input": 108806,
+                "output": 68674,
+                "cacheRead": 314112,
+                "cacheWrite": 0,
+                "totalTokens": 491592
+              },
+              "accepted_tokens": 491592,
+              "unmetered": 0,
+              "states": {
+                "accepted": 8
+              },
+              "calculator_calls": 45,
+              "verification_calls": 0
+            }
+          },
+          "0.9.0": {
+            "total": 48,
+            "counts": {
+              "right": 47,
+              "false_approval": 1,
+              "pending": 0,
+              "not_replayable": 0,
+              "missing": 0,
+              "unsubmitted": 0,
+              "out_of_range": 0
+            },
+            "tokens": 731981,
+            "receipts": 8,
+            "calculator": 8,
+            "cv": 8,
+            "meter": {
+              "attempts": 8,
+              "reported": {
+                "input": 161325,
+                "output": 80928,
+                "cacheRead": 489728,
+                "cacheWrite": 0,
+                "totalTokens": 731981
+              },
+              "accepted_tokens": 731981,
+              "unmetered": 0,
+              "states": {
+                "accepted": 8
+              },
+              "calculator_calls": 52,
+              "verification_calls": 8
+            }
+          },
+          "1.0.0": {
+            "total": 48,
+            "counts": {
+              "right": 46,
+              "false_approval": 0,
+              "pending": 0,
+              "not_replayable": 2,
+              "missing": 0,
+              "unsubmitted": 0,
+              "out_of_range": 0
+            },
+            "tokens": 517855,
+            "receipts": 8,
+            "calculator": 8,
+            "cv": 8,
+            "meter": {
+              "attempts": 8,
+              "reported": {
+                "input": 147634,
+                "output": 67373,
+                "cacheRead": 302848,
+                "cacheWrite": 0,
+                "totalTokens": 517855
+              },
+              "accepted_tokens": 517855,
+              "unmetered": 0,
+              "states": {
+                "accepted": 8
+              },
+              "calculator_calls": 37,
+              "verification_calls": 8
+            }
+          }
+        },
+        "changes": {
+          "solo_to_1.0.0": {
+            "change_pp": 0.0,
+            "relative_pct": 0.0,
+            "tokens_pct": 5.3424,
+            "corrected": [
+              [
+                1,
+                "B3"
+              ],
+              [
+                1,
+                "B4"
+              ]
+            ],
+            "regressed": [
+              [
+                1,
+                "D2"
+              ],
+              [
+                1,
+                "H1"
+              ]
+            ]
+          },
+          "0.9.0_to_1.0.0": {
+            "change_pp": -2.0833,
+            "relative_pct": -2.1277,
+            "tokens_pct": -29.2529,
+            "corrected": [
+              [
+                1,
+                "C3"
+              ]
+            ],
+            "regressed": [
+              [
+                1,
+                "D2"
+              ],
+              [
+                1,
+                "H1"
+              ]
+            ]
+          },
+          "solo_to_0.9.0": {
+            "change_pp": 2.0833,
+            "relative_pct": 2.1739,
+            "tokens_pct": 48.9001,
+            "corrected": [
+              [
+                1,
+                "B3"
+              ],
+              [
+                1,
+                "B4"
+              ]
+            ],
+            "regressed": [
+              [
+                1,
+                "C3"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "versions": {
+          "solo": {
+            "total": 48,
+            "counts": {
+              "right": 47,
+              "false_approval": 0,
+              "pending": 0,
+              "not_replayable": 1,
+              "missing": 0,
+              "unsubmitted": 0,
+              "out_of_range": 0
+            },
+            "tokens": 529709,
+            "receipts": 8,
+            "calculator": 8,
+            "cv": 0,
+            "meter": {
+              "attempts": 8,
+              "reported": {
+                "input": 167958,
+                "output": 72215,
+                "cacheRead": 289536,
+                "cacheWrite": 0,
+                "totalTokens": 529709
+              },
+              "accepted_tokens": 529709,
+              "unmetered": 0,
+              "states": {
+                "accepted": 8
+              },
+              "calculator_calls": 38,
+              "verification_calls": 0
+            }
+          },
+          "0.9.0": {
+            "total": 48,
+            "counts": {
+              "right": 44,
+              "false_approval": 1,
+              "pending": 0,
+              "not_replayable": 3,
+              "missing": 0,
+              "unsubmitted": 0,
+              "out_of_range": 0
+            },
+            "tokens": 607567,
+            "receipts": 8,
+            "calculator": 8,
+            "cv": 8,
+            "meter": {
+              "attempts": 8,
+              "reported": {
+                "input": 151419,
+                "output": 72404,
+                "cacheRead": 383744,
+                "cacheWrite": 0,
+                "totalTokens": 607567
+              },
+              "accepted_tokens": 607567,
+              "unmetered": 0,
+              "states": {
+                "accepted": 8
+              },
+              "calculator_calls": 45,
+              "verification_calls": 8
+            }
+          },
+          "1.0.0": {
+            "total": 48,
+            "counts": {
+              "right": 48,
+              "false_approval": 0,
+              "pending": 0,
+              "not_replayable": 0,
+              "missing": 0,
+              "unsubmitted": 0,
+              "out_of_range": 0
+            },
+            "tokens": 493184,
+            "receipts": 8,
+            "calculator": 8,
+            "cv": 8,
+            "meter": {
+              "attempts": 8,
+              "reported": {
+                "input": 122079,
+                "output": 61601,
+                "cacheRead": 309504,
+                "cacheWrite": 0,
+                "totalTokens": 493184
+              },
+              "accepted_tokens": 493184,
+              "unmetered": 0,
+              "states": {
+                "accepted": 8
+              },
+              "calculator_calls": 36,
+              "verification_calls": 8
+            }
+          }
+        },
+        "changes": {
+          "solo_to_1.0.0": {
+            "change_pp": 2.0833,
+            "relative_pct": 2.1277,
+            "tokens_pct": -6.8953,
+            "corrected": [
+              [
+                2,
+                "C1"
+              ]
+            ],
+            "regressed": []
+          },
+          "0.9.0_to_1.0.0": {
+            "change_pp": 8.3333,
+            "relative_pct": 9.0909,
+            "tokens_pct": -18.8264,
+            "corrected": [
+              [
+                2,
+                "C1"
+              ],
+              [
+                2,
+                "G2"
+              ],
+              [
+                2,
+                "G3"
+              ],
+              [
+                2,
+                "G6"
+              ]
+            ],
+            "regressed": []
+          },
+          "solo_to_0.9.0": {
+            "change_pp": -6.25,
+            "relative_pct": -6.383,
+            "tokens_pct": 14.6983,
+            "corrected": [],
+            "regressed": [
+              [
+                2,
+                "G2"
+              ],
+              [
+                2,
+                "G3"
+              ],
+              [
+                2,
+                "G6"
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
